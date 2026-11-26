@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九年級第二次段考闖關挑戰 1-4・2-1・2-2｜九上數學遊戲</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pen.js"></script>
+<style>
+:root{
+  --bg:#1a2a1a; --chalk:#e8e4d8; --yellow:#ffd54f; --pink:#ff8a80;
+  --blue:#81d4fa; --green:#81c784; --wood:#8d6e4a; --red:#e57373;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(circle at 15% 20%,rgba(255,255,255,0.02) 0,transparent 40%),radial-gradient(circle at 85% 80%,rgba(255,255,255,0.02) 0,transparent 40%);
+  color:var(--chalk);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7;min-height:100vh;
+}
+header{
+  position:sticky;top:0;z-index:50;background:linear-gradient(145deg,#a07d52,#7a5c3a);border-bottom:4px solid #5c4327;
+  display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:10px;flex-wrap:wrap;box-shadow:0 4px 12px rgba(0,0,0,0.4);
+}
+header h1{font-size:1.1rem;color:#fff8e1;text-shadow:1px 1px 2px rgba(0,0,0,0.5);flex:1 1 auto;}
+.btn-home-nav{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.35);color:#fff8e1;padding:6px 16px;border-radius:20px;font-size:0.85rem;text-decoration:none;white-space:nowrap;transition:background 0.2s;flex-shrink:0;min-height:44px}
+.btn-home-nav:hover{background:rgba(255,255,255,0.25);}
+.wrap{max-width:780px;margin:0 auto;padding:18px;}
+.screen{display:none;}
+.screen.active{display:block;animation:fade 0.3s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+/* ===== Start ===== */
+.card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:22px;margin:16px 0;}
+.start-title{text-align:center;font-size:1.6rem;color:var(--yellow);margin-bottom:6px;}
+.start-sub{text-align:center;opacity:0.8;margin-bottom:18px;font-size:0.95rem;}
+.level-pick{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+.level-opt{background:rgba(129,212,250,0.08);border:1px solid rgba(129,212,250,0.3);border-radius:12px;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all 0.2s;min-height:44px;}
+.level-opt:hover,.level-opt.sel{background:rgba(129,212,250,0.2);border-color:var(--blue);}
+.level-opt .em{font-size:1.8rem;}
+.level-opt b{color:var(--yellow);display:block;}
+.level-opt span{font-size:0.85rem;opacity:0.85;}
+.btn-big{display:block;width:100%;background:var(--yellow);color:#1a2a1a;border:none;border-radius:24px;padding:14px;font-size:1.15rem;font-weight:700;cursor:pointer;margin-top:12px;min-height:52px;transition:transform 0.1s;}
+.btn-big:hover{background:#ffca28;}
+.btn-big:active{transform:scale(0.98);}
+.rules{font-size:0.86rem;opacity:0.82;margin-top:14px;line-height:1.9;}
+.rules b{color:var(--green);}
+/* ===== HUD ===== */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(0,0,0,0.3);border-radius:12px;padding:10px 14px;margin-bottom:14px;}
+.hud .lives{font-size:1.1rem;letter-spacing:2px;}
+.hud .stat{font-size:0.88rem;}
+.hud .stat b{color:var(--yellow);font-size:1.05rem;}
+.combo{color:var(--pink);font-weight:700;}
+.progress{height:8px;background:rgba(255,255,255,0.1);border-radius:6px;overflow:hidden;margin-bottom:16px;}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));width:0;transition:width 0.3s;}
+.world-tag{display:inline-block;background:#2e7d32;color:#fff;font-size:0.78rem;padding:3px 12px;border-radius:12px;margin-bottom:10px;}
+.q-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:20px;}
+.q-num{font-size:0.82rem;opacity:0.7;margin-bottom:6px;}
+.q-text{font-size:1.1rem;margin-bottom:18px;line-height:1.8;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.opts button{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.22);color:var(--chalk);padding:14px;border-radius:10px;cursor:pointer;font-size:1rem;min-height:52px;text-align:center;transition:all 0.15s;}
+.opts button:hover:not(:disabled){background:rgba(255,255,255,0.16);border-color:var(--blue);}
+.opts button:disabled{cursor:default;}
+.opts button.correct{background:#2e7d32;border-color:#4caf50;color:#fff;}
+.opts button.wrong{background:#b71c1c;border-color:var(--red);color:#fff;}
+.fb{margin-top:16px;padding:14px;border-radius:10px;background:rgba(0,0,0,0.3);display:none;font-size:0.92rem;}
+.fb.show{display:block;animation:fade 0.25s;}
+.fb .verdict{font-weight:700;font-size:1rem;display:block;margin-bottom:4px;}
+.fb.ok .verdict{color:var(--green);}
+.fb.no .verdict{color:var(--red);}
+.next-btn{display:block;width:100%;margin-top:14px;background:var(--blue);color:#1a2a1a;border:none;border-radius:20px;padding:12px;font-weight:700;cursor:pointer;min-height:48px;}
+.popup{position:fixed;top:50%;left:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);background:rgba(26,42,26,0.96);border:2px solid var(--yellow);border-radius:16px;padding:24px 34px;z-index:80;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.6);}
+.popup.show{animation:pop 1.1s ease forwards;}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0);}20%{transform:translate(-50%,-50%) scale(1.1);}35%{transform:translate(-50%,-50%) scale(1);}80%{opacity:1;}100%{transform:translate(-50%,-50%) scale(1);opacity:0;}}
+.popup .big{font-size:2rem;color:var(--yellow);}
+/* ===== Result ===== */
+.result-emoji{text-align:center;font-size:3.4rem;margin:10px 0;}
+.result-rank{text-align:center;font-size:2rem;color:var(--yellow);font-weight:700;}
+.result-score{text-align:center;font-size:1.1rem;margin:10px 0 4px;}
+.result-score b{color:var(--green);font-size:1.5rem;}
+.result-detail{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;}
+.result-detail div{background:rgba(0,0,0,0.25);border-radius:10px;padding:12px;text-align:center;font-size:0.9rem;}
+.result-detail b{display:block;color:var(--blue);font-size:1.3rem;}
+.wrong-review{margin-top:16px;}
+.wrong-review h3{color:var(--pink);font-size:1rem;margin-bottom:8px;}
+.wrong-item{background:rgba(0,0,0,0.2);border-left:3px solid var(--red);border-radius:6px;padding:10px 12px;margin-bottom:8px;font-size:0.88rem;}
+footer{text-align:center;padding:28px 16px;margin-top:20px;border-top:1px dashed rgba(255,255,255,0.15);}
+/* ===== Pen ===== */
+.penbar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 100px);}
+.penbar #penBtn{background:var(--wood);color:#fff8e1;border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:8px 14px;font-size:0.9rem;cursor:pointer;min-height:44px;}
+.penbar #penBtn.on{background:#2e7d32;}
+.penbar .sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid #fff;cursor:pointer;}
+.penbar #penClr{background:#17261a;color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:16px;padding:6px 12px;cursor:pointer;min-height:36px;}
+#pen{position:fixed;inset:0;z-index:55;pointer-events:none;touch-action:none;}
+#pen.active{pointer-events:auto;cursor:crosshair;}
+@media(max-width:768px){
+  header h1{font-size:0.95rem;}
+  .opts{grid-template-columns:1fr;}
+  .result-detail{grid-template-columns:1fr 1fr;}
+  .penbar{max-width:calc(100vw - 110px);}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 九年級第二次段考闖關挑戰</h1>
+  <span style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center">
+    <a class="btn-home-nav" href="../index.html">🏠 回首頁</a>
+    <a class="btn-home-nav" href="exam-115-9a-2/index.html" onclick="return goReview()">📘 看複習教材</a>
+  </span>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== START ===== -->
+  <section class="screen active" id="startScreen">
+    <div class="card">
+      <div class="start-title">⚔️ 段考闖關挑戰</div>
+      <div class="start-sub">範圍：1-4 相似三角形的應用 · 2-1 點直線與圓 · 2-2 圓心角與圓周角</div>
+
+      <div class="level-pick" id="levelPick">
+        <div class="level-opt sel" data-mode="adventure">
+          <span class="em">🗺️</span>
+          <div><b>闖關模式</b><span>三關依序挑戰，每關一個主題，全部通關才算破台</span></div>
+        </div>
+        <div class="level-opt" data-mode="random">
+          <span class="em">🎲</span>
+          <div><b>隨機綜合</b><span>三個主題的題目打散隨機出，模擬段考綜合卷</span></div>
+        </div>
+        <div class="level-opt" data-mode="sudden">
+          <span class="em">💀</span>
+          <div><b>一命地獄</b><span>只有 1 條命，答錯就結束，挑戰最高連擊</span></div>
+        </div>
+      </div>
+
+      <button class="btn-big" onclick="startGame()">開始挑戰 ▶</button>
+
+      <div class="rules">
+        玩法：每題四選一，<b>答對加分</b>、<b>連續答對有連擊加成</b>（最高 ×3）。<br>
+        闖關／隨機模式有 <b>3 條命 ❤️</b>，答錯扣一條；扣光或答完就結算。<br>
+        作答後會顯示解析，點「下一題」繼續。右下角有板書畫筆可以算草稿。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section class="screen" id="quizScreen">
+    <div class="hud">
+      <span class="lives" id="lives">❤️❤️❤️</span>
+      <span class="stat">分數 <b id="score">0</b></span>
+      <span class="stat combo" id="combo"></span>
+      <span class="stat">第 <b id="qIndex">1</b>/<span id="qTotal">0</span> 題</span>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="q-box">
+      <div class="world-tag" id="worldTag"></div>
+      <div class="q-num" id="qNum"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"><span class="verdict" id="verdict"></span><span id="fbText"></span></div>
+      <button class="next-btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">下一題 ▶</button>
+    </div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section class="screen" id="resultScreen">
+    <div class="card">
+      <div class="result-emoji" id="rEmoji">🏆</div>
+      <div class="result-rank" id="rRank"></div>
+      <div class="result-score">總分 <b id="rScore">0</b></div>
+      <div class="result-detail">
+        <div>答對題數<b id="rCorrect">0</b></div>
+        <div>正確率<b id="rAcc">0%</b></div>
+        <div>最高連擊<b id="rCombo">0</b></div>
+        <div>結果<b id="rClear">—</b></div>
+      </div>
+      <div class="wrong-review" id="wrongReview"></div>
+      <button class="btn-big" onclick="location.reload()">🔄 再玩一次</button>
+      <div style="text-align:center;margin-top:14px;">
+        <a class="btn-home-nav" href="exam-115-9a-2/index.html" onclick="return goReview()">📘 去複習教材訂正</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="popup" id="popup"><div class="big" id="popupText"></div></div>
+
+<!-- Pen -->
+<div class="penbar">
+  <button type="button" id="penBtn" aria-pressed="false">✏️ 畫筆</button>
+  <span id="penTools" style="display:none;gap:6px;align-items:center;flex-wrap:wrap">
+    <button class="sw" data-c="#ffffff" style="background:#fff" aria-label="白色"></button>
+    <button class="sw" data-c="#ffd54f" style="background:#ffd54f" aria-label="黃色"></button>
+    <button class="sw" data-c="#ff8a80" style="background:#ff8a80" aria-label="粉紅"></button>
+    <button class="sw" data-c="#81d4fa" style="background:#81d4fa" aria-label="淺藍"></button>
+    <button type="button" id="penClr">清除</button>
+  </span>
+</div>
+<canvas id="pen"></canvas>
+
+<footer>
+  <span style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center">
+    <a class="btn-home-nav" href="../index.html">🏠 回首頁</a>
+    <a class="btn-home-nav" href="https://mathhowhowwan.github.io/math-hub/" target="_top">🎓 回數學教學中心</a>
+  </span>
+</footer>
+
+<script>
+/* ===== KaTeX ===== */
+function typeset(el){ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false}],throwOnError:false}); }
+
+/* ===== Question bank ===== */
+const BANK={
+  w1:{name:"① 相似三角形的應用",tag:"1-4",items:[
+    {q:"兩相似三角形對應邊長比為 \\(3:4\\)，則面積比為？",o:["\\(3:4\\)","\\(9:16\\)","\\(6:8\\)","\\(\\sqrt3:2\\)"],a:1,e:"面積比＝邊長比的平方 \\(=3^2:4^2=9:16\\)。"},
+    {q:"身高 150 cm 的人影長 2 m，同時旗桿影長 6 m，旗桿高為？",o:["\\(3\\) m","\\(4.5\\) m","\\(8\\) m","\\(9\\) m"],a:1,e:"\\(1.5:x=2:6\\Rightarrow 2x=9\\Rightarrow x=4.5\\) m。"},
+    {q:"直角三角形 \\(\\angle C=90^{\\circ}\\)，\\(\\tan A\\) 等於？",o:["\\(\\dfrac{對}{斜}\\)","\\(\\dfrac{鄰}{斜}\\)","\\(\\dfrac{對}{鄰}\\)","\\(\\dfrac{斜}{鄰}\\)"],a:2,e:"\\(\\tan A=\\dfrac{對邊}{鄰邊}\\)。"},
+    {q:"45°-45°-90° 直角三角形，股長為 5，斜邊長為？",o:["\\(5\\)","\\(5\\sqrt2\\)","\\(5\\sqrt3\\)","\\(10\\)"],a:1,e:"比 \\(1:1:\\sqrt2\\)，斜邊 \\(=5\\sqrt2\\)。"},
+    {q:"30°-60°-90° 直角三角形，斜邊為 12，最短邊為？",o:["\\(6\\)","\\(6\\sqrt3\\)","\\(4\\)","\\(12\\)"],a:0,e:"比 \\(1:\\sqrt3:2\\)，最短邊＝斜邊的一半＝6。"},
+    {q:"\\(\\triangle ABC\\) 三邊中點連成 \\(\\triangle DEF\\)，面積是原來的？",o:["\\(\\dfrac12\\)","\\(\\dfrac14\\)","\\(\\dfrac13\\)","\\(\\dfrac18\\)"],a:1,e:"中點三角形面積為原三角形的 \\(\\dfrac14\\)（周長 \\(\\dfrac12\\)）。"},
+    {q:"\\(\\sin A=\\dfrac{3}{5}\\)，則 \\(\\cos A=\\)？（直角三角形）",o:["\\(\\dfrac{3}{4}\\)","\\(\\dfrac{4}{5}\\)","\\(\\dfrac{5}{3}\\)","\\(\\dfrac{4}{3}\\)"],a:1,e:"對:斜 \\(=3:5\\)，鄰邊 \\(=\\sqrt{5^2-3^2}=4\\)，\\(\\cos A=\\dfrac{4}{5}\\)。"}
+  ]},
+  w2:{name:"② 點、直線與圓",tag:"2-1",items:[
+    {q:"圓半徑 6，圓心角 \\(120^{\\circ}\\)，扇形面積為？",o:["\\(6\\pi\\)","\\(12\\pi\\)","\\(24\\pi\\)","\\(36\\pi\\)"],a:1,e:"\\(\\pi\\times6^2\\times\\frac{120}{360}=12\\pi\\)。"},
+    {q:"圓半徑 5，圓心到直線距離為 7，直線與圓的關係？",o:["相交兩點","相切","不相交","過圓心"],a:2,e:"\\(d\\gt r\\)（7＞5）時不相交。"},
+    {q:"P 在圓 O 外，半徑 6，\\(\\overline{OP}=10\\)，切線段 \\(\\overline{PA}=\\)？",o:["\\(8\\)","\\(4\\)","\\(16\\)","\\(2\\)"],a:0,e:"\\(\\sqrt{10^2-6^2}=\\sqrt{64}=8\\)。"},
+    {q:"圓半徑 13，弦長 24，弦心距為？",o:["\\(5\\)","\\(12\\)","\\(7\\)","\\(10\\)"],a:0,e:"半弦 12，弦心距 \\(=\\sqrt{13^2-12^2}=5\\)。"},
+    {q:"點 P 到圓心距離等於半徑，則 P 在？",o:["圓內","圓上","圓外","無法判斷"],a:1,e:"\\(\\overline{OP}=r\\) 時點在圓上。"},
+    {q:"圓半徑 8，圓心角 \\(90^{\\circ}\\)，弧長為？",o:["\\(2\\pi\\)","\\(4\\pi\\)","\\(8\\pi\\)","\\(16\\pi\\)"],a:1,e:"\\(2\\pi\\times8\\times\\frac{90}{360}=4\\pi\\)。"},
+    {q:"P 為圓外一點，兩切線段 PA、PB，下列何者正確？",o:["\\(\\overline{PA}\\gt\\overline{PB}\\)","\\(\\overline{PA}=\\overline{PB}\\)","PO 不過圓心","\\(\\overline{PA}\\lt r\\)"],a:1,e:"圓外一點的兩切線段等長，且 PO 平分 \\(\\angle APB\\)、垂直平分 \\(\\overline{AB}\\)。"},
+    {q:"同圓中，甲弦比乙弦長，則它們的弦心距？",o:["甲較大","相等","甲較小","無關"],a:2,e:"弦愈長，弦心距愈小。"}
+  ]},
+  w3:{name:"③ 圓心角、圓周角與弧",tag:"2-2",items:[
+    {q:"弧 \\(\\overset{\\frown}{AB}\\) 的圓心角為 \\(100^{\\circ}\\)，它所對的圓周角為？",o:["\\(50^{\\circ}\\)","\\(100^{\\circ}\\)","\\(200^{\\circ}\\)","\\(25^{\\circ}\\)"],a:0,e:"圓周角＝圓心角的一半 \\(=50^{\\circ}\\)。"},
+    {q:"\\(\\overline{AB}\\) 為直徑，C 在圓上，則 \\(\\angle ACB=\\)？",o:["\\(60^{\\circ}\\)","\\(90^{\\circ}\\)","\\(120^{\\circ}\\)","\\(180^{\\circ}\\)"],a:1,e:"半圓（直徑）所對的圓周角為直角 \\(90^{\\circ}\\)。"},
+    {q:"圓內接四邊形 \\(ABCD\\)，\\(\\angle B=110^{\\circ}\\)，則 \\(\\angle D=\\)？",o:["\\(110^{\\circ}\\)","\\(70^{\\circ}\\)","\\(90^{\\circ}\\)","\\(250^{\\circ}\\)"],a:1,e:"對角互補 \\(180^{\\circ}-110^{\\circ}=70^{\\circ}\\)。"},
+    {q:"弧 \\(\\overset{\\frown}{AB}\\) 度數為 \\(66^{\\circ}\\)，其所對圓心角為？",o:["\\(33^{\\circ}\\)","\\(66^{\\circ}\\)","\\(132^{\\circ}\\)","\\(114^{\\circ}\\)"],a:1,e:"弧的度數＝所對圓心角度數＝66°。"},
+    {q:"同一段弧所對的三個圓周角，度數關係為？",o:["都相等","依位置不同","互補","和為 360°"],a:0,e:"同弧所對的圓周角度數都相等。"},
+    {q:"圓周角 \\(\\angle APB=40^{\\circ}\\)，則同弧的圓心角 \\(\\angle AOB=\\)？",o:["\\(20^{\\circ}\\)","\\(40^{\\circ}\\)","\\(80^{\\circ}\\)","\\(140^{\\circ}\\)"],a:2,e:"圓心角＝圓周角的兩倍＝80°。"},
+    {q:"一圓中兩弦平行，則它們所截的兩弧？",o:["度數相等","互補","差 90°","無關係"],a:0,e:"平行弦所截的兩弧度數相等。"}
+  ]}
+};
+
+/* ===== Game state ===== */
+let mode='adventure', queue=[], idx=0, score=0, lives=3, comboN=0, maxCombo=0, correctN=0, answered=false, wrongList=[];
+
+document.querySelectorAll('.level-opt').forEach(el=>el.addEventListener('click',()=>{
+  document.querySelectorAll('.level-opt').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel'); mode=el.dataset.mode;
+}));
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function buildQueue(){
+  queue=[];
+  if(mode==='adventure'){
+    ['w1','w2','w3'].forEach(w=>{ shuffle(BANK[w].items.slice()).forEach(it=>queue.push({...it,world:BANK[w].name,wtag:BANK[w].tag})); });
+    // keep worlds in order but shuffle within each
+    queue=[];
+    ['w1','w2','w3'].forEach(w=>{ const arr=shuffle(BANK[w].items.slice()); arr.forEach(it=>queue.push({...it,world:BANK[w].name,wtag:BANK[w].tag})); });
+  } else {
+    ['w1','w2','w3'].forEach(w=>BANK[w].items.forEach(it=>queue.push({...it,world:BANK[w].name,wtag:BANK[w].tag})));
+    shuffle(queue);
+    if(mode==='random') queue=queue.slice(0,15);
+  }
+}
+
+function startGame(){
+  buildQueue();
+  idx=0;score=0;comboN=0;maxCombo=0;correctN=0;wrongList=[];
+  lives = (mode==='sudden')?1:3;
+  document.getElementById('qTotal').textContent=queue.length;
+  show('quizScreen');
+  renderQuestion();
+}
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
+
+function updateHUD(){
+  document.getElementById('lives').textContent = lives>0 ? '❤️'.repeat(lives) : '💔';
+  document.getElementById('score').textContent=score;
+  document.getElementById('qIndex').textContent=idx+1;
+  const c=document.getElementById('combo');
+  c.textContent = comboN>=2 ? `🔥 連擊 ×${Math.min(comboN,3)}` : '';
+  document.getElementById('progressBar').style.width = (idx/queue.length*100)+'%';
+}
+
+function renderQuestion(){
+  answered=false;
+  const it=queue[idx];
+  document.getElementById('worldTag').textContent=it.world;
+  document.getElementById('qNum').textContent=`第 ${idx+1} 題　範圍 ${it.wtag}`;
+  const qt=document.getElementById('qText'); qt.innerHTML=it.q;
+  const opts=document.getElementById('opts'); opts.innerHTML='';
+  // shuffle options but track correct
+  const order=shuffle(it.o.map((t,i)=>({t,i})));
+  order.forEach(ob=>{
+    const b=document.createElement('button');
+    b.innerHTML=ob.t;
+    b.onclick=()=>choose(b,ob.i===it.a,it);
+    opts.appendChild(b);
+  });
+  const fb=document.getElementById('fb'); fb.className='fb'; fb.style.display='none';
+  document.getElementById('nextBtn').style.display='none';
+  updateHUD();
+  typeset(document.getElementById('quizScreen'));
+}
+
+function choose(btn,isCorrect,it){
+  if(answered)return; answered=true;
+  const opts=document.getElementById('opts');
+  [...opts.children].forEach(b=>{ b.disabled=true; if(b.innerHTML===it.o[it.a]) b.classList.add('correct'); });
+  const fb=document.getElementById('fb'), verdict=document.getElementById('verdict'), fbText=document.getElementById('fbText');
+  if(isCorrect){
+    comboN++; maxCombo=Math.max(maxCombo,comboN); correctN++;
+    const mult=Math.min(comboN,3); const gain=100*mult;
+    score+=gain;
+    fb.className='fb ok show';
+    verdict.textContent = comboN>=2 ? `答對！🔥 連擊 ×${mult}（+${gain}）` : `答對！（+${gain}）`;
+    showPopup(comboN>=3?'🔥 超連擊！':'✅ 答對');
+  } else {
+    btn.classList.add('wrong');
+    comboN=0;
+    lives--;
+    fb.className='fb no show';
+    verdict.textContent='答錯了，扣一條命';
+    wrongList.push(it);
+    showPopup('❌');
+  }
+  fbText.innerHTML=' '+it.e;
+  typeset(fb);
+  updateHUD();
+  if(lives<=0){ document.getElementById('nextBtn').textContent='看結算 ▶'; }
+  document.getElementById('nextBtn').style.display='block';
+}
+
+function showPopup(txt){
+  const p=document.getElementById('popup'); document.getElementById('popupText').textContent=txt;
+  p.classList.remove('show'); void p.offsetWidth; p.classList.add('show');
+}
+
+function nextQuestion(){
+  if(lives<=0){ endGame(); return; }
+  idx++;
+  if(idx>=queue.length){ endGame(); return; }
+  renderQuestion();
+}
+
+function endGame(){
+  const total=queue.length;
+  const cleared = (lives>0) && (idx>=total-1 || (mode!=='sudden'));
+  const acc = total? Math.round(correctN/Math.min(idx+(answered?1:0),total)*100):0;
+  const accAll = Math.round(correctN/total*100);
+  document.getElementById('rScore').textContent=score;
+  document.getElementById('rCorrect').textContent=correctN+' / '+total;
+  document.getElementById('rAcc').textContent=accAll+'%';
+  document.getElementById('rCombo').textContent=maxCombo;
+  const allDone = idx>=total-1 && lives>0;
+  const clearTxt = (lives>0 && (idx>=total-1)) ? '全破台 🎉' : '挑戰結束';
+  document.getElementById('rClear').textContent=clearTxt;
+  // rank
+  let emoji,rank;
+  if(accAll>=90){emoji='🏆';rank='數學大師';}
+  else if(accAll>=75){emoji='🥇';rank='圓學霸';}
+  else if(accAll>=60){emoji='🥈';rank='穩穩過關';}
+  else if(accAll>=40){emoji='🥉';rank='再接再厲';}
+  else{emoji='📚';rank='回去複習一下';}
+  document.getElementById('rEmoji').textContent=emoji;
+  document.getElementById('rRank').textContent=rank;
+  // wrong review
+  const wr=document.getElementById('wrongReview');
+  if(wrongList.length){
+    wr.innerHTML='<h3>📌 錯題訂正（'+wrongList.length+' 題）</h3>'+
+      wrongList.map(it=>`<div class="wrong-item"><div>${it.q}</div><div style="margin-top:6px;color:#81d4fa">正解：${it.o[it.a]}</div><div style="margin-top:4px;opacity:0.85">${it.e}</div></div>`).join('');
+  } else {
+    wr.innerHTML='<h3 style="color:#81c784">🎉 全部答對，太強了！</h3>';
+  }
+  show('resultScreen');
+  typeset(document.getElementById('resultScreen'));
+}
+
+function goReview(){ return true; }
+
+/* ===== Pen (shared CockpitPen; after load; guarded) ===== */
+window.addEventListener('load',function(){
+  typeset(document.body);
+  const pc=document.getElementById('pen'), btn=document.getElementById('penBtn');
+  const tools=document.getElementById('penTools'), clr=document.getElementById('penClr');
+  if(!pc||!window.CockpitPen){ if(btn&&btn.closest('.penbar')) btn.closest('.penbar').style.display='none'; return; }
+  let pcol='#ffd54f', pa=false;
+  const penE=CockpitPen.mount({canvas:pc,color:()=>pcol,active:()=>pa,tools:tools,like:clr});
+  btn.addEventListener('click',()=>{pa=!pa;pc.classList.toggle('active',pa);btn.classList.toggle('on',pa);btn.setAttribute('aria-pressed',pa);tools.style.display=pa?'inline-flex':'none';if(!pa)penE.reset();});
+  document.querySelectorAll('.penbar .sw').forEach(s=>s.addEventListener('click',()=>{pcol=s.dataset.c;}));
+  clr.addEventListener('click',()=>penE.clear());
+});
+</script>
+</body>
+</html>
