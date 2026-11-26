@@ -243,7 +243,7 @@ const BANK={
 };
 
 /* ===== Game state ===== */
-let mode='adventure', queue=[], idx=0, score=0, lives=3, comboN=0, maxCombo=0, correctN=0, answered=false, wrongList=[];
+let mode='adventure', queue=[], idx=0, score=0, lives=3, comboN=0, maxCombo=0, correctN=0, answered=false, wrongList=[], correctBtn=null;
 
 document.querySelectorAll('.level-opt').forEach(el=>el.addEventListener('click',()=>{
   document.querySelectorAll('.level-opt').forEach(x=>x.classList.remove('sel'));
@@ -292,15 +292,18 @@ function renderQuestion(){
   document.getElementById('qNum').textContent=`第 ${idx+1} 題　範圍 ${it.wtag}`;
   const qt=document.getElementById('qText'); qt.innerHTML=it.q;
   const opts=document.getElementById('opts'); opts.innerHTML='';
+  correctBtn=null;
   // shuffle options but track correct
   const order=shuffle(it.o.map((t,i)=>({t,i})));
   order.forEach(ob=>{
     const b=document.createElement('button');
     b.innerHTML=ob.t;
-    b.onclick=()=>choose(b,ob.i===it.a,it);
+    const isC=(ob.i===it.a);
+    if(isC) correctBtn=b;
+    b.onclick=()=>choose(b,isC,it);
     opts.appendChild(b);
   });
-  const fb=document.getElementById('fb'); fb.className='fb'; fb.style.display='none';
+  const fb=document.getElementById('fb'); fb.className='fb';
   document.getElementById('nextBtn').style.display='none';
   updateHUD();
   typeset(document.getElementById('quizScreen'));
@@ -309,7 +312,8 @@ function renderQuestion(){
 function choose(btn,isCorrect,it){
   if(answered)return; answered=true;
   const opts=document.getElementById('opts');
-  [...opts.children].forEach(b=>{ b.disabled=true; if(b.innerHTML===it.o[it.a]) b.classList.add('correct'); });
+  [...opts.children].forEach(b=>{ b.disabled=true; });
+  if(correctBtn) correctBtn.classList.add('correct');
   const fb=document.getElementById('fb'), verdict=document.getElementById('verdict'), fbText=document.getElementById('fbText');
   if(isCorrect){
     comboN++; maxCombo=Math.max(maxCombo,comboN); correctN++;
