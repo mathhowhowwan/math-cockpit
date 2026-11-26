@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九年級第二次段考複習 1-4・2-1・2-2｜九上數學教材</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/pen.js"></script>
+<style>
+:root{
+  --bg:#1a2a1a; --board:#17261a; --chalk:#e8e4d8; --yellow:#ffd54f;
+  --pink:#ff8a80; --blue:#81d4fa; --green:#81c784; --wood:#8d6e4a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.02) 0, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.02) 0, transparent 40%);
+  color:var(--chalk); font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  line-height:1.7; padding-bottom:80px;
+}
+/* ---------- Header ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:linear-gradient(145deg,#a07d52,#7a5c3a);
+  border-bottom:4px solid #5c4327;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px; box-shadow:0 4px 12px rgba(0,0,0,0.4);
+  gap:10px; flex-wrap:wrap;
+}
+header h1{font-size:1.15rem; color:#fff8e1; text-shadow:1px 1px 2px rgba(0,0,0,0.5); flex:1 1 auto;}
+.btn-home-nav{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.35);color:#fff8e1;padding:6px 16px;border-radius:20px;font-size:0.85rem;text-decoration:none;white-space:nowrap;transition:background 0.2s;flex-shrink:0;min-height:44px}
+.btn-home-nav:hover{background:rgba(255,255,255,0.25);}
+/* ---------- Mode bar ---------- */
+.mode-bar{
+  background:rgba(0,0,0,0.3); padding:8px 16px; display:flex; align-items:center;
+  gap:10px; flex-wrap:wrap; font-size:0.85rem; border-bottom:1px dashed rgba(255,255,255,0.15);
+}
+.mode-bar input{padding:6px 10px;border-radius:6px;border:1px solid #555;background:#0d160d;color:var(--chalk);width:130px;}
+.mode-bar button{padding:6px 14px;border:none;border-radius:16px;background:#2e7d32;color:#fff;cursor:pointer;min-height:36px;}
+.mode-bar button:hover{background:#388e3c;}
+.mode-tag{padding:3px 10px;border-radius:12px;font-size:0.78rem;}
+.tag-student{background:#1565c0;color:#fff;}
+.tag-teacher{background:#c62828;color:#fff;}
+/* ---------- Layout ---------- */
+.wrap{max-width:960px;margin:0 auto;padding:16px;}
+.intro{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:16px 18px;margin:16px 0;}
+.intro p{font-size:0.95rem;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.chip{background:rgba(129,199,132,0.15);border:1px solid rgba(129,199,132,0.4);color:var(--green);padding:5px 12px;border-radius:16px;font-size:0.82rem;}
+/* ---------- Nav pills ---------- */
+.navpills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;position:sticky;top:56px;z-index:40;background:rgba(26,42,26,0.92);padding:10px;border-radius:12px;backdrop-filter:blur(4px);}
+.navpills a{text-decoration:none;color:var(--chalk);background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);padding:6px 14px;border-radius:18px;font-size:0.82rem;transition:all 0.2s;min-height:36px;display:inline-flex;align-items:center;}
+.navpills a:hover{background:var(--yellow);color:#1a2a1a;}
+/* ---------- Section ---------- */
+.section{margin:34px 0;scroll-margin-top:120px;}
+.section-head{display:flex;align-items:center;gap:12px;border-bottom:2px solid rgba(255,213,79,0.4);padding-bottom:8px;margin-bottom:18px;}
+.section-num{background:var(--yellow);color:#1a2a1a;font-weight:700;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.95rem;}
+.section-head h2{font-size:1.25rem;color:var(--yellow);}
+.subtopic{color:var(--blue);font-size:1.05rem;margin:22px 0 10px;border-left:4px solid var(--blue);padding-left:10px;}
+/* ---------- Concept card ---------- */
+.concept-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px;margin:16px 0;}
+.concept-card-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;border-bottom:1px dashed rgba(255,255,255,0.2);padding-bottom:10px;}
+.concept-icon{font-size:1.4rem;}
+.concept-card-title{color:var(--yellow);font-size:1.15rem;margin:0;}
+.concept-card-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.concept-def,.concept-formula,.concept-keypoints,.concept-example{background:rgba(0,0,0,0.2);border-radius:8px;padding:12px;}
+.card-label{display:inline-block;background:#2e7d32;color:#fff;font-size:0.72rem;padding:2px 8px;border-radius:10px;margin-bottom:6px;}
+.formula-text{color:var(--blue);font-size:1.05rem;text-align:center;padding:4px 0;}
+.formula-text .katex{font-size:1.15em;}
+.concept-card-body ul{margin:4px 0 0 16px;padding:0;}
+.concept-card-body li{color:var(--chalk);font-size:0.9rem;margin-bottom:4px;}
+.full-span{grid-column:1 / -1;}
+/* ---------- Interactive tool ---------- */
+.tool{background:rgba(129,212,250,0.06);border:1px solid rgba(129,212,250,0.25);border-radius:12px;padding:18px;margin:16px 0;}
+.tool-title{color:var(--blue);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.tool-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px;}
+.tool-row label{font-size:0.9rem;}
+.tool input[type=number]{width:90px;padding:7px 9px;border-radius:6px;border:1px solid #567;background:#0d160d;color:var(--chalk);font-size:1rem;}
+.tool select{padding:7px;border-radius:6px;border:1px solid #567;background:#0d160d;color:var(--chalk);}
+.tool button.calc{background:var(--yellow);color:#1a2a1a;border:none;padding:8px 18px;border-radius:18px;font-weight:700;cursor:pointer;min-height:44px;}
+.tool button.calc:hover{background:#ffca28;}
+.tool-output{background:rgba(0,0,0,0.35);border-radius:8px;padding:14px;margin-top:10px;font-size:0.95rem;min-height:30px;}
+.tool-output .step{margin:5px 0;color:var(--chalk);}
+.tool-output .res{color:var(--green);font-weight:700;}
+.tool canvas{background:#0d160d;border-radius:8px;max-width:100%;display:block;margin:10px auto;touch-action:none;}
+.slider{width:100%;max-width:320px;}
+/* ---------- Quiz ---------- */
+.quiz{background:rgba(255,138,128,0.06);border:1px solid rgba(255,138,128,0.25);border-radius:12px;padding:18px;margin:18px 0;}
+.quiz-title{color:var(--pink);font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.q{margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed rgba(255,255,255,0.12);}
+.q:last-child{border-bottom:none;margin-bottom:0;}
+.q-text{margin-bottom:10px;font-size:0.95rem;}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.q-opts button{text-align:left;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.2);color:var(--chalk);padding:10px 12px;border-radius:8px;cursor:pointer;font-size:0.92rem;min-height:44px;transition:all 0.15s;}
+.q-opts button:hover{background:rgba(255,255,255,0.15);}
+.q-opts button.correct{background:#2e7d32;border-color:#4caf50;color:#fff;}
+.q-opts button.wrong{background:#b71c1c;border-color:#e57373;color:#fff;}
+.q-fb{margin-top:10px;font-size:0.88rem;padding:10px;border-radius:8px;background:rgba(0,0,0,0.3);display:none;}
+.q-fb.show{display:block;}
+/* ---------- Teacher note ---------- */
+.teacher-note{display:none;background:rgba(198,40,40,0.12);border:1px dashed rgba(229,115,115,0.5);border-radius:10px;padding:14px;margin:12px 0;}
+body.teacher .teacher-note{display:block;}
+.teacher-note .tn-label{color:var(--pink);font-weight:700;font-size:0.82rem;}
+.teacher-note ul{margin:6px 0 0 18px;}
+.teacher-note li{font-size:0.88rem;margin-bottom:4px;}
+/* ---------- Cheat sheet ---------- */
+.cheat{background:linear-gradient(145deg,rgba(255,213,79,0.08),rgba(129,212,250,0.06));border:1px solid rgba(255,213,79,0.3);border-radius:12px;padding:20px;margin:24px 0;}
+.cheat h3{color:var(--yellow);margin-bottom:12px;}
+.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cheat-item{background:rgba(0,0,0,0.25);border-radius:8px;padding:12px;}
+.cheat-item b{color:var(--blue);display:block;margin-bottom:4px;font-size:0.9rem;}
+.cheat-item span{font-size:0.88rem;}
+/* ---------- Floating panel ---------- */
+.float-panel{position:fixed;right:12px;bottom:80px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+.fp-btn{background:var(--wood);color:#fff8e1;border:1px solid rgba(255,255,255,0.3);border-radius:50%;width:52px;height:52px;font-size:1.3rem;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,0.4);}
+.fp-box{background:#17261a;border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:14px;width:200px;display:none;box-shadow:0 4px 14px rgba(0,0,0,0.5);}
+.fp-box.open{display:block;}
+.fp-box h4{color:var(--yellow);font-size:0.9rem;margin-bottom:8px;}
+.fp-box .big{font-size:2rem;text-align:center;color:var(--green);margin:8px 0;font-weight:700;}
+.fp-box input{width:60px;padding:5px;border-radius:5px;border:1px solid #567;background:#0d160d;color:var(--chalk);}
+.fp-box button{padding:6px 12px;border:none;border-radius:14px;background:#2e7d32;color:#fff;cursor:pointer;margin:3px 2px;min-height:34px;}
+/* ---------- Pen ---------- */
+.penbar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 100px);}
+.penbar #penBtn{background:var(--wood);color:#fff8e1;border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:8px 14px;font-size:0.9rem;cursor:pointer;min-height:44px;}
+.penbar #penBtn.on{background:#2e7d32;}
+.penbar .sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid #fff;cursor:pointer;}
+.penbar #penClr{background:#17261a;color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:16px;padding:6px 12px;cursor:pointer;min-height:36px;}
+#pen{position:fixed;inset:0;z-index:55;pointer-events:none;touch-action:none;}
+#pen.active{pointer-events:auto;cursor:crosshair;}
+/* ---------- Footer ---------- */
+footer{text-align:center;padding:30px 16px;margin-top:30px;border-top:1px dashed rgba(255,255,255,0.15);}
+footer .btn-home-nav{margin:0 auto;display:inline-flex;}
+/* ---------- Responsive ---------- */
+@media(max-width:1024px){.wrap{max-width:100%;}}
+@media(max-width:768px){
+  header h1{font-size:0.98rem;}
+  .concept-card-body{grid-template-columns:1fr;}
+  .cheat-grid{grid-template-columns:1fr;}
+  .q-opts{grid-template-columns:1fr;}
+  .navpills{top:52px;}
+}
+button,a{-webkit-tap-highlight-color:transparent;}
+</style>
+</head>
+<body class="student">
+
+<header>
+  <h1>📐 九年級第二次段考複習</h1>
+  <span style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center">
+    <a class="btn-home-nav" href="../index.html">🏠 回首頁</a>
+    <a class="btn-home-nav" href="https://mathhowhowwan.github.io/math-hub/" target="_top">🎓 回數學教學中心</a>
+  </span>
+</header>
+
+<div class="mode-bar">
+  <span>目前模式：</span>
+  <span id="modeTag" class="mode-tag tag-student">學生模式</span>
+  <input type="password" id="pwInput" placeholder="教師密碼">
+  <button onclick="toggleMode()">切換教師模式</button>
+  <span style="opacity:0.6;font-size:0.78rem;">（教師模式顯示解題提示與常見錯誤）</span>
+</div>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p><b>段考範圍：</b>第 1 章 相似形（1-4 相似三角形的應用）＋ 第 2 章 圓（2-1 點、直線與圓的位置關係、2-2 圓心角、圓周角與弧的關係）。</p>
+    <p style="margin-top:8px;">本教材把三節重點整理成卡片、互動計算工具與即時小測驗。建議先看重點卡片，再操作互動工具驗證觀念，最後用小測驗自我檢核。</p>
+    <div class="chips">
+      <span class="chip">AA／SAS／SSS 相似</span>
+      <span class="chip">面積比＝邊長平方比</span>
+      <span class="chip">sin・cos・tan</span>
+      <span class="chip">弧長與扇形面積</span>
+      <span class="chip">切線段・弦心距</span>
+      <span class="chip">圓周角＝½圓心角</span>
+      <span class="chip">圓內接四邊形對角互補</span>
+    </div>
+  </div>
+
+  <nav class="navpills">
+    <a href="#sec1">① 相似三角形的應用</a>
+    <a href="#sec2">② 點、直線與圓</a>
+    <a href="#sec3">③ 圓心角與圓周角</a>
+    <a href="#cheat">★ 總複習速記表</a>
+  </nav>
+
+  <!-- ============ SECTION 1 ============ -->
+  <section class="section" id="sec1">
+    <div class="section-head">
+      <span class="section-num">1-4</span>
+      <h2>相似三角形的應用</h2>
+    </div>
+
+    <!-- 1.1 簡易測量 -->
+    <h3 class="subtopic">主題 1　簡易測量</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">📏</span><h3 class="concept-card-title">用相似形測高、測寬</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-def"><span class="card-label">原理</span><p>太陽光視為平行光，物體、光線、影子形成的直角三角形彼此相似（<b>AA 相似</b>），對應邊成比例。</p></div>
+        <div class="concept-formula"><span class="card-label">比例式</span><p class="formula-text">\(\text{物高}:\text{影長}=\text{物高}':\text{影長}'\)</p></div>
+        <div class="concept-keypoints"><span class="card-label">重要提醒</span><ul><li>單位要先統一（公分 ↔ 公尺）</li><li>先找出互相平行、或同位角／內錯角相等，證明 AA 相似</li><li>對應邊要「位置對位置」別交叉</li></ul></div>
+        <div class="concept-example"><span class="card-label">例</span><p>人高 1.6 m、影長 2 m，樹影 5 m，則樹高 \(x\)：\(1.6:x=2:5\Rightarrow x=4\) m。</p></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 相似比例求解器</div>
+      <p style="font-size:0.88rem;margin-bottom:10px;">已知比例式 \(a:b=c:x\)，輸入 a、b、c 求 x（例：人高 : 人影 = 物高 : 物影）。</p>
+      <div class="tool-row">
+        <label>a <input type="number" id="pa" value="1.6" step="any"></label>
+        <label>b <input type="number" id="pb" value="2" step="any"></label>
+        <label>c <input type="number" id="pc" value="5" step="any"></label>
+        <button class="calc" onclick="solveProp()">求 x</button>
+      </div>
+      <div class="tool-output" id="propOut">x = ?</div>
+    </div>
+
+    <!-- 1.2 面積與邊長 -->
+    <h3 class="subtopic">主題 2　面積與邊長的關係</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">🔺</span><h3 class="concept-card-title">對應高比與面積比</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">對應高</span><p class="formula-text">對應高的比 ＝ 對應邊的比</p></div>
+        <div class="concept-formula"><span class="card-label">面積比</span><p class="formula-text">\(\triangle ABC:\triangle DEF=\overline{BC}^{2}:\overline{EF}^{2}\)</p></div>
+        <div class="concept-keypoints full-span"><span class="card-label">重要提醒</span><ul><li>邊長比 \(=k\)，則對應高比 \(=k\)、<b>面積比 \(=k^{2}\)</b>。</li><li>反過來：已知面積比開根號才是邊長比。</li></ul></div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">📐</span><h3 class="concept-card-title">三角形各邊中點連線段性質</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-def"><span class="card-label">定義</span><p>連接三角形三邊中點，得到的小三角形與原三角形相似（SSS 相似）。</p></div>
+        <div class="concept-formula"><span class="card-label">比值</span><p class="formula-text">周長 \(=\dfrac12\) 原周長，面積 \(=\dfrac14\) 原面積</p></div>
+        <div class="concept-keypoints full-span"><span class="card-label">兩邊中點連線</span><ul><li>\(D、E\) 為 \(AB、AC\) 中點 \(\Rightarrow DE\parallel BC\) 且 \(DE=\dfrac12 BC\)。</li></ul></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 相似三角形面積換算</div>
+      <div class="tool-row">
+        <label>邊長比（大）<input type="number" id="r1" value="3" step="any"></label>
+        <label>邊長比（小）<input type="number" id="r2" value="2" step="any"></label>
+        <label>大三角形面積<input type="number" id="areaBig" value="18" step="any"></label>
+        <button class="calc" onclick="solveArea()">求小三角形面積</button>
+      </div>
+      <div class="tool-output" id="areaOut">面積 = ?</div>
+    </div>
+
+    <!-- 1.3 相似直角三角形 -->
+    <h3 class="subtopic">主題 3　相似直角三角形與三角比</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">📊</span><h3 class="concept-card-title">三角比 sin・cos・tan</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">sin（∠C=90°）</span><p class="formula-text">\(\sin A=\dfrac{\text{對邊}}{\text{斜邊}}=\dfrac{a}{c}\)</p></div>
+        <div class="concept-formula"><span class="card-label">cos</span><p class="formula-text">\(\cos A=\dfrac{\text{鄰邊}}{\text{斜邊}}=\dfrac{b}{c}\)</p></div>
+        <div class="concept-formula"><span class="card-label">tan</span><p class="formula-text">\(\tan A=\dfrac{\text{對邊}}{\text{鄰邊}}=\dfrac{a}{b}\)</p></div>
+        <div class="concept-keypoints"><span class="card-label">重要提醒</span><ul><li>角度固定，比值就固定（與三角形大小無關）。</li><li>對邊、鄰邊要「對準那個角」來看。</li></ul></div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">📐</span><h3 class="concept-card-title">特殊直角三角形邊長比</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">45°-45°-90°</span><p class="formula-text">\(1:1:\sqrt{2}\)</p></div>
+        <div class="concept-formula"><span class="card-label">30°-60°-90°</span><p class="formula-text">\(1:\sqrt{3}:2\)</p></div>
+        <div class="concept-keypoints full-span"><span class="card-label">對應關係</span><ul><li>30°-60°-90°：最短邊對 30°、\(\sqrt3\) 邊對 60°、斜邊（2）對 90°。</li><li>45°-45°-90°：兩股相等，斜邊是股的 \(\sqrt2\) 倍。</li></ul></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 特殊三角形邊長計算</div>
+      <div class="tool-row">
+        <label>類型
+          <select id="triType">
+            <option value="45">45°-45°-90°（1:1:√2）</option>
+            <option value="30">30°-60°-90°（1:√3:2）</option>
+          </select>
+        </label>
+        <label>已知邊
+          <select id="triWhich"></select>
+        </label>
+        <label>長度<input type="number" id="triLen" value="6" step="any"></label>
+        <button class="calc" onclick="solveTri()">求其他邊</button>
+      </div>
+      <div class="tool-output" id="triOut">結果 = ?</div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-title">✏️ 小測驗　相似三角形的應用</div>
+      <div id="quizA"></div>
+    </div>
+
+    <div class="teacher-note">
+      <span class="tn-label">教學提示與常見錯誤（1-4）</span>
+      <ul>
+        <li>學生常把「面積比＝邊長比」而忘了平方；要強調面積比是邊長比的平方。</li>
+        <li>由面積比回推邊長比時，忘記開根號。</li>
+        <li>三角比把對邊、鄰邊看錯角；提醒「站在那個角往外看」。</li>
+        <li>特殊三角形比值記反：30° 對最短邊、60° 對 √3 邊。</li>
+        <li>比例式測量時單位不統一（公分與公尺混用）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 ============ -->
+  <section class="section" id="sec2">
+    <div class="section-head">
+      <span class="section-num">2-1</span>
+      <h2>點、直線與圓之間的位置關係</h2>
+    </div>
+
+    <!-- 2.1 圓的名詞與弧長扇形 -->
+    <h3 class="subtopic">主題 1　圓的名詞・弧長與扇形面積</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">⭕</span><h3 class="concept-card-title">圓的基本名詞</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-def"><span class="card-label">弦／直徑</span><p>圓上兩點連線段為<b>弦</b>；過圓心的弦為<b>直徑</b>（最長的弦）。</p></div>
+        <div class="concept-def"><span class="card-label">弧／弓形</span><p>弦把圓分成兩段<b>弧</b>（優弧、劣弧）；弦與弧圍成<b>弓形</b>。</p></div>
+        <div class="concept-def"><span class="card-label">圓心角</span><p>以圓心為頂點、兩半徑為邊的角。</p></div>
+        <div class="concept-def"><span class="card-label">扇形</span><p>兩半徑與一弧圍成的圖形。</p></div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">🥧</span><h3 class="concept-card-title">弧長與扇形面積（半徑 r，圓心角 x°）</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">弧長</span><p class="formula-text">\(\ell=2\pi r\times\dfrac{x}{360}\)</p></div>
+        <div class="concept-formula"><span class="card-label">扇形面積</span><p class="formula-text">\(A=\pi r^{2}\times\dfrac{x}{360}\)</p></div>
+        <div class="concept-formula"><span class="card-label">扇形周長</span><p class="formula-text">\(=\ell+2r\)（弧長＋兩半徑）</p></div>
+        <div class="concept-formula"><span class="card-label">弓形面積</span><p class="formula-text">\(=\) 扇形面積 \(-\) 三角形面積</p></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 弧長・扇形面積計算器</div>
+      <div class="tool-row">
+        <label>半徑 r <input type="number" id="arcR" value="10" step="any"></label>
+        <label>圓心角 x° <input type="number" id="arcX" value="60" step="any"></label>
+        <button class="calc" onclick="solveArc()">計算</button>
+      </div>
+      <div class="tool-output" id="arcOut">結果 = ?</div>
+    </div>
+
+    <!-- 2.2 點與圓、直線與圓 -->
+    <h3 class="subtopic">主題 2・3　點與圓、直線與圓的位置關係</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">📍</span><h3 class="concept-card-title">點與圓（比較 OP 與 r）</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">點在圓內</span><p class="formula-text">\(\overline{OP}\lt r\)</p></div>
+        <div class="concept-formula"><span class="card-label">點在圓上</span><p class="formula-text">\(\overline{OP}=r\)</p></div>
+        <div class="concept-formula full-span"><span class="card-label">點在圓外</span><p class="formula-text">\(\overline{OP}\gt r\)</p></div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">📏</span><h3 class="concept-card-title">直線與圓（比較圓心到直線距離 d 與 r）</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">不相交（0 交點）</span><p class="formula-text">\(d\gt r\)</p></div>
+        <div class="concept-formula"><span class="card-label">相切（1 交點，切線）</span><p class="formula-text">\(d=r\)</p></div>
+        <div class="concept-formula"><span class="card-label">相交兩點（割線）</span><p class="formula-text">\(d\lt r\)</p></div>
+        <div class="concept-keypoints"><span class="card-label">切線性質</span><ul><li>圓心與切點的連線 \(\perp\) 切線。</li><li>過圓上一點且垂直該半徑的直線即為切線。</li></ul></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 位置關係判斷器</div>
+      <div class="tool-row">
+        <label>類型
+          <select id="posType" onchange="posLabels()">
+            <option value="point">點與圓（輸入 OP、r）</option>
+            <option value="line">直線與圓（輸入 d、r）</option>
+          </select>
+        </label>
+        <label id="lab1">OP <input type="number" id="posD" value="7" step="any"></label>
+        <label>半徑 r <input type="number" id="posR" value="5" step="any"></label>
+        <button class="calc" onclick="solvePos()">判斷</button>
+      </div>
+      <div class="tool-output" id="posOut">結果 = ?</div>
+    </div>
+
+    <!-- 2.4 切線段 -->
+    <h3 class="subtopic">主題 4　切線段</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">✂️</span><h3 class="concept-card-title">切線段長與性質</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">切線段長</span><p class="formula-text">\(\overline{PA}=\sqrt{\overline{OP}^{2}-r^{2}}\)</p></div>
+        <div class="concept-keypoints"><span class="card-label">切線段性質</span><ul><li>圓外一點 P 的兩切線段等長：\(\overline{PA}=\overline{PB}\)。</li><li>\(PO\) 平分 \(\angle APB\)。</li><li>\(PO\) 垂直平分 \(\overline{AB}\)。</li></ul></div>
+        <div class="concept-example full-span"><span class="card-label">例</span><p>\(r=5,\ \overline{OP}=13\Rightarrow \overline{PA}=\sqrt{13^{2}-5^{2}}=12\)。（因為 \(OA\perp PA\)，用畢氏定理）</p></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 切線段長計算器</div>
+      <div class="tool-row">
+        <label>半徑 r <input type="number" id="tanR" value="5" step="any"></label>
+        <label>OP（圓心到外點）<input type="number" id="tanOP" value="13" step="any"></label>
+        <button class="calc" onclick="solveTan()">求切線段 PA</button>
+      </div>
+      <div class="tool-output" id="tanOut">PA = ?</div>
+    </div>
+
+    <!-- 2.5 弦與弦心距 -->
+    <h3 class="subtopic">主題 5　弦與弦心距</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">🎯</span><h3 class="concept-card-title">弦心距性質</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-def"><span class="card-label">定義</span><p>圓心到弦的垂直距離 \(\overline{OM}\) 叫<b>弦心距</b>，它會<b>垂直平分</b>該弦。</p></div>
+        <div class="concept-formula"><span class="card-label">畢氏關係</span><p class="formula-text">\(r^{2}=\left(\dfrac{\text{弦}}{2}\right)^{2}+(\text{弦心距})^{2}\)</p></div>
+        <div class="concept-keypoints full-span"><span class="card-label">同圓中</span><ul><li>兩弦等長 \(\Leftrightarrow\) 弦心距相等。</li><li>弦愈長，弦心距愈小；弦心距愈小，弦愈長。</li></ul></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 弦・弦心距・半徑互求</div>
+      <p style="font-size:0.88rem;margin-bottom:10px;">填入任兩個，留空要求的那個（半徑 r、弦長、弦心距）。</p>
+      <div class="tool-row">
+        <label>半徑 r <input type="number" id="chR" value="13" step="any"></label>
+        <label>弦長 <input type="number" id="chChord" value="" step="any"></label>
+        <label>弦心距 <input type="number" id="chDist" value="5" step="any"></label>
+        <button class="calc" onclick="solveChord()">計算空格</button>
+      </div>
+      <div class="tool-output" id="chOut">結果 = ?</div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-title">✏️ 小測驗　點、直線與圓</div>
+      <div id="quizB"></div>
+    </div>
+
+    <div class="teacher-note">
+      <span class="tn-label">教學提示與常見錯誤（2-1）</span>
+      <ul>
+        <li>「切線」是一條直線（不可測長），「切線段長」是圓外點到切點的距離（可測長）——兩者常混淆。</li>
+        <li>算弧長／扇形面積忘了乘 \(\frac{x}{360}\)，或把弧長和扇形周長搞混（扇形周長要再加兩半徑）。</li>
+        <li>弦心距題忘記「弦心距垂直平分弦」，用了整條弦而非一半去算畢氏。</li>
+        <li>判斷位置關係時，比較對象要用「圓心到直線的垂直距離」，不是任意一點。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 ============ -->
+  <section class="section" id="sec3">
+    <div class="section-head">
+      <span class="section-num">2-2</span>
+      <h2>圓心角、圓周角與弧的關係</h2>
+    </div>
+
+    <!-- 3.1 圓心角與弧 -->
+    <h3 class="subtopic">主題 1　圓心角與弧的關係</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">🧭</span><h3 class="concept-card-title">弧的度數・等弧等弦</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">弧的度數</span><p class="formula-text">弧的度數 ＝ 所對圓心角度數</p></div>
+        <div class="concept-keypoints"><span class="card-label">同圓／等圓中</span><ul><li>度數相同的兩弧，弧長也相等。</li><li>等弧對等弦，等弦對等弧。</li></ul></div>
+        <div class="concept-example full-span"><span class="card-label">注意</span><p>半徑不同的兩圓，相同圓心角所對<b>弧度數相等，但弧長不相等</b>。</p></div>
+      </div>
+    </div>
+
+    <!-- 3.2 圓周角 -->
+    <h3 class="subtopic">主題 2　圓周角與弧的關係</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">🌟</span><h3 class="concept-card-title">圓周角定理</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-formula"><span class="card-label">核心公式</span><p class="formula-text">圓周角 \(=\dfrac12\times\) 所對弧度數</p></div>
+        <div class="concept-formula"><span class="card-label">與圓心角</span><p class="formula-text">圓周角 \(=\dfrac12\times\) 同弧圓心角</p></div>
+        <div class="concept-keypoints"><span class="card-label">重要性質</span><ul><li>同弧（同一段弧）所對的圓周角度數都相等。</li><li><b>半圓（直徑）所對的圓周角 \(=90^{\circ}\)</b>。</li></ul></div>
+        <div class="concept-example"><span class="card-label">平行弦</span><p>一圓中兩弦平行，則所截的兩弧度數相等（\(\overset{\frown}{AC}=\overset{\frown}{BD}\)）。</p></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🎡 圓周角互動：拖動 P 看角度不變</div>
+      <p style="font-size:0.88rem;margin-bottom:8px;">A、B 固定在圓上，拖動圓周上的點 P。圓周角 ∠APB 永遠是圓心角 ∠AOB 的一半，和 P 的位置無關。</p>
+      <canvas id="angCanvas" width="600" height="360"></canvas>
+      <div class="tool-output" id="angOut"></div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 圓周角／圓心角換算</div>
+      <div class="tool-row">
+        <label>已知
+          <select id="angType">
+            <option value="o2i">圓心角 → 圓周角</option>
+            <option value="i2o">圓周角 → 圓心角</option>
+            <option value="arc2i">弧度數 → 圓周角</option>
+          </select>
+        </label>
+        <label>度數 <input type="number" id="angVal" value="130" step="any"></label>
+        <button class="calc" onclick="solveAng()">換算</button>
+      </div>
+      <div class="tool-output" id="angCalcOut">結果 = ?</div>
+    </div>
+
+    <!-- 3.3 圓內接四邊形 -->
+    <h3 class="subtopic">主題 2（續）　圓內接四邊形</h3>
+    <div class="concept-card">
+      <div class="concept-card-header"><span class="concept-icon">⬜</span><h3 class="concept-card-title">圓內接四邊形對角互補</h3></div>
+      <div class="concept-card-body">
+        <div class="concept-def"><span class="card-label">定義</span><p>四個頂點都在圓上的四邊形。</p></div>
+        <div class="concept-formula"><span class="card-label">性質</span><p class="formula-text">\(\angle A+\angle C=180^{\circ}\)，\(\angle B+\angle D=180^{\circ}\)</p></div>
+        <div class="concept-keypoints full-span"><span class="card-label">延伸</span><ul><li>一個內角的「外角」等於它的「對角」。</li></ul></div>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="tool-title">🧮 圓內接四邊形對角互補</div>
+      <div class="tool-row">
+        <label>已知一角 <input type="number" id="cycAng" value="70" step="any"></label>°
+        <button class="calc" onclick="solveCyc()">求對角</button>
+      </div>
+      <div class="tool-output" id="cycOut">對角 = ?</div>
+    </div>
+
+    <div class="quiz">
+      <div class="quiz-title">✏️ 小測驗　圓心角與圓周角</div>
+      <div id="quizC"></div>
+    </div>
+
+    <div class="teacher-note">
+      <span class="tn-label">教學提示與常見錯誤（2-2）</span>
+      <ul>
+        <li>圓周角定理用錯「對應的弧」：∠APB 對的是不含 P 的那段弧。</li>
+        <li>把圓周角＝圓心角（忘了除以 2），或反過來圓心角忘了乘 2。</li>
+        <li>遇到直徑沒聯想到「半圓所對圓周角 = 90°」。</li>
+        <li>圓內接四邊形把「對角互補」記成「鄰角互補」。</li>
+        <li>優弧的度數 = 360° − 劣弧度數，常被忽略。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CHEAT SHEET ============ -->
+  <section class="section" id="cheat">
+    <div class="cheat">
+      <h3>★ 總複習速記表</h3>
+      <div class="cheat-grid">
+        <div class="cheat-item"><b>相似面積比</b><span>邊長比 k → 面積比 \(k^{2}\)</span></div>
+        <div class="cheat-item"><b>中點連線三角形</b><span>周長 ½、面積 ¼</span></div>
+        <div class="cheat-item"><b>三角比</b><span>\(\sin=\frac{對}{斜},\cos=\frac{鄰}{斜},\tan=\frac{對}{鄰}\)</span></div>
+        <div class="cheat-item"><b>特殊三角形</b><span>45°:\(1{:}1{:}\sqrt2\)　30-60°:\(1{:}\sqrt3{:}2\)</span></div>
+        <div class="cheat-item"><b>弧長</b><span>\(2\pi r\cdot\frac{x}{360}\)</span></div>
+        <div class="cheat-item"><b>扇形面積</b><span>\(\pi r^{2}\cdot\frac{x}{360}\)</span></div>
+        <div class="cheat-item"><b>點與圓</b><span>內 \(OP\lt r\)・上 \(=r\)・外 \(\gt r\)</span></div>
+        <div class="cheat-item"><b>直線與圓</b><span>不交 \(d\gt r\)・切 \(=r\)・割 \(d\lt r\)</span></div>
+        <div class="cheat-item"><b>切線段</b><span>\(PA=\sqrt{OP^{2}-r^{2}}\)；\(PA=PB\)</span></div>
+        <div class="cheat-item"><b>弦心距</b><span>\(r^{2}=(\frac{弦}{2})^{2}+(弦心距)^{2}\)，垂直平分弦</span></div>
+        <div class="cheat-item"><b>圓周角</b><span>\(=\frac12\) 弧度數 \(=\frac12\) 圓心角</span></div>
+        <div class="cheat-item"><b>半圓圓周角</b><span>直徑所對 \(=90^{\circ}\)</span></div>
+        <div class="cheat-item"><b>同弧圓周角</b><span>度數相等</span></div>
+        <div class="cheat-item"><b>圓內接四邊形</b><span>對角互補（和 180°）</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Floating tools -->
+<div class="float-panel">
+  <div class="fp-box" id="drawBox">
+    <h4>🎲 抽籤器</h4>
+    <div>座號 <input type="number" id="minNo" value="1"> ~ <input type="number" id="maxNo" value="30"></div>
+    <div class="big" id="drawResult">—</div>
+    <button onclick="drawNumber()">抽一個</button>
+    <button onclick="document.getElementById('drawBox').classList.remove('open')">關閉</button>
+  </div>
+  <div class="fp-box" id="timerBox">
+    <h4>⏱️ 計時器</h4>
+    <div class="big" id="timerDisplay">00:00</div>
+    <div><input type="number" id="timerMin" value="5" style="width:50px;"> 分</div>
+    <button onclick="startTimer()">開始</button>
+    <button onclick="stopTimer()">停</button>
+    <button onclick="resetTimer()">歸零</button>
+  </div>
+  <button class="fp-btn" onclick="toggleBox('drawBox')" title="抽籤器">🎲</button>
+  <button class="fp-btn" onclick="toggleBox('timerBox')" title="計時器">⏱️</button>
+</div>
+
+<!-- Pen -->
+<div class="penbar">
+  <button type="button" id="penBtn" aria-pressed="false">✏️ 畫筆</button>
+  <span id="penTools" style="display:none;gap:6px;align-items:center;flex-wrap:wrap">
+    <button class="sw" data-c="#ffffff" style="background:#fff" aria-label="白色"></button>
+    <button class="sw" data-c="#ffd54f" style="background:#ffd54f" aria-label="黃色"></button>
+    <button class="sw" data-c="#ff8a80" style="background:#ff8a80" aria-label="粉紅"></button>
+    <button class="sw" data-c="#81d4fa" style="background:#81d4fa" aria-label="淺藍"></button>
+    <button type="button" id="penClr">清除</button>
+  </span>
+</div>
+<canvas id="pen"></canvas>
+
+<footer>
+  <span style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center">
+    <a class="btn-home-nav" href="../index.html">🏠 回首頁</a>
+    <a class="btn-home-nav" href="https://mathhowhowwan.github.io/math-hub/" target="_top">🎓 回數學教學中心</a>
+  </span>
+  <p style="margin-top:12px;opacity:0.5;font-size:0.8rem;">教師模式密碼與解答為公開內容，學生可見。</p>
+</footer>
+
+<script>
+/* ===== KaTeX typeset ===== */
+function typeset(el){
+  if(window.renderMathInElement){
+    renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"$$",right:"$$",display:true}],throwOnError:false});
+  }
+}
+window.addEventListener('load',()=>{ typeset(document.body); buildQuizzes(); drawAngle(); });
+
+/* ===== Mode ===== */
+function toggleMode(){
+  const body=document.body, tag=document.getElementById('modeTag');
+  if(body.classList.contains('teacher')){
+    body.classList.remove('teacher'); body.classList.add('student');
+    tag.textContent='學生模式'; tag.className='mode-tag tag-student';
+  } else {
+    const pw=document.getElementById('pwInput').value;
+    if(pw==='math2026'){
+      body.classList.remove('student'); body.classList.add('teacher');
+      tag.textContent='教師模式'; tag.className='mode-tag tag-teacher';
+    } else { alert('密碼錯誤'); }
+  }
+  document.getElementById('pwInput').value='';
+}
+
+/* ===== helpers ===== */
+function fmt(n){ // round nice
+  const r=Math.round(n*1000)/1000;
+  return (Math.abs(r-Math.round(r))<1e-9)? Math.round(r): r;
+}
+function out(id,html){ const e=document.getElementById(id); e.innerHTML=html; typeset(e); }
+
+/* ===== 1-4 ===== */
+function solveProp(){
+  const a=+pa.value,b=+pb.value,c=+pc.value;
+  if(!a){out('propOut','<span class="res">a 不能為 0</span>');return;}
+  const x=b*c/a;
+  out('propOut',`<div class="step">\\(${fmt(a)}:${fmt(b)}=${fmt(c)}:x\\)</div><div class="step">\\(${fmt(a)}\\,x=${fmt(b)}\\times ${fmt(c)}=${fmt(b*c)}\\)</div><div class="step res">x = ${fmt(x)}</div>`);
+}
+function solveArea(){
+  const k1=+r1.value,k2=+r2.value,A=+areaBig.value;
+  if(!k2){out('areaOut','<span class="res">比例不能為 0</span>');return;}
+  const small=A*k2*k2/(k1*k1);
+  out('areaOut',`<div class="step">面積比 \\(=${fmt(k1)}^{2}:${fmt(k2)}^{2}=${fmt(k1*k1)}:${fmt(k2*k2)}\\)</div><div class="step">\\(${fmt(k1*k1)}:${fmt(k2*k2)}=${fmt(A)}:S\\)</div><div class="step res">小三角形面積 S = ${fmt(small)}</div>`);
+}
+const triOptions={
+  '45':[['對 45° 的股（短股）','leg'],['斜邊','hyp']],
+  '30':[['對 30° 的最短邊','s'],['對 60° 的邊（√3 邊）','m'],['斜邊（對 90°）','hyp']]
+};
+function fillTriWhich(){
+  const t=triType.value, sel=document.getElementById('triWhich');
+  sel.innerHTML=triOptions[t].map(o=>`<option value="${o[1]}">${o[0]}</option>`).join('');
+}
+triType.addEventListener('change',fillTriWhich);
+fillTriWhich();
+function solveTri(){
+  const t=triType.value, w=triWhich.value, L=+triLen.value;
+  let res='';
+  if(t==='45'){
+    // ratio leg:leg:hyp = 1:1:√2
+    let leg,hyp;
+    if(w==='leg'){leg=L;hyp=L*Math.SQRT2;} else {hyp=L;leg=L/Math.SQRT2;}
+    res=`<div class="step">比 \\(1:1:\\sqrt2\\)</div><div class="step">兩股 \\(=${fmt(leg)}\\)</div><div class="step res">斜邊 \\(=${fmt(leg)}\\sqrt2 \\approx ${fmt(hyp)}\\)</div>`;
+  } else {
+    // ratio s:m:hyp = 1:√3:2
+    let s;
+    if(w==='s') s=L; else if(w==='m') s=L/Math.sqrt(3); else s=L/2;
+    const m=s*Math.sqrt(3), hyp=s*2;
+    res=`<div class="step">比 \\(1:\\sqrt3:2\\)，單位長 \\(=${fmt(s)}\\)</div><div class="step">對 30°（短）\\(=${fmt(s)}\\)</div><div class="step">對 60° \\(=${fmt(s)}\\sqrt3\\approx ${fmt(m)}\\)</div><div class="step res">斜邊 \\(=${fmt(hyp)}\\)</div>`;
+  }
+  out('triOut',res);
+}
+
+/* ===== 2-1 ===== */
+function solveArc(){
+  const r=+arcR.value,x=+arcX.value;
+  const arc=2*Math.PI*r*x/360, area=Math.PI*r*r*x/360;
+  const arcC=`\\dfrac{${fmt(2*r*x)}}{360}\\pi=${fmt(arc/Math.PI)}\\pi`;
+  const areaC=`\\dfrac{${fmt(r*r*x)}}{360}\\pi=${fmt(area/Math.PI)}\\pi`;
+  out('arcOut',`<div class="step">弧長 \\(=2\\pi(${fmt(r)})\\cdot\\frac{${fmt(x)}}{360}=${fmt(arc/Math.PI)}\\pi\\approx ${fmt(arc)}\\)</div><div class="step">扇形面積 \\(=\\pi(${fmt(r)})^{2}\\cdot\\frac{${fmt(x)}}{360}=${fmt(area/Math.PI)}\\pi\\approx ${fmt(area)}\\)</div><div class="step res">扇形周長 \\(=${fmt(arc/Math.PI)}\\pi+${fmt(2*r)}\\)</div>`);
+}
+function posLabels(){
+  document.getElementById('lab1').childNodes[0].nodeValue = (posType.value==='point')?'OP ':'d ';
+}
+function solvePos(){
+  const d=+posD.value,r=+posR.value;
+  let txt;
+  if(posType.value==='point'){
+    txt = d<r? '點在圓<b>內</b>（\\(OP\\lt r\\)）' : d===r? '點在圓<b>上</b>（\\(OP=r\\)）':'點在圓<b>外</b>（\\(OP\\gt r\\)）';
+  } else {
+    txt = d>r? '<b>不相交</b>，0 個交點（\\(d\\gt r\\)）' : d===r? '<b>相切</b>，1 個交點，為切線（\\(d=r\\)）':'<b>相交兩點</b>，為割線（\\(d\\lt r\\)）';
+  }
+  out('posOut',`<div class="step">比較 ${fmt(d)} 與半徑 ${fmt(r)}</div><div class="step res">${txt}</div>`);
+}
+function solveTan(){
+  const r=+tanR.value,op=+tanOP.value;
+  if(op<=r){out('tanOut','<span class="res">OP 必須大於半徑，P 才在圓外</span>');return;}
+  const pa=Math.sqrt(op*op-r*r);
+  out('tanOut',`<div class="step">\\(OA\\perp PA\\)，用畢氏定理</div><div class="step">\\(PA=\\sqrt{OP^{2}-r^{2}}=\\sqrt{${fmt(op)}^{2}-${fmt(r)}^{2}}=\\sqrt{${fmt(op*op-r*r)}}\\)</div><div class="step res">PA = ${fmt(pa)}</div>`);
+}
+function solveChord(){
+  let r=chR.value, c=chChord.value, h=chDist.value;
+  r=r===''?null:+r; c=c===''?null:+c; h=h===''?null:+h;
+  let res='';
+  if(r!==null && h!==null && c===null){
+    if(r<h){out('chOut','<span class="res">半徑需大於弦心距</span>');return;}
+    const half=Math.sqrt(r*r-h*h), chord=2*half;
+    res=`<div class="step">\\((\\frac{弦}{2})^{2}=r^{2}-弦心距^{2}=${fmt(r)}^{2}-${fmt(h)}^{2}=${fmt(r*r-h*h)}\\)</div><div class="step res">弦長 \\(=2\\times${fmt(half)}=${fmt(chord)}\\)</div>`;
+  } else if(r!==null && c!==null && h===null){
+    const half=c/2; if(r<half){out('chOut','<span class="res">半徑需 ≥ 弦的一半</span>');return;}
+    const hh=Math.sqrt(r*r-half*half);
+    res=`<div class="step">弦的一半 \\(=${fmt(half)}\\)</div><div class="step">弦心距 \\(=\\sqrt{r^{2}-(\\frac{弦}{2})^{2}}=\\sqrt{${fmt(r)}^{2}-${fmt(half)}^{2}}\\)</div><div class="step res">弦心距 \\(=${fmt(hh)}\\)</div>`;
+  } else if(c!==null && h!==null && r===null){
+    const half=c/2, rr=Math.sqrt(half*half+h*h);
+    res=`<div class="step">\\(r^{2}=(\\frac{弦}{2})^{2}+弦心距^{2}=${fmt(half)}^{2}+${fmt(h)}^{2}=${fmt(half*half+h*h)}\\)</div><div class="step res">半徑 r \\(=${fmt(rr)}\\)</div>`;
+  } else {
+    res='<span class="res">請剛好填兩個、留空一個</span>';
+  }
+  out('chOut',res);
+}
+
+/* ===== 2-2 ===== */
+function solveAng(){
+  const v=+angVal.value; let res='';
+  if(angType.value==='o2i') res=`<div class="step">圓周角 \\(=\\frac12\\times圓心角=\\frac12\\times${fmt(v)}^{\\circ}\\)</div><div class="step res">\\(=${fmt(v/2)}^{\\circ}\\)</div>`;
+  else if(angType.value==='i2o') res=`<div class="step">圓心角 \\(=2\\times圓周角=2\\times${fmt(v)}^{\\circ}\\)</div><div class="step res">\\(=${fmt(v*2)}^{\\circ}\\)</div>`;
+  else res=`<div class="step">圓周角 \\(=\\frac12\\times弧度數=\\frac12\\times${fmt(v)}^{\\circ}\\)</div><div class="step res">\\(=${fmt(v/2)}^{\\circ}\\)</div>`;
+  out('angCalcOut',res);
+}
+function solveCyc(){
+  const a=+cycAng.value;
+  out('cycOut',`<div class="step">對角互補：對角 \\(=180^{\\circ}-${fmt(a)}^{\\circ}\\)</div><div class="step res">對角 \\(=${fmt(180-a)}^{\\circ}\\)</div>`);
+}
+
+/* ===== Inscribed angle canvas ===== */
+let angCanvas, actx, cx, cy, R, A_ang=-140*Math.PI/180, B_ang=-40*Math.PI/180, P_ang=90*Math.PI/180, dragging=false;
+function drawAngle(){
+  angCanvas=document.getElementById('angCanvas'); actx=angCanvas.getContext('2d');
+  resizeAng();
+  render();
+  const getPos=(e)=>{const r=angCanvas.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return {x:(t.clientX-r.left)*(angCanvas.width/r.width),y:(t.clientY-r.top)*(angCanvas.height/r.height)};};
+  const start=(e)=>{dragging=true;move(e);e.preventDefault();};
+  const move=(e)=>{if(!dragging)return;const p=getPos(e);P_ang=Math.atan2(p.y-cy,p.x-cx);render();e.preventDefault();};
+  const end=()=>{dragging=false;};
+  angCanvas.addEventListener('mousedown',start);angCanvas.addEventListener('mousemove',move);window.addEventListener('mouseup',end);
+  angCanvas.addEventListener('touchstart',start,{passive:false});angCanvas.addEventListener('touchmove',move,{passive:false});angCanvas.addEventListener('touchend',end);
+}
+function resizeAng(){ cx=angCanvas.width/2; cy=angCanvas.height/2+10; R=Math.min(angCanvas.width,angCanvas.height)*0.32; }
+function pt(a){return {x:cx+R*Math.cos(a),y:cy+R*Math.sin(a)};}
+function render(){
+  const ctx=actx; ctx.clearRect(0,0,angCanvas.width,angCanvas.height);
+  // circle
+  ctx.strokeStyle='#e8e4d8'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,2*Math.PI); ctx.stroke();
+  const A=pt(A_ang),B=pt(B_ang),P=pt(P_ang),O={x:cx,y:cy};
+  // chords PA PB
+  ctx.strokeStyle='#81d4fa'; ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(P.x,P.y);ctx.lineTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+  // radii OA OB
+  ctx.strokeStyle='#ffd54f'; ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(O.x,O.y);ctx.lineTo(A.x,A.y);ctx.moveTo(O.x,O.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+  // points
+  const dot=(p,c,lab)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,5,0,2*Math.PI);ctx.fill();ctx.fillStyle='#e8e4d8';ctx.font='bold 16px sans-serif';ctx.fillText(lab,p.x+8,p.y-6);};
+  dot(A,'#81d4fa','A');dot(B,'#81d4fa','B');dot(P,'#ff8a80','P');dot(O,'#ffd54f','O');
+  // compute angles
+  let central=Math.abs(B_ang-A_ang)*180/Math.PI; if(central>180)central=360-central;
+  const inscribed=central/2;
+  out('angOut',`<div class="step">圓心角 \\(\\angle AOB=${fmt(central)}^{\\circ}\\)</div><div class="step res">圓周角 \\(\\angle APB=${fmt(inscribed)}^{\\circ}\\)（＝圓心角的一半，拖動 P 都不變）</div>`);
+}
+
+/* ===== Quizzes ===== */
+const quizData={
+quizA:[
+ {q:'兩相似三角形的對應邊長比為 \\(2:5\\)，則它們的面積比為？',o:['\\(2:5\\)','\\(4:25\\)','\\(5:2\\)','\\(\\sqrt2:\\sqrt5\\)'],a:1,fb:'面積比＝邊長比的平方 \\(=2^{2}:5^{2}=4:25\\)。'},
+ {q:'直角三角形中 \\(\\angle C=90^{\\circ}\\)，\\(\\sin A\\) 等於？',o:['\\(\\dfrac{鄰邊}{斜邊}\\)','\\(\\dfrac{對邊}{斜邊}\\)','\\(\\dfrac{對邊}{鄰邊}\\)','\\(\\dfrac{斜邊}{對邊}\\)'],a:1,fb:'\\(\\sin A=\\dfrac{對邊}{斜邊}\\)。'},
+ {q:'一個 30°-60°-90° 的直角三角形，最短邊長 4，則斜邊長為？',o:['\\(4\\sqrt3\\)','\\(4\\sqrt2\\)','\\(8\\)','\\(2\\)'],a:2,fb:'比為 \\(1:\\sqrt3:2\\)，斜邊＝最短邊×2＝8。'},
+ {q:'三角形三邊中點連線所成的小三角形，面積是原三角形的？',o:['\\(\\dfrac12\\)','\\(\\dfrac13\\)','\\(\\dfrac14\\)','\\(\\dfrac18\\)'],a:2,fb:'周長 ½、面積 ¼。'}
+],
+quizB:[
+ {q:'圓半徑 9，圓心角 \\(120^{\\circ}\\)，則弧長為？',o:['\\(3\\pi\\)','\\(6\\pi\\)','\\(9\\pi\\)','\\(12\\pi\\)'],a:1,fb:'\\(2\\pi\\times9\\times\\frac{120}{360}=6\\pi\\)。'},
+ {q:'圓半徑 6，圓心 O 到直線 L 的距離為 6，則 L 與圓 O 的關係為？',o:['不相交','相切','相交於兩點','無法判斷'],a:1,fb:'\\(d=r\\) 時相切。'},
+ {q:'P 為圓 O 外一點，半徑 5，\\(\\overline{OP}=13\\)，則切線段 \\(\\overline{PA}\\) 為？',o:['\\(8\\)','\\(12\\)','\\(18\\)','\\(\\sqrt{13}\\)'],a:1,fb:'\\(\\sqrt{13^{2}-5^{2}}=\\sqrt{144}=12\\)。'},
+ {q:'圓半徑 10，一弦長 16，則此弦的弦心距為？',o:['\\(6\\)','\\(8\\)','\\(12\\)','\\(2\\)'],a:0,fb:'半弦 8，弦心距 \\(=\\sqrt{10^{2}-8^{2}}=6\\)。'},
+ {q:'下列何者是圓的「割線」？',o:['與圓不相交的直線','與圓交於一點的直線','與圓交於兩點的直線','過圓心的弦'],a:2,fb:'割線與圓交於兩點（\\(d\\lt r\\)）。'}
+],
+quizC:[
+ {q:'弧 \\(\\overset{\\frown}{AB}\\) 的圓心角為 \\(80^{\\circ}\\)，則它所對的圓周角為？',o:['\\(40^{\\circ}\\)','\\(80^{\\circ}\\)','\\(160^{\\circ}\\)','\\(20^{\\circ}\\)'],a:0,fb:'圓周角＝圓心角的一半 \\(=40^{\\circ}\\)。'},
+ {q:'\\(\\overline{AB}\\) 為圓的直徑，C 在圓上，則 \\(\\angle ACB\\) 為？',o:['\\(45^{\\circ}\\)','\\(60^{\\circ}\\)','\\(90^{\\circ}\\)','\\(180^{\\circ}\\)'],a:2,fb:'半圓（直徑）所對的圓周角 \\(=90^{\\circ}\\)。'},
+ {q:'圓內接四邊形 ABCD，\\(\\angle A=95^{\\circ}\\)，則 \\(\\angle C=\\)？',o:['\\(95^{\\circ}\\)','\\(85^{\\circ}\\)','\\(180^{\\circ}\\)','\\(190^{\\circ}\\)'],a:1,fb:'對角互補 \\(180^{\\circ}-95^{\\circ}=85^{\\circ}\\)。'},
+ {q:'同一段弧所對的多個圓周角，其度數？',o:['都相等','愈遠愈大','互補','和為 180°'],a:0,fb:'同弧所對的圓周角度數都相等。'},
+ {q:'一圓中，弧 \\(\\overset{\\frown}{AB}\\) 的度數為 \\(70^{\\circ}\\)，則其所對圓心角 \\(\\angle AOB\\) 為？',o:['\\(35^{\\circ}\\)','\\(70^{\\circ}\\)','\\(140^{\\circ}\\)','\\(110^{\\circ}\\)'],a:1,fb:'弧的度數＝所對圓心角度數 \\(=70^{\\circ}\\)。'}
+]
+};
+function buildQuizzes(){
+  for(const key in quizData){
+    const box=document.getElementById(key); let html='';
+    quizData[key].forEach((item,qi)=>{
+      html+=`<div class="q"><div class="q-text">${qi+1}. ${item.q}</div><div class="q-opts">`;
+      item.o.forEach((op,oi)=>{ html+=`<button onclick="answer('${key}',${qi},${oi})">${'ABCD'[oi]}. ${op}</button>`; });
+      html+=`</div><div class="q-fb" id="fb-${key}-${qi}"></div></div>`;
+    });
+    box.innerHTML=html; typeset(box);
+  }
+}
+function answer(key,qi,oi){
+  const item=quizData[key][qi];
+  const opts=document.querySelectorAll(`#${key} .q`)[qi].querySelectorAll('.q-opts button');
+  opts.forEach((b,i)=>{ b.disabled=true; if(i===item.a)b.classList.add('correct'); });
+  if(oi!==item.a) opts[oi].classList.add('wrong');
+  const fb=document.getElementById(`fb-${key}-${qi}`);
+  fb.innerHTML=(oi===item.a?'✅ 答對了！':'❌ 再想想。')+' '+item.fb;
+  fb.classList.add('show'); typeset(fb);
+}
+
+/* ===== Floating tools ===== */
+function toggleBox(id){
+  document.querySelectorAll('.fp-box').forEach(b=>{ if(b.id!==id)b.classList.remove('open'); });
+  document.getElementById(id).classList.toggle('open');
+}
+function drawNumber(){
+  const mn=+minNo.value, mx=+maxNo.value;
+  if(mx<mn){document.getElementById('drawResult').textContent='範圍錯';return;}
+  document.getElementById('drawResult').textContent=Math.floor(Math.random()*(mx-mn+1))+mn;
+}
+let timerInt=null, timerLeft=0;
+function fmtT(s){const m=Math.floor(s/60),ss=s%60;return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');}
+function startTimer(){ if(timerInt)return; if(timerLeft<=0)timerLeft=(+timerMin.value)*60; timerInt=setInterval(()=>{ timerLeft--; document.getElementById('timerDisplay').textContent=fmtT(timerLeft); if(timerLeft<=0){clearInterval(timerInt);timerInt=null;alert('時間到！');} },1000); }
+function stopTimer(){ clearInterval(timerInt); timerInt=null; }
+function resetTimer(){ stopTimer(); timerLeft=0; document.getElementById('timerDisplay').textContent='00:00'; }
+
+/* ===== Pen (shared CockpitPen; runs after load so deferred pen.js is ready; guarded if absent) ===== */
+window.addEventListener('load',function initPen(){
+  const pc=document.getElementById('pen'), btn=document.getElementById('penBtn');
+  const tools=document.getElementById('penTools'), clr=document.getElementById('penClr');
+  if(!pc||!window.CockpitPen){ if(btn&&btn.closest('.penbar')) btn.closest('.penbar').style.display='none'; return; }
+  let pcol='#ffd54f', pa=false;
+  const penE=CockpitPen.mount({canvas:pc,color:()=>pcol,active:()=>pa,tools:tools,like:clr});
+  btn.addEventListener('click',()=>{pa=!pa;pc.classList.toggle('active',pa);btn.classList.toggle('on',pa);btn.setAttribute('aria-pressed',pa);tools.style.display=pa?'inline-flex':'none';if(!pa)penE.reset();});
+  document.querySelectorAll('.penbar .sw').forEach(s=>s.addEventListener('click',()=>{pcol=s.dataset.c;}));
+  clr.addEventListener('click',()=>penE.clear());
+});
+
+/* ===== Resize ===== */
+window.addEventListener('resize',()=>{ if(angCanvas){resizeAng();render();} });
+</script>
+</body>
+</html>
