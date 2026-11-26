@@ -43,6 +43,35 @@ header h1{font-size:1.1rem;color:#fff8e1;text-shadow:1px 1px 2px rgba(0,0,0,0.5)
 .btn-big{display:block;width:100%;background:var(--yellow);color:#1a2a1a;border:none;border-radius:24px;padding:14px;font-size:1.15rem;font-weight:700;cursor:pointer;margin-top:12px;min-height:52px;transition:transform 0.1s;}
 .btn-big:hover{background:#ffca28;}
 .btn-big:active{transform:scale(0.98);}
+.btn-board{display:block;width:100%;background:rgba(255,255,255,0.08);color:var(--chalk);border:1px solid rgba(255,255,255,0.3);border-radius:22px;padding:11px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:10px;min-height:48px;}
+.btn-board:hover{background:rgba(255,255,255,0.16);}
+/* login */
+.login{background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:14px;margin-bottom:16px;}
+.login-row{display:flex;gap:10px;margin-bottom:10px;}
+.login input{flex:1;min-width:0;padding:11px 12px;border-radius:8px;border:1px solid #567;background:#0d160d;color:var(--chalk);font-size:1rem;}
+.login #inClass{flex:1.4;}
+.login #inName{width:100%;}
+.login input.err{border-color:var(--red);background:#2a1414;}
+.login-hint{font-size:0.82rem;opacity:0.75;margin-top:8px;}
+.login-hint.err{color:var(--pink);opacity:1;}
+/* leaderboard */
+.board-filter{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
+.board-filter select{padding:8px 12px;border-radius:8px;border:1px solid #567;background:#0d160d;color:var(--chalk);}
+.board-list{max-height:52vh;overflow-y:auto;margin-bottom:8px;}
+.board-row{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;background:rgba(0,0,0,0.2);border-radius:8px;padding:9px 12px;margin-bottom:6px;font-size:0.92rem;}
+.board-row.me{background:rgba(255,213,79,0.18);border:1px solid var(--yellow);}
+.board-rank{font-weight:700;color:var(--yellow);text-align:center;}
+.board-row.top1 .board-rank{font-size:1.2rem;}
+.board-name b{color:var(--chalk);}
+.board-name span{opacity:0.65;font-size:0.8rem;margin-left:4px;}
+.board-sc{text-align:right;}
+.board-sc b{color:var(--green);font-size:1.05rem;}
+.board-sc span{display:block;font-size:0.76rem;opacity:0.7;}
+.upload-status{text-align:center;font-size:0.9rem;margin:6px 0 10px;padding:8px;border-radius:8px;}
+.upload-status.ok{background:rgba(129,199,132,0.15);color:var(--green);}
+.upload-status.pending{background:rgba(129,212,250,0.12);color:var(--blue);}
+.upload-status.off{background:rgba(255,255,255,0.06);opacity:0.8;}
+.board-preview{margin:4px 0 12px;}
 .rules{font-size:0.86rem;opacity:0.82;margin-top:14px;line-height:1.9;}
 .rules b{color:var(--green);}
 /* ===== HUD ===== */
@@ -118,6 +147,15 @@ footer{text-align:center;padding:28px 16px;margin-top:20px;border-top:1px dashed
       <div class="start-title">⚔️ 段考闖關挑戰</div>
       <div class="start-sub">範圍：1-4 相似三角形的應用 · 2-1 點直線與圓 · 2-2 圓心角與圓周角</div>
 
+      <div class="login">
+        <div class="login-row">
+          <input type="text" id="inClass" placeholder="班級（可留白）" maxlength="12">
+          <input type="number" id="inSeat" placeholder="座號" min="1" max="99" inputmode="numeric">
+        </div>
+        <input type="text" id="inName" placeholder="姓名（必填）" maxlength="16">
+        <p class="login-hint" id="loginHint">填座號與姓名後開始，成績會上傳到班級排行榜</p>
+      </div>
+
       <div class="level-pick" id="levelPick">
         <div class="level-opt sel" data-mode="adventure">
           <span class="em">🗺️</span>
@@ -134,9 +172,11 @@ footer{text-align:center;padding:28px 16px;margin-top:20px;border-top:1px dashed
       </div>
 
       <button class="btn-big" onclick="startGame()">開始挑戰 ▶</button>
+      <button class="btn-board" onclick="openBoard()">🏆 查看排行榜</button>
 
       <div class="rules">
-        玩法：每題四選一，<b>答對加分</b>、<b>連續答對有連擊加成</b>（最高 ×3）。<br>
+        先填 <b>座號與姓名</b>（班級可留白），結算後成績會自動上傳班級排行榜。<br>
+        每題四選一，<b>答對加分</b>、<b>連續答對有連擊加成</b>（最高 ×3）。<br>
         闖關／隨機模式有 <b>3 條命 ❤️</b>，答錯扣一條；扣光或答完就結算。<br>
         作答後會顯示解析，點「下一題」繼續。右下角有板書畫筆可以算草稿。
       </div>
@@ -174,11 +214,32 @@ footer{text-align:center;padding:28px 16px;margin-top:20px;border-top:1px dashed
         <div>最高連擊<b id="rCombo">0</b></div>
         <div>結果<b id="rClear">—</b></div>
       </div>
-      <div class="wrong-review" id="wrongReview"></div>
+      <div class="upload-status" id="uploadStatus"></div>
+      <div class="board-preview" id="boardPreview"></div>
       <button class="btn-big" onclick="location.reload()">🔄 再玩一次</button>
+      <button class="btn-board" onclick="openBoard()">🏆 完整排行榜</button>
+      <div class="wrong-review" id="wrongReview"></div>
       <div style="text-align:center;margin-top:14px;">
         <a class="btn-home-nav" href="exam-115-9a-2/index.html" onclick="return goReview()">📘 去複習教材訂正</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== LEADERBOARD ===== -->
+  <section class="screen" id="boardScreen">
+    <div class="card">
+      <div class="start-title">🏆 班級排行榜</div>
+      <div class="board-filter">
+        <select id="boardMode" onchange="renderBoard()">
+          <option value="all">全部模式</option>
+          <option value="adventure">闖關模式</option>
+          <option value="random">隨機綜合</option>
+          <option value="sudden">一命地獄</option>
+        </select>
+        <button class="btn-board" style="margin:0;width:auto;padding:8px 16px" onclick="loadBoard()">🔄 重新整理</button>
+      </div>
+      <div class="board-list" id="boardList"><p style="text-align:center;opacity:0.7">載入中…</p></div>
+      <button class="btn-big" onclick="show('startScreen')">⬅ 回開始畫面</button>
     </div>
   </section>
 
@@ -209,6 +270,13 @@ footer{text-align:center;padding:28px 16px;margin-top:20px;border-top:1px dashed
 <script>
 /* ===== KaTeX ===== */
 function typeset(el){ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false}],throwOnError:false}); }
+
+/* ===== 排行榜後端設定 =====
+   部署 Google Apps Script 網頁應用程式後，把網址貼到下面 SCRIPT_URL（兩個引號之間）。
+   留空時遊戲照常可玩，只是不上傳成績、排行榜顯示「尚未設定」。 */
+const SCRIPT_URL = "";
+let player = {cls:"", seat:"", name:""};
+let lastResult = null;
 
 /* ===== Question bank ===== */
 const BANK={
@@ -267,6 +335,15 @@ function buildQueue(){
 }
 
 function startGame(){
+  // 驗證登入：座號與姓名必填
+  const seatEl=document.getElementById('inSeat'), nameEl=document.getElementById('inName'), hint=document.getElementById('loginHint');
+  const seat=seatEl.value.trim(), name=nameEl.value.trim(), cls=document.getElementById('inClass').value.trim();
+  let bad=false;
+  seatEl.classList.toggle('err', !seat); nameEl.classList.toggle('err', !name);
+  if(!seat||!name){ bad=true; }
+  if(bad){ hint.textContent='請先填座號與姓名再開始'; hint.classList.add('err'); return; }
+  hint.classList.remove('err'); hint.textContent='填座號與姓名後開始，成績會上傳到班級排行榜';
+  player={cls:cls, seat:seat, name:name};
   buildQueue();
   idx=0;score=0;comboN=0;maxCombo=0;correctN=0;wrongList=[];
   lives = (mode==='sudden')?1:3;
@@ -379,15 +456,90 @@ function endGame(){
   } else {
     wr.innerHTML='<h3 style="color:#81c784">🎉 全部答對，太強了！</h3>';
   }
+  lastResult={cls:player.cls,seat:player.seat,name:player.name,score:score,correct:correctN,total:total,accuracy:accAll,bestCombo:maxCombo,mode:mode,cleared:(lives>0&&idx>=total-1)};
   show('resultScreen');
   typeset(document.getElementById('resultScreen'));
+  uploadScore();
 }
 
 function goReview(){ return true; }
 
+/* ===== 上傳成績 + 排行榜（JSONP，避開 CORS） ===== */
+function uploadScore(){
+  const st=document.getElementById('uploadStatus'), bp=document.getElementById('boardPreview');
+  if(!SCRIPT_URL){ st.className='upload-status off'; st.textContent='（尚未設定排行榜後端，成績未上傳）'; bp.innerHTML=''; return; }
+  st.className='upload-status pending'; st.textContent='成績上傳中…';
+  const body=JSON.stringify({action:'add', ...lastResult});
+  fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body})
+    .then(()=>{ st.className='upload-status ok'; st.textContent='✅ 成績已上傳到班級排行榜'; setTimeout(()=>loadBoard(true),800); })
+    .catch(()=>{ st.className='upload-status off'; st.textContent='⚠️ 成績上傳失敗，請檢查網路'; });
+}
+
+let boardData=[];
+function jsonp(url){
+  return new Promise((resolve,reject)=>{
+    const cb='cb_'+Date.now()+Math.floor(Math.random()*1000);
+    const s=document.createElement('script');
+    const to=setTimeout(()=>{cleanup();reject(new Error('timeout'));},12000);
+    function cleanup(){ clearTimeout(to); delete window[cb]; s.remove(); }
+    window[cb]=(data)=>{ cleanup(); resolve(data); };
+    s.onerror=()=>{ cleanup(); reject(new Error('script error')); };
+    s.src=url+(url.indexOf('?')<0?'?':'&')+'action=list&callback='+cb;
+    document.body.appendChild(s);
+  });
+}
+function loadBoard(previewOnly){
+  const list=document.getElementById('boardList');
+  if(!SCRIPT_URL){
+    const msg='<p style="text-align:center;opacity:0.75;line-height:2">排行榜後端尚未設定。<br>設定完成後這裡會顯示全班即時排名。</p>';
+    if(!previewOnly) list.innerHTML=msg;
+    document.getElementById('boardPreview').innerHTML='';
+    return;
+  }
+  if(!previewOnly) list.innerHTML='<p style="text-align:center;opacity:0.7">載入中…</p>';
+  jsonp(SCRIPT_URL).then(data=>{
+    boardData=Array.isArray(data)?data:(data.rows||[]);
+    renderBoard();
+    if(lastResult) renderPreview();
+  }).catch(()=>{
+    if(!previewOnly) list.innerHTML='<p style="text-align:center;color:#ff8a80">排行榜載入失敗，請稍後重新整理</p>';
+  });
+}
+function isMe(r){ return lastResult && r.name===lastResult.name && String(r.seat)===String(lastResult.seat) && (r.cls||'')===(lastResult.cls||''); }
+function rowHTML(r,rank){
+  const medal = rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':rank;
+  const sub = (r.cls?r.cls+' ':'')+(r.seat?('#'+r.seat):'');
+  return `<div class="board-row${rank===1?' top1':''}${isMe(r)?' me':''}">
+    <div class="board-rank">${medal}</div>
+    <div class="board-name"><b>${esc(r.name||'匿名')}</b><span>${esc(sub)}</span></div>
+    <div class="board-sc"><b>${r.score}</b><span>${r.accuracy}%・連擊${r.bestCombo||0}</span></div>
+  </div>`;
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function renderBoard(){
+  const list=document.getElementById('boardList');
+  const m=document.getElementById('boardMode').value;
+  let rows=boardData.slice();
+  if(m!=='all') rows=rows.filter(r=>r.mode===m);
+  rows.sort((a,b)=>b.score-a.score);
+  if(!rows.length){ list.innerHTML='<p style="text-align:center;opacity:0.7">還沒有紀錄，快來當第一個！</p>'; return; }
+  list.innerHTML=rows.slice(0,50).map((r,i)=>rowHTML(r,i+1)).join('');
+}
+function renderPreview(){
+  const bp=document.getElementById('boardPreview');
+  let rows=boardData.filter(r=>r.mode===lastResult.mode).sort((a,b)=>b.score-a.score);
+  const top=rows.slice(0,3);
+  let myRank=rows.findIndex(isMe)+1;
+  let html='<div style="text-align:center;font-size:0.85rem;opacity:0.8;margin-bottom:6px">本模式排行榜前三名'+(myRank>0?`　你排第 ${myRank} 名`:'')+'</div>';
+  html+=top.map((r,i)=>rowHTML(r,i+1)).join('');
+  bp.innerHTML=html;
+}
+function openBoard(){ show('boardScreen'); loadBoard(); }
+
 /* ===== Pen (shared CockpitPen; after load; guarded) ===== */
 window.addEventListener('load',function(){
   typeset(document.body);
+  if(!SCRIPT_URL){ const h=document.getElementById('loginHint'); if(h) h.textContent='填座號與姓名後開始（排行榜後端尚未設定）'; }
   const pc=document.getElementById('pen'), btn=document.getElementById('penBtn');
   const tools=document.getElementById('penTools'), clr=document.getElementById('penClr');
   if(!pc||!window.CockpitPen){ if(btn&&btn.closest('.penbar')) btn.closest('.penbar').style.display='none'; return; }
