@@ -272,9 +272,11 @@ footer{text-align:center;padding:28px 16px;margin-top:20px;border-top:1px dashed
 function typeset(el){ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false}],throwOnError:false}); }
 
 /* ===== 排行榜後端設定 =====
-   部署 Google Apps Script 網頁應用程式後，把網址貼到下面 SCRIPT_URL（兩個引號之間）。
-   留空時遊戲照常可玩，只是不上傳成績、排行榜顯示「尚未設定」。 */
+   SCRIPT_URL：部署 Google Apps Script 後，把 /exec 網址貼進兩個引號之間；留空時遊戲照常可玩，排行榜顯示「尚未設定」。
+   GAME_ID：這個遊戲的代號。多個遊戲可共用同一個 SCRIPT_URL，後端會依 GAME_ID 把成績分到各自的分頁、排行榜也只讀自己這一頁。
+            每做一個新遊戲就換一個不重複的 GAME_ID 即可。 */
 const SCRIPT_URL = "";
+const GAME_ID = "exam-115-9a-2";
 let player = {cls:"", seat:"", name:""};
 let lastResult = null;
 
@@ -469,7 +471,7 @@ function uploadScore(){
   const st=document.getElementById('uploadStatus'), bp=document.getElementById('boardPreview');
   if(!SCRIPT_URL){ st.className='upload-status off'; st.textContent='（尚未設定排行榜後端，成績未上傳）'; bp.innerHTML=''; return; }
   st.className='upload-status pending'; st.textContent='成績上傳中…';
-  const body=JSON.stringify({action:'add', ...lastResult});
+  const body=JSON.stringify({action:'add', game:GAME_ID, ...lastResult});
   fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body})
     .then(()=>{ st.className='upload-status ok'; st.textContent='✅ 成績已上傳到班級排行榜'; setTimeout(()=>loadBoard(true),800); })
     .catch(()=>{ st.className='upload-status off'; st.textContent='⚠️ 成績上傳失敗，請檢查網路'; });
@@ -484,7 +486,7 @@ function jsonp(url){
     function cleanup(){ clearTimeout(to); delete window[cb]; s.remove(); }
     window[cb]=(data)=>{ cleanup(); resolve(data); };
     s.onerror=()=>{ cleanup(); reject(new Error('script error')); };
-    s.src=url+(url.indexOf('?')<0?'?':'&')+'action=list&callback='+cb;
+    s.src=url+(url.indexOf('?')<0?'?':'&')+'action=list&game='+encodeURIComponent(GAME_ID)+'&callback='+cb;
     document.body.appendChild(s);
   });
 }
