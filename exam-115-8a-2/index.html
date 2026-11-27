@@ -159,6 +159,28 @@ table.div td.c.red,.red{color:var(--red)}
 .verdict.good,.verdict.miss{font-weight:700}
 .verdict.good{color:var(--yellow)}
 .verdict.miss{color:var(--red)}
+/* 班級排行榜 */
+.lbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+body.teacher .lbbar{display:none}
+.lbbar input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:.95rem}
+.lbbar #lbClass{width:7.5em}.lbbar #lbSeat{width:5em}.lbbar #lbName{width:8em}
+.lbbar input.err{border-color:var(--red)}
+.lb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.act.primary{background:var(--yellow);color:#3a2d12;border-color:var(--yellow);font-weight:700}
+.lb-hint{flex-basis:100%;font-size:.85rem;color:var(--muted)}
+.lb-hint.err{color:var(--red)}.lb-hint.ok{color:var(--yellow)}
+.lb-modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.lb-modal[hidden]{display:none}
+.lb-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;max-height:86vh;display:flex;flex-direction:column;padding:18px}
+.lb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.lb-head h3{color:var(--yellow);margin:0}
+.lb-sub{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.lb-list{overflow-y:auto;flex:1;margin-bottom:10px;min-height:80px}
+.lb-row{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:.92rem}
+.lb-row.me{border-color:var(--yellow);background:rgba(255,213,79,.12)}
+.lb-rank{text-align:center;font-weight:700;color:var(--yellow)}
+.lb-nm b{color:var(--ink)}.lb-nm span{color:var(--muted);font-size:.8rem;margin-left:4px}
+.lb-sc{text-align:right}.lb-sc b{color:var(--yellow);font-size:1.05rem}.lb-sc span{display:block;font-size:.76rem;color:var(--muted)}
 
 .sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
 .sol summary{cursor:pointer;font-weight:700;color:var(--blue);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
@@ -278,6 +300,17 @@ body.penning #chalk{pointer-events:auto;cursor:crosshair}
     <div class="status" id="status" role="status" aria-live="polite"></div>
   </div>
 
+  <div class="lbbar" id="lbbar">
+    <input id="lbClass" type="text" placeholder="班級(可留白)" maxlength="12" autocomplete="off">
+    <input id="lbSeat" type="number" placeholder="座號" min="1" max="99" inputmode="numeric">
+    <input id="lbName" type="text" placeholder="姓名" maxlength="16" autocomplete="off">
+    <div class="lb-actions">
+      <button type="button" class="act primary" id="lbSubmit">交卷上傳成績</button>
+      <button type="button" class="act" id="lbOpen">🏆 排行榜</button>
+    </div>
+    <div class="lb-hint" id="lbHint">作答後填座號+姓名「交卷上傳成績」，就能進班級排行榜</div>
+  </div>
+
   <section aria-labelledby="h-choice">
     <div class="sec"><h2 id="h-choice">選擇題</h2><small>共 32 題,每單元 8 題</small></div>
     <div class="filters">
@@ -336,6 +369,14 @@ body.penning #chalk{pointer-events:auto;cursor:crosshair}
     </div>
   </section>
   <button type="button" class="fab-btn" id="toolbtn" aria-expanded="false" aria-controls="panel">課堂工具</button>
+</div>
+<div class="lb-modal" id="lbModal" hidden>
+  <div class="lb-card">
+    <div class="lb-head"><h3>🏆 班級排行榜</h3><button type="button" class="act" id="lbClose">關閉</button></div>
+    <div class="lb-sub" id="lbSub"></div>
+    <div class="lb-list" id="lbList"></div>
+    <button type="button" class="act" id="lbRefresh">🔄 重新整理</button>
+  </div>
 </div>
 <script>
 (function(){
@@ -614,6 +655,37 @@ document.querySelector('.pills').addEventListener('click',function(e){
   if(b.dataset.unit){STATE.unit=b.dataset.unit;applyState();$('h-choice').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}
   else if(b.dataset.go){$(b.dataset.go).scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}
 });
+/* ---------- 班級排行榜 ---------- */
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxKe1CjWNmCoBiF8bgmRy60vE3cg0Qhh5ENMasyQbh8rWgRqqCSL3iXooEWPTLy_NKM0w/exec";
+var GAME_ID="exam-115-8a-2";
+var MAXSCORE=QS.length*4,lbMe=null,lbData=[];
+function lbEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function lbScore(){var correct=0,answered=0,total=QS.length;for(var i=0;i<QS.length;i++){var p=STATE.picked[QS[i].n];if(typeof p==='number'){answered++;if(p===QS[i].ans)correct++;}}return {correct:correct,answered:answered,total:total,score:correct*4,accuracy:Math.round(correct/total*100)};}
+function lbSubmitFn(){
+  if(!SCRIPT_URL){$('lbHint').className='lb-hint err';$('lbHint').textContent='排行榜後端尚未設定';return;}
+  var seat=$('lbSeat').value.trim(),name=$('lbName').value.trim(),cls=$('lbClass').value.trim();
+  $('lbSeat').classList.toggle('err',!seat);$('lbName').classList.toggle('err',!name);
+  if(!seat||!name){$('lbHint').className='lb-hint err';$('lbHint').textContent='請先填座號與姓名';return;}
+  var r=lbScore();
+  if(r.answered===0){$('lbHint').className='lb-hint err';$('lbHint').textContent='還沒作答，先答題再交卷';return;}
+  if(!window.confirm('已作答 '+r.answered+' / '+r.total+' 題，得分 '+r.score+' / '+MAXSCORE+'。確定交卷上傳？')) return;
+  lbMe={cls:cls,seat:seat,name:name,score:r.score};
+  var body=JSON.stringify({action:'add',game:GAME_ID,cls:cls,seat:seat,name:name,score:r.score,correct:r.correct,total:r.total,accuracy:r.accuracy,bestCombo:'',mode:'exam',cleared:(r.answered===r.total)});
+  $('lbHint').className='lb-hint';$('lbHint').textContent='成績上傳中…';
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
+    .then(function(){$('lbSubmit').disabled=true;$('lbSubmit').textContent='已交卷 ✓';$('lbHint').className='lb-hint ok';$('lbHint').textContent='✅ 已上傳，得分 '+r.score+' / '+MAXSCORE;setTimeout(lbOpenFn,500);})
+    .catch(function(){$('lbHint').className='lb-hint err';$('lbHint').textContent='⚠️ 上傳失敗，請檢查網路';});
+}
+function lbJsonp(){return new Promise(function(res,rej){var cb='lbcb_'+Date.now()+Math.floor(Math.random()*1000);var s=document.createElement('script');var to=setTimeout(function(){clean();rej();},12000);function clean(){clearTimeout(to);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);}window[cb]=function(d){clean();res(d);};s.onerror=function(){clean();rej();};s.src=SCRIPT_URL+(SCRIPT_URL.indexOf('?')<0?'?':'&')+'action=list&game='+encodeURIComponent(GAME_ID)+'&callback='+cb;document.body.appendChild(s);});}
+function lbIsMe(r){return lbMe&&r.name===lbMe.name&&String(r.seat)===String(lbMe.seat)&&(r.cls||'')===(lbMe.cls||'');}
+function lbRender(){var list=$('lbList');var rows=lbData.slice().sort(function(a,b){return b.score-a.score;});if(!rows.length){list.innerHTML='<p style="text-align:center;color:var(--muted)">還沒有紀錄，當第一個交卷的人！</p>';return;}var html='';for(var i=0;i<rows.length&&i<50;i++){var r=rows[i],rank=i+1;var medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':rank;var sub=(r.cls?r.cls+' ':'')+(r.seat?('#'+r.seat):'');html+='<div class="lb-row'+(lbIsMe(r)?' me':'')+'"><div class="lb-rank">'+medal+'</div><div class="lb-nm"><b>'+lbEsc(r.name||'匿名')+'</b><span>'+lbEsc(sub)+'</span></div><div class="lb-sc"><b>'+r.score+'</b><span>'+r.accuracy+'%</span></div></div>';}list.innerHTML=html;}
+function lbLoad(){var list=$('lbList');if(!SCRIPT_URL){list.innerHTML='<p style="text-align:center;color:var(--muted)">排行榜後端尚未設定。</p>';return;}list.innerHTML='<p style="text-align:center;color:var(--muted)">載入中…</p>';lbJsonp().then(function(d){lbData=Array.isArray(d)?d:[];lbRender();}).catch(function(){list.innerHTML='<p style="text-align:center;color:var(--red)">載入失敗，請稍後重新整理</p>';});}
+function lbOpenFn(){$('lbSub').textContent='第 '+GAME_ID.replace('exam-115-8a-','')+' 次段考複習 · 依得分排序（滿分 '+MAXSCORE+'）';$('lbModal').hidden=false;lbLoad();}
+$('lbSubmit').addEventListener('click',lbSubmitFn);
+$('lbOpen').addEventListener('click',lbOpenFn);
+$('lbClose').addEventListener('click',function(){$('lbModal').hidden=true;});
+$('lbRefresh').addEventListener('click',lbLoad);
+$('lbModal').addEventListener('click',function(e){if(e.target===this)this.hidden=true;});
 applyState();
 })();
 </script>
