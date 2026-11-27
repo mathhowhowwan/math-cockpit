@@ -275,7 +275,7 @@ function typeset(el){ if(window.renderMathInElement) renderMathInElement(el,{del
    SCRIPT_URL：部署 Google Apps Script 後，把 /exec 網址貼進兩個引號之間；留空時遊戲照常可玩，排行榜顯示「尚未設定」。
    GAME_ID：這個遊戲的代號。多個遊戲可共用同一個 SCRIPT_URL，後端會依 GAME_ID 把成績分到各自的分頁、排行榜也只讀自己這一頁。
             每做一個新遊戲就換一個不重複的 GAME_ID 即可。 */
-const SCRIPT_URL = "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxKe1CjWNmCoBiF8bgmRy60vE3cg0Qhh5ENMasyQbh8rWgRqqCSL3iXooEWPTLy_NKM0w/exec";
 const GAME_ID = "exam-115-9a-2";
 let player = {cls:"", seat:"", name:""};
 let lastResult = null;
