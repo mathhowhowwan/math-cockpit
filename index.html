@@ -6,7 +6,7 @@
 <title>數學練功房</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:#1a2a1a;color:#e8e4d8;font-family:'Segoe UI',sans-serif;min-height:100vh;}
+body{background:#1a2a1a;color:#e8e4d8;font-family:'Segoe UI','Microsoft JhengHei','PingFang TC',sans-serif;min-height:100vh;}
 header{background:linear-gradient(135deg,#8d6e4a,#6d4c41);padding:24px 32px;
   border-bottom:4px solid #5d4037;}
 header h1{font-size:1.8rem;color:#fff8e1;text-shadow:1px 1px 3px rgba(0,0,0,0.7);}
@@ -17,7 +17,7 @@ header p{color:#d7ccc8;margin-top:6px;}
 .hub-links{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:12px;}
 .hub-links .hub-link{margin-top:0;}
 @media (max-width:360px){.hub-links{gap:8px;}.hub-links .hub-link{padding:4px 10px;font-size:0.8rem;}}
-main{max-width:900px;margin:40px auto;padding:0 20px;}
+main{max-width:900px;margin:28px auto 40px;padding:0 20px;}
 h2{font-size:1.1rem;color:#a5d6a7;margin-bottom:20px;padding-bottom:8px;
   border-bottom:1px dashed #4a6741;}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
@@ -27,203 +27,212 @@ h2{font-size:1.1rem;color:#a5d6a7;margin-bottom:20px;padding-bottom:8px;
   padding:20px;transition:all 0.2s;
 }
 .unit-card:hover{background:#2a3a2a;border-color:#8d6e4a;transform:translateY(-2px);}
+.unit-card.exam{border-color:#8d6e4a;}
 .unit-card h3{color:#ffd54f;font-size:1.05rem;margin-bottom:8px;}
 .unit-card p{font-size:0.85rem;color:#a5a5a5;line-height:1.5;}
 .badges{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
 .badge{background:#2a3a2a;border:1px solid #4a6741;border-radius:12px;
   padding:2px 10px;font-size:0.75rem;color:#81d4fa;}
+.badge.yr{color:#ffd54f;border-color:#8d6e4a;}
+.badge.ver{color:#ffab91;border-color:#6d4c41;}
 footer{text-align:center;padding:30px;color:#555;font-size:0.8rem;}
+
+/* 篩選列 */
+.filters{position:sticky;top:0;z-index:5;background:#1a2a1a;padding:12px 0 10px;margin-bottom:20px;border-bottom:1px solid #4a6741;display:grid;gap:8px;}
+.frow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.flab{font-size:0.8rem;color:#a5d6a7;width:3.2em;flex:none;letter-spacing:.05em;}
+.chip{font:inherit;font-size:0.85rem;padding:3px 12px;border:1px solid #4a6741;background:#1e301e;color:#e8e4d8;border-radius:14px;cursor:pointer;line-height:1.6;min-height:32px;}
+.chip:hover{border-color:#8d6e4a;}
+.chip[aria-pressed="true"]{background:#ffd54f;border-color:#ffd54f;color:#3a2d12;font-weight:700;}
+.chip:disabled{opacity:.35;cursor:default;}
+.chip em{font-style:normal;font-size:0.75rem;opacity:.75;margin-left:3px;}
+.factions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:0.8rem;color:#a5a5a5;}
+.act{font:inherit;font-size:0.8rem;padding:3px 12px;border:1px dashed #a5a5a5;background:transparent;color:#e8e4d8;border-radius:14px;cursor:pointer;min-height:30px;}
+.act:hover{border-color:#ffd54f;color:#ffd54f;}
+#copied{color:#a5d6a7;}
+.group{margin-bottom:44px;}
+.ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.ghead h2{margin:0;border:0;padding:0;font-size:1.25rem;color:#fff8e1;}
+.ghead span{font-size:0.85rem;color:#a5a5a5;}
+.sub{margin:18px 0 14px;}
+.empty{color:#a5a5a5;padding:30px 0;text-align:center;line-height:1.8;}
+.empty[hidden]{display:none;}
+@media (max-width:520px){.filters{position:static;gap:6px;}.frow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}.frow::-webkit-scrollbar{display:none;}.flab{width:3.4em;font-size:0.75rem;}.chip{white-space:nowrap;flex:none;}}
 </style>
 </head>
 <body>
 <header>
   <h1>📐 數學練功房</h1>
-  <p>選單元、做題目、檢查答案，從這裡開始</p>
+  <p>選年級、選單元、做題目、檢查答案，從這裡開始</p>
   <div class="hub-links">
     <a class="hub-link" href="https://mathhowhowwan.github.io/math-hub/" target="_top">← 回數學教學中心</a>
     <a class="hub-link" href="https://mathhowhowwan.github.io/mathgame/" target="_top">🎮 數學小遊戲</a>
   </div>
 </header>
 <main>
-  <h2>🎒 八年級上學期（南一・共 5 章）</h2>
-  <h2 style="margin-top:24px">📖 單元教材</h2>
-  <div class="grid">
-    <a class="unit-card" href="8a-2-3-pythagoras/index.html">
-      <h3>📐 2-3 畢氏定理</h3>
-      <p>面積證明、求邊長與高、平方根作圖、梯子與螢幕應用、坐標距離；6 個互動探索與12 題即時檢核。</p>
-      <div class="badges"><span class="badge">八年級上</span><span class="badge">第二章 平方根與畢氏定理</span><span class="badge">6 重點</span></div>
-    </a>
-
-    <a class="unit-card" href="8a-2-3-pythagoras-interactive/index.html">
-      <h3>📐 2-3 畢氏定理（互動版）</h3>
-      <p>面積拼圖、求邊長、正三角形與斜邊上的高、畢氏螺線、梯子與螢幕應用、距離公式；6 個互動探索與 12 題即時檢核。</p>
-      <div class="badges"><span class="badge">八年級上</span><span class="badge">第二章 平方根與畢氏定理</span><span class="badge">6 重點</span></div>
-    </a>
-
-    <a class="unit-card" href="8a-2-2-radicals/index.html">
-      <h3>√ 2-2 根式的運算</h3>
-      <p>根式乘除、最簡根式、同類方根、乘法公式與有理化分母；21 張教學卡、21 題測驗及可列印學習單。</p>
-      <div class="badges">
-        <span class="badge">八年級上</span>
-        <span class="badge">第二章 平方根與畢氏定理</span>
-        <span class="badge">7 重點</span>
-      </div>
-    </a>
-    <a class="unit-card" href="8a-2-2-radicals-interactive/index.html">
-      <h3>√ 2-2 根式的運算（互動版）</h3>
-      <p>7 個重點的互動驗算機：乘除、最簡根式、有理化分母、同類方根、乘法公式、近似值誤差比較；14 題即時檢核。</p>
-      <div class="badges"><span class="badge">八年級上</span><span class="badge">第二章 平方根與畢氏定理</span><span class="badge">7 重點</span></div>
-    </a>
-
-    <a class="unit-card" href="8a-3-1-factoring/index.html">
-      <h3>✂️ 3-1 提公因式法與乘法公式因式分解</h3>
-      <p>因式與倍式、提單項式與一次式公因式、平方差與完全平方公式、綜合判斷機；6 個互動探索與 12 題即時檢核。</p>
-      <div class="badges"><span class="badge">八年級上</span><span class="badge">第三章 因式分解</span><span class="badge">6 重點</span></div>
-    </a>
-
-    <a class="unit-card" href="8a-3-2-cross-factoring/index.html">
-      <h3>❌ 3-2 利用十字交乘法因式分解</h3>
-      <p>地毯面積模型、二次項係數為 1 與不為 1 的十字交乘、提公因數與提負號、地毯拼圖與會考題；7 個互動探索與 14 題即時檢核，附牛刀小試 1～8 解答。</p>
-      <div class="badges"><span class="badge">八年級上</span><span class="badge">第三章 因式分解</span><span class="badge">5 重點</span></div>
-    </a>
-  </div>
-  <h2 style="margin-top:32px">📝 複習資源／段考</h2>
-  <div class="grid">
-    <a class="unit-card" href="exam-115-8a-1/index.html" style="border-color:#8d6e4a">
-      <h3>📝 第 1 次段考數學</h3>
-      <p>22 題選擇題解析與自測模式，附公式速查、抽籤、計時與粉筆畫筆</p>
-      <div class="badges">
-        <span class="badge">115 學年度</span>
-        <span class="badge">八年級上</span>
-        <span class="badge">多項式</span>
-        <span class="badge">乘法公式</span>
-        <span class="badge">平方根</span>
-      </div>
-    </a>
-    <a class="unit-card" href="exam-115-8a-2/index.html" style="border-color:#8d6e4a">
-      <h3>📝 第 2 次段考複習</h3>
-      <p>32 題選擇題解析與自測模式、4 題計算題，附公式速查、抽籤、計時與粉筆畫筆</p>
-      <div class="badges">
-        <span class="badge">115 學年度</span>
-        <span class="badge">八年級上</span>
-        <span class="badge">根式運算</span>
-        <span class="badge">畢氏定理</span>
-        <span class="badge">因式分解</span>
-      </div>
-    </a>
-    <a class="unit-card" href="exam-115-8a-2-paper/index.html" style="border-color:#8d6e4a">
-      <h3>✅ 第 2 次段考 試卷訂正</h3>
-      <p>北政段考原題 20 題選擇＋3 題非選；答錯先看「你選的錯在哪」再訂正，非選題分段提示</p>
-      <div class="badges">
-        <span class="badge">115 學年度</span>
-        <span class="badge">八年級上</span>
-        <span class="badge">自主訂正</span>
-      </div>
-    </a>
-  </div>
-  <p style="margin-top:12px;font-size:0.85rem;color:#a5a5a5">各章單元陸續新增中。</p>
-
-  <h2 style="margin-top:48px">🎓 九年級上學期（第二章 圓）</h2>
-  <h2 style="margin-top:24px">📖 單元教材</h2>
-  <div class="grid">
-    <a class="unit-card" href="9a-2-1-circle-position/index.html">
-      <h3>⭕ 2-1 點、直線與圓之間的位置關係</h3>
-      <p>圓的名詞、弧長與扇形面積、點與圓、直線與圓（切線性質）、切線段、弦與弦心距；6 個互動探索與 18 題即時檢核。</p>
-      <div class="badges"><span class="badge">九年級上</span><span class="badge">第二章 圓</span><span class="badge">6 重點</span></div>
-    </a>
-    <a class="unit-card" href="9a-2-2-circle-angles/index.html">
-      <h3>⭕ 2-2 圓心角、圓周角與弧的關係</h3>
-      <p>圓心角與弧、等弧對等弦、圓周角與半圓、平行弦截弧、圓內接四邊形、內輪差素養題；6 個互動探索與 12 題即時檢核。</p>
-      <div class="badges"><span class="badge">九年級上</span><span class="badge">第二章 圓</span><span class="badge">6 重點</span></div>
-    </a>
-  </div>
-
-  <h2 style="margin-top:32px">📝 複習資源／段考</h2>
-  <div class="grid">
-    <a class="unit-card" href="exam-115-9a-2/index.html" style="border-color:#8d6e4a">
-      <h3>📝 第 2 次段考複習</h3>
-      <p>範圍：1-4 相似三角形的應用、2-1 點直線與圓、2-2 圓心角與圓周角。重點卡片、互動計算工具、即時小測驗與總複習速記表。</p>
-      <div class="badges"><span class="badge">115 學年度</span><span class="badge">九年級上</span><span class="badge">1-4・2-1・2-2</span></div>
-    </a>
-    <a class="unit-card" href="exam-115-9a-2-game/index.html" style="border-color:#8d6e4a">
-      <h3>🎮 第 2 次段考闖關挑戰</h3>
-      <p>段考範圍的問答闖關遊戲：三關主題、答對連擊加成、生命值與結算錯題訂正。課堂競賽或個人複習都適用。</p>
-      <div class="badges"><span class="badge">115 學年度</span><span class="badge">九年級上</span><span class="badge">闖關遊戲</span></div>
-    </a>
-  </div>
-
-  <h2 style="margin-top:48px">📚 七年級下學期 · 已完成單元</h2>
-  <div class="grid">
-    <a class="unit-card" href="3-1-proportion/index.html">
-      <h3>📐 3-1 比例式</h3>
-      <p>比與比值、相等的比、比例式外內項性質、設 r 法、比例應用</p>
-      <div class="badges">
-        <span class="badge">七年級下</span>
-        <span class="badge">第三章 比例</span>
-        <span class="badge">5 重點</span>
-      </div>
-    </a>
-    <a class="unit-card" href="3-2-proportion/index.html">
-      <h3>📐 3-2 正比與反比</h3>
-      <p>正比定義 y=kx、判別正比、正比關係式、反比定義 xy=k、判別反比、反比關係式與應用</p>
-      <div class="badges">
-        <span class="badge">七年級下</span>
-        <span class="badge">第三章 比例</span>
-        <span class="badge">6 重點</span>
-      </div>
-    </a>
-    <a class="unit-card" href="4-1-inequality/index.html">
-      <h3>⚖️ 4-1 一元一次不等式</h3>
-      <p>不等符號、列不等式、不等式的解、數線表示法、解一元一次不等式及應用</p>
-      <div class="badges">
-        <span class="badge">七年級下</span>
-        <span class="badge">第四章 不等式</span>
-        <span class="badge">6 重點</span>
-      </div>
-    </a>
-    <a class="unit-card" href="4-2-inequality-solve/index.html">
-      <h3>⚖️ 4-2 解一元一次不等式及其應用</h3>
-      <p>加減乘除運算性質、乘除負數翻轉、移項法則、分數小數係數、折扣/數量分配/費用比較應用問題</p>
-      <div class="badges">
-        <span class="badge">七年級下</span>
-        <span class="badge">第四章 不等式</span>
-        <span class="badge">5 重點</span>
-      </div>
-    </a>
-    <a class="unit-card" href="5-1-statistics/index.html">
-      <h3>📊 5-1 統計圖表與平均數、中位數、眾數</h3>
-      <p>統計圖表判讀（長條/折線/圓形/直方/列聯表）、次數分配表、平均數、中位數、眾數</p>
-      <div class="badges">
-        <span class="badge">七年級下</span>
-        <span class="badge">第五章 統計</span>
-        <span class="badge">5 重點</span>
-      </div>
-    </a>
-    <a class="unit-card" href="6-1-geometry/index.html">
-      <h3>📐 6-1 幾何圖形、線對稱與三視圖</h3>
-      <p>幾何符號（點線段射線角多邊形）、垂直與距離、線對稱圖形定義與性質、三視圖（前/右/上視圖）</p>
-      <div class="badges">
-        <span class="badge">七年級下</span>
-        <span class="badge">第六章 生活中的幾何圖形</span>
-        <span class="badge">5 重點</span>
-      </div>
-    </a>
-  </div>
-
-  <h2 style="margin-top:40px">📝 七年級下學期 · 複習資源</h2>
-  <div class="grid">
-    <a class="unit-card" href="review/index.html" style="border-color:#8d6e4a">
-      <h3>📋 期中複習 2-2 ～ 4-1</h3>
-      <p>四章重點複習卡 + 12 題小測驗，一頁滾動完成複習</p>
-      <div class="badges">
-        <span class="badge">2-2 二元一次方程式圖形</span>
-        <span class="badge">3-1 比例式</span>
-        <span class="badge">3-2 正比與反比</span>
-        <span class="badge">4-1 不等式</span>
-      </div>
-    </a>
-  </div>
+  <section class="filters" aria-label="篩選">
+    <div class="frow" id="f-g"><span class="flab">年級</span></div>
+    <div class="frow" id="f-s"><span class="flab">學期</span></div>
+    <div class="frow" id="f-v"><span class="flab">版本</span></div>
+    <div class="frow" id="f-y"><span class="flab">學年度</span></div>
+    <div class="frow" id="f-k"><span class="flab">類型</span></div>
+    <div class="factions"><span id="count"></span><button type="button" class="act" id="clear">清除篩選</button><button type="button" class="act" id="share">🔗 複製這個篩選的連結</button><span id="copied" role="status"></span></div>
+  </section>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>這個組合目前還沒有頁面。<br>試試看清除一個篩選條件。</p>
 </main>
 <footer>Powered by NotebookLM × Claude Code</footer>
+
+<script>
+/* =====================================================================
+   頁面清單 — 新增頁面時，在這裡加一筆就好，卡片會自動出現在正確分區。
+   g 年級(7/8/9)  s 學期(上/下)  v 版本  y 適用學年度(陣列，沿用到下一年就加進去)
+   k 類型：unit 單元教材 / exam 段考複習  o 排序(章.節；段考用次數)
+   ===================================================================== */
+var PAGES=[
+ /* ---- 八年級上 · 南一 · 115 ---- */
+ {t:"√ 2-2 根式的運算",p:"8a-2-2-radicals/",g:8,s:"上",v:"南一",y:[115],k:"unit",o:2.2,ch:"第二章 平方根與畢氏定理",tag:["7 重點"],
+  d:"根式乘除、最簡根式、同類方根、乘法公式與有理化分母；21 張教學卡、21 題測驗及可列印學習單。"},
+ {t:"√ 2-2 根式的運算（互動版）",p:"8a-2-2-radicals-interactive/",g:8,s:"上",v:"南一",y:[115],k:"unit",o:2.21,ch:"第二章 平方根與畢氏定理",tag:["7 重點"],
+  d:"7 個重點的互動驗算機：乘除、最簡根式、有理化分母、同類方根、乘法公式、近似值誤差比較；14 題即時檢核。"},
+ {t:"📐 2-3 畢氏定理",p:"8a-2-3-pythagoras/",g:8,s:"上",v:"南一",y:[115],k:"unit",o:2.3,ch:"第二章 平方根與畢氏定理",tag:["6 重點"],
+  d:"面積證明、求邊長與高、平方根作圖、梯子與螢幕應用、坐標距離；6 個互動探索與 12 題即時檢核。"},
+ {t:"📐 2-3 畢氏定理（互動版）",p:"8a-2-3-pythagoras-interactive/",g:8,s:"上",v:"南一",y:[115],k:"unit",o:2.31,ch:"第二章 平方根與畢氏定理",tag:["6 重點"],
+  d:"面積拼圖、求邊長、正三角形與斜邊上的高、畢氏螺線、梯子與螢幕應用、距離公式；6 個互動探索與 12 題即時檢核。"},
+ {t:"✂️ 3-1 提公因式法與乘法公式因式分解",p:"8a-3-1-factoring/",g:8,s:"上",v:"南一",y:[115],k:"unit",o:3.1,ch:"第三章 因式分解",tag:["6 重點"],
+  d:"因式與倍式、提單項式與一次式公因式、平方差與完全平方公式、綜合判斷機；6 個互動探索與 12 題即時檢核。"},
+ {t:"❌ 3-2 利用十字交乘法因式分解",p:"8a-3-2-cross-factoring/",g:8,s:"上",v:"南一",y:[115],k:"unit",o:3.2,ch:"第三章 因式分解",tag:["5 重點"],
+  d:"地毯面積模型、二次項係數為 1 與不為 1 的十字交乘、提公因數與提負號、地毯拼圖與會考題；7 個互動探索與 14 題即時檢核，附牛刀小試 1～8 解答。"},
+ {t:"📝 第 1 次段考數學",p:"exam-115-8a-1/",g:8,s:"上",v:"南一",y:[115],k:"exam",o:1,tag:["多項式","乘法公式","平方根"],
+  d:"22 題選擇題解析與自測模式，附公式速查、抽籤、計時與粉筆畫筆。"},
+ {t:"📝 第 2 次段考複習",p:"exam-115-8a-2/",g:8,s:"上",v:"南一",y:[115],k:"exam",o:2,tag:["根式運算","畢氏定理","因式分解"],
+  d:"32 題選擇題解析與自測模式、4 題計算題，附公式速查、抽籤、計時與粉筆畫筆。"},
+ {t:"✅ 第 2 次段考 試卷訂正",p:"exam-115-8a-2-paper/",g:8,s:"上",v:"南一",y:[115],k:"exam",o:2.1,tag:["自主訂正"],
+  d:"北政段考原題 20 題選擇＋3 題非選；答錯先看「你選的錯在哪」再訂正，非選題分段提示。"},
+
+ /* ---- 九年級上 · 康軒 · 115 ---- */
+ {t:"⭕ 2-1 點、直線與圓之間的位置關係",p:"9a-2-1-circle-position/",g:9,s:"上",v:"康軒",y:[115],k:"unit",o:2.1,ch:"第二章 圓",tag:["6 重點"],
+  d:"圓的名詞、弧長與扇形面積、點與圓、直線與圓（切線性質）、切線段、弦與弦心距；6 個互動探索與 18 題即時檢核。"},
+ {t:"⭕ 2-2 圓心角、圓周角與弧的關係",p:"9a-2-2-circle-angles/",g:9,s:"上",v:"康軒",y:[115],k:"unit",o:2.2,ch:"第二章 圓",tag:["6 重點"],
+  d:"圓心角與弧、等弧對等弦、圓周角與半圓、平行弦截弧、圓內接四邊形、內輪差素養題；6 個互動探索與 12 題即時檢核。"},
+ {t:"📝 第 2 次段考複習",p:"exam-115-9a-2/",g:9,s:"上",v:"康軒",y:[115],k:"exam",o:2,tag:["1-4・2-1・2-2"],
+  d:"範圍：1-4 相似三角形的應用、2-1 點直線與圓、2-2 圓心角與圓周角。重點卡片、互動計算工具、即時小測驗與總複習速記表。"},
+ {t:"🎮 第 2 次段考闖關挑戰",p:"exam-115-9a-2-game/",g:9,s:"上",v:"康軒",y:[115],k:"exam",o:2.1,tag:["闖關遊戲"],
+  d:"段考範圍的問答闖關遊戲：三關主題、答對連擊加成、生命值與結算錯題訂正。課堂競賽或個人複習都適用。"},
+
+ /* ---- 七年級下 · 南一 · 114 ---- */
+ {t:"📐 3-1 比例式",p:"3-1-proportion/",g:7,s:"下",v:"南一",y:[114],k:"unit",o:3.1,ch:"第三章 比例",tag:["5 重點"],
+  d:"比與比值、相等的比、比例式外內項性質、設 r 法、比例應用。"},
+ {t:"📐 3-2 正比與反比",p:"3-2-proportion/",g:7,s:"下",v:"南一",y:[114],k:"unit",o:3.2,ch:"第三章 比例",tag:["6 重點"],
+  d:"正比定義 y=kx、判別正比、正比關係式、反比定義 xy=k、判別反比、反比關係式與應用。"},
+ {t:"⚖️ 4-1 一元一次不等式",p:"4-1-inequality/",g:7,s:"下",v:"南一",y:[114],k:"unit",o:4.1,ch:"第四章 不等式",tag:["6 重點"],
+  d:"不等符號、列不等式、不等式的解、數線表示法、解一元一次不等式及應用。"},
+ {t:"⚖️ 4-2 解一元一次不等式及其應用",p:"4-2-inequality-solve/",g:7,s:"下",v:"南一",y:[114],k:"unit",o:4.2,ch:"第四章 不等式",tag:["5 重點"],
+  d:"加減乘除運算性質、乘除負數翻轉、移項法則、分數小數係數、折扣/數量分配/費用比較應用問題。"},
+ {t:"📊 5-1 統計圖表與平均數、中位數、眾數",p:"5-1-statistics/",g:7,s:"下",v:"南一",y:[114],k:"unit",o:5.1,ch:"第五章 統計",tag:["5 重點"],
+  d:"統計圖表判讀（長條/折線/圓形/直方/列聯表）、次數分配表、平均數、中位數、眾數。"},
+ {t:"📐 6-1 幾何圖形、線對稱與三視圖",p:"6-1-geometry/",g:7,s:"下",v:"南一",y:[114],k:"unit",o:6.1,ch:"第六章 生活中的幾何圖形",tag:["5 重點"],
+  d:"幾何符號（點線段射線角多邊形）、垂直與距離、線對稱圖形定義與性質、三視圖（前/右/上視圖）。"},
+ {t:"📋 期中複習 2-2 ～ 4-1",p:"review/",g:7,s:"下",v:"南一",y:[114],k:"exam",o:1,tag:["2-2","3-1","3-2","4-1"],
+  d:"四章重點複習卡 + 12 題小測驗，一頁滾動完成複習。"}
+];
+
+(function(){
+var GN={7:'七',8:'八',9:'九'};
+var KN={unit:'📖 單元教材',exam:'📝 複習資源／段考'};
+var DIMS=[
+  {id:'g',el:'f-g',label:function(v){return GN[v]+'年級';},get:function(p){return [String(p.g)];}},
+  {id:'s',el:'f-s',label:function(v){return v+'學期';},get:function(p){return [p.s];}},
+  {id:'v',el:'f-v',label:function(v){return v;},get:function(p){return [p.v];}},
+  {id:'y',el:'f-y',label:function(v){return v+' 學年';},get:function(p){return p.y.map(String);}},
+  {id:'k',el:'f-k',label:function(v){return KN[v].slice(2).trim();},get:function(p){return [p.k];}}
+];
+var ORDER={g:['7','8','9'],s:['上','下'],k:['unit','exam']};
+var F={g:'all',s:'all',v:'all',y:'all',k:'all'};
+var SK='mc-home-filter';
+function $(i){return document.getElementById(i);}
+
+/* 讀取：網址參數優先，其次是上次的選擇 */
+var qs=new URLSearchParams(location.search),hasQ=false;
+for(var k2 in F)if(qs.get(k2)){F[k2]=qs.get(k2);hasQ=true;}
+if(!hasQ){try{var sv=JSON.parse(localStorage.getItem(SK)||'null');if(sv)for(var k in F)if(sv[k])F[k]=sv[k];}catch(e){}}
+/* 篩選值不存在(例如舊連結)就回到全部 */
+for(var k3 in F)if(F[k3]!=='all'&&!PAGES.some(function(p){return DIMS.filter(function(d){return d.id===k3;})[0].get(p).indexOf(F[k3])>-1;}))F[k3]='all';
+
+function match(p,skip){
+  return DIMS.every(function(d){return d.id===skip||F[d.id]==='all'||d.get(p).indexOf(F[d.id])>-1;});
+}
+function values(d){
+  var set={};PAGES.forEach(function(p){d.get(p).forEach(function(v){set[v]=1;});});
+  var arr=Object.keys(set);
+  if(ORDER[d.id])arr.sort(function(a,b){return ORDER[d.id].indexOf(a)-ORDER[d.id].indexOf(b);});
+  else if(d.id==='y')arr.sort(function(a,b){return b-a;});
+  else arr.sort();
+  return arr;
+}
+function buildChips(){
+  DIMS.forEach(function(d){
+    var host=$(d.el);
+    [].slice.call(host.querySelectorAll('.chip')).forEach(function(c){c.remove();});
+    ['all'].concat(values(d)).forEach(function(v){
+      var n=PAGES.filter(function(p){return match(p,d.id)&&(v==='all'||d.get(p).indexOf(v)>-1);}).length;
+      var b=document.createElement('button');b.type='button';b.className='chip';
+      b.innerHTML=(v==='all'?'全部':d.label(v))+'<em>'+n+'</em>';
+      b.setAttribute('aria-pressed',String(F[d.id]===v));
+      b.disabled=(n===0&&F[d.id]!==v);
+      b.addEventListener('click',function(){F[d.id]=v;render();});
+      host.appendChild(b);
+    });
+  });
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function card(p){
+  var b=[];
+  if(p.k==='exam')b.push('<span class="badge yr">'+p.y[p.y.length-1]+' 學年度</span>');
+  b.push('<span class="badge">'+GN[p.g]+'年級'+p.s+'</span>');
+  b.push('<span class="badge ver">'+esc(p.v)+'</span>');
+  if(p.ch)b.push('<span class="badge">'+esc(p.ch)+'</span>');
+  (p.tag||[]).forEach(function(t){b.push('<span class="badge">'+esc(t)+'</span>');});
+  return '<a class="unit-card'+(p.k==='exam'?' exam':'')+'" href="'+p.p+'index.html"><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><div class="badges">'+b.join('')+'</div></a>';
+}
+function render(){
+  try{localStorage.setItem(SK,JSON.stringify(F));}catch(e){}
+  buildChips();
+  var list=PAGES.filter(function(p){return match(p);});
+  /* 分組：學年度(新→舊) → 年級 → 學期 */
+  var groups={},keys=[];
+  list.forEach(function(p){
+    var yy=Math.max.apply(null,p.y);
+    var key=yy+'|'+p.g+'|'+p.s+'|'+p.v;
+    if(!groups[key]){groups[key]={yy:yy,g:p.g,s:p.s,v:p.v,items:[]};keys.push(key);}
+    groups[key].items.push(p);
+  });
+  keys.sort(function(a,b){var A=groups[a],B=groups[b];return (B.yy-A.yy)||(A.g-B.g)||(ORDER.s.indexOf(A.s)-ORDER.s.indexOf(B.s));});
+  $('list').innerHTML=keys.map(function(key){
+    var G=groups[key];
+    var html='<section class="group"><div class="ghead"><h2>'+(G.g===7?'📚':G.g===8?'🎒':'🎓')+' '+GN[G.g]+'年級'+G.s+'學期</h2><span>'+esc(G.v)+'版 · '+G.yy+' 學年度 · '+G.items.length+' 頁</span></div>';
+    ['unit','exam'].forEach(function(k){
+      var it=G.items.filter(function(p){return p.k===k;}).sort(function(a,b){return a.o-b.o;});
+      if(!it.length)return;
+      html+='<h2 class="sub">'+KN[k]+'</h2><div class="grid">'+it.map(card).join('')+'</div>';
+    });
+    return html+'</section>';
+  }).join('');
+  $('empty').hidden=list.length>0;
+  $('count').textContent='共 '+list.length+' 頁';
+  var u=new URLSearchParams();for(var k in F)if(F[k]!=='all')u.set(k,F[k]);
+  var q=u.toString();
+  history.replaceState(null,'',location.pathname+(q?'?'+q:''));
+}
+$('clear').addEventListener('click',function(){for(var k in F)F[k]='all';render();});
+$('share').addEventListener('click',function(){
+  var url=location.href;
+  function done(){$('copied').textContent='已複製，可以貼給學生了';setTimeout(function(){$('copied').textContent='';},2500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,function(){prompt('複製這個連結：',url);});
+  else prompt('複製這個連結：',url);
+});
+render();
+})();
+</script>
 </body>
 </html>
