@@ -486,12 +486,12 @@ function mjOld(src){
 }
 
 function toTeX(t){
-  return t.replace(/frac\{/g,'\\frac{').replace(/sqrt\{/g,'\\sqrt{')
+  return t.replace(/(^|[^\\])frac\{/g,'$1\\frac{').replace(/(^|[^\\])sqrt\{/g,'$1\\sqrt{')
     .replace(/±/g,'\\pm ').replace(/×/g,'\\times ').replace(/÷/g,'\\div ')
-    .replace(/−/g,'-').replace(/⋯/g,'\\cdots ').replace(/≈/g,'\\approx ').replace(/arc\{/g,'\\overgroup{');
+    .replace(/−/g,'-').replace(/⋯/g,'\\cdots ').replace(/≈/g,'\\approx ').replace(/\\parallel/g,'\\mathrel{\\text{//}}').replace(/∥/g,'\\mathrel{\\text{//}}').replace(/arc\{/g,'\\overgroup{');
 }
 /* Chrome 的 MathML 會把 \overline 畫成只蓋一個字母的重音，改用 CSS 上框線畫線段符號 */
-function fixOv(h){return h.replace(/<mover accent="true">(<mrow>(?:(?!<\/mover>).)*?<\/mrow>)<mo stretchy="true">‾<\/mo><\/mover>/g,function(m,r){return '<mrow style="border-top:0.065em solid currentColor;padding-top:0.08em">'+r+'</mrow>';});}
+function fixOv(h){h=h.replace(/<mover accent="true">(<mrow>(?:(?!<\/mover>).)*?<\/mrow>)<mo stretchy="true">⏠<\/mo><\/mover>/g,function(m,r){return '<mrow style="border-top:0.07em solid currentColor;border-radius:50% 50% 0 0/0.42em 0.42em 0 0;padding:0.14em 0.08em 0">'+r+'</mrow>';});return h.replace(/<mover accent="true">(<mrow>(?:(?!<\/mover>).)*?<\/mrow>)<mo stretchy="true">‾<\/mo><\/mover>/g,function(m,r){return '<mrow style="border-top:0.065em solid currentColor;padding-top:0.08em">'+r+'</mrow>';});}
 function mj(src,disp){
   if(window.katex){
     try{return fixOv(window.katex.renderToString(toTeX(src),{output:'mathml',displayMode:!!disp,throwOnError:true}));}catch(e){}
