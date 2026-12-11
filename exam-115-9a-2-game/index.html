@@ -508,6 +508,9 @@ function askAI(){
   btn.disabled=true; btn.textContent='🤖 AI 思考中…';
   box.style.display='block'; box.innerHTML='<span class="ai-label">AI 引導</span>正在想怎麼提示你…';
   var params='action=hint&game='+encodeURIComponent(GAME_ID)
+    +'&cls='+encodeURIComponent(player.cls||'')
+    +'&seat='+encodeURIComponent(player.seat||'')
+    +'&name='+encodeURIComponent(player.name||'')
     +'&q='+encodeURIComponent(stripTex(curHint.q))
     +'&chosen='+encodeURIComponent(stripTex(curHint.chosen))
     +'&correct='+encodeURIComponent(stripTex(curHint.correct));
