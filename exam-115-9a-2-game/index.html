@@ -95,6 +95,12 @@ header h1{font-size:1.1rem;color:#fff8e1;text-shadow:1px 1px 2px rgba(0,0,0,0.5)
 .fb{margin-top:16px;padding:14px;border-radius:10px;background:rgba(0,0,0,0.3);display:none;font-size:0.92rem;}
 .fb.show{display:block;animation:fade 0.25s;}
 .fb .verdict{font-weight:700;font-size:1rem;display:block;margin-bottom:4px;}
+.ai-hint{margin-top:12px;}
+.ai-btn{background:rgba(129,212,250,0.14);color:var(--blue);border:1px solid rgba(129,212,250,0.5);border-radius:18px;padding:9px 16px;font-size:0.92rem;font-weight:600;cursor:pointer;min-height:42px;}
+.ai-btn:hover{background:rgba(129,212,250,0.26);}
+.ai-btn:disabled{opacity:0.6;cursor:default;}
+.ai-box{margin-top:10px;background:rgba(129,212,250,0.08);border:1px solid rgba(129,212,250,0.3);border-left:4px solid var(--blue);border-radius:8px;padding:12px 14px;font-size:0.92rem;line-height:1.75;white-space:pre-wrap;color:var(--chalk);}
+.ai-box .ai-label{color:var(--blue);font-weight:700;display:block;margin-bottom:4px;}
 .fb.ok .verdict{color:var(--green);}
 .fb.no .verdict{color:var(--red);}
 .next-btn{display:block;width:100%;margin-top:14px;background:var(--blue);color:#1a2a1a;border:none;border-radius:20px;padding:12px;font-weight:700;cursor:pointer;min-height:48px;}
@@ -197,7 +203,12 @@ footer{text-align:center;padding:28px 16px;margin-top:20px;border-top:1px dashed
       <div class="q-num" id="qNum"></div>
       <div class="q-text" id="qText"></div>
       <div class="opts" id="opts"></div>
-      <div class="fb" id="fb"><span class="verdict" id="verdict"></span><span id="fbText"></span></div>
+      <div class="fb" id="fb"><span class="verdict" id="verdict"></span><span id="fbText"></span>
+        <div class="ai-hint" id="aiHint" style="display:none">
+          <button type="button" class="ai-btn" id="aiHintBtn">🤖 讓 AI 引導我想想</button>
+          <div class="ai-box" id="aiHintBox" style="display:none"></div>
+        </div>
+      </div>
       <button class="next-btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">下一題 ▶</button>
     </div>
   </section>
@@ -277,6 +288,8 @@ function typeset(el){ if(window.renderMathInElement) renderMathInElement(el,{del
             每做一個新遊戲就換一個不重複的 GAME_ID 即可。 */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxKe1CjWNmCoBiF8bgmRy60vE3cg0Qhh5ENMasyQbh8rWgRqqCSL3iXooEWPTLy_NKM0w/exec";
 const GAME_ID = "exam-115-9a-2";
+/* AI 引導：需後端 Apps Script 已加入 action=hint 並設好 Gemini 金鑰。要暫時關閉就改成 false。*/
+const AI_ENABLED = true;
 let player = {cls:"", seat:"", name:""};
 let lastResult = null;
 
@@ -313,7 +326,7 @@ const BANK={
 };
 
 /* ===== Game state ===== */
-let mode='adventure', queue=[], idx=0, score=0, lives=3, comboN=0, maxCombo=0, correctN=0, answered=false, wrongList=[], correctBtn=null;
+let mode='adventure', queue=[], idx=0, score=0, lives=3, comboN=0, maxCombo=0, correctN=0, answered=false, wrongList=[], correctBtn=null, curHint=null;
 
 document.querySelectorAll('.level-opt').forEach(el=>el.addEventListener('click',()=>{
   document.querySelectorAll('.level-opt').forEach(x=>x.classList.remove('sel'));
@@ -379,7 +392,7 @@ function renderQuestion(){
     b.innerHTML=ob.t;
     const isC=(ob.i===it.a);
     if(isC) correctBtn=b;
-    b.onclick=()=>choose(b,isC,it);
+    b.onclick=()=>choose(b,isC,it,ob.t);
     opts.appendChild(b);
   });
   const fb=document.getElementById('fb'); fb.className='fb';
@@ -388,12 +401,13 @@ function renderQuestion(){
   typeset(document.getElementById('quizScreen'));
 }
 
-function choose(btn,isCorrect,it){
+function choose(btn,isCorrect,it,optText){
   if(answered)return; answered=true;
   const opts=document.getElementById('opts');
   [...opts.children].forEach(b=>{ b.disabled=true; });
   if(correctBtn) correctBtn.classList.add('correct');
   const fb=document.getElementById('fb'), verdict=document.getElementById('verdict'), fbText=document.getElementById('fbText');
+  const aiHint=document.getElementById('aiHint'), aiBox=document.getElementById('aiHintBox'), aiBtn=document.getElementById('aiHintBtn');
   if(isCorrect){
     comboN++; maxCombo=Math.max(maxCombo,comboN); correctN++;
     const mult=Math.min(comboN,3); const gain=100*mult;
@@ -411,6 +425,14 @@ function choose(btn,isCorrect,it){
     showPopup('❌');
   }
   fbText.innerHTML=' '+it.e;
+  // AI 引導：只在答錯時出現
+  if(isCorrect){ aiHint.style.display='none'; }
+  else {
+    curHint={q:it.q, chosen:optText||'', correct:it.o[it.a]};
+    aiBox.style.display='none'; aiBox.innerHTML='';
+    aiBtn.style.display=''; aiBtn.disabled=false; aiBtn.textContent='🤖 讓 AI 引導我想想';
+    aiHint.style.display = (SCRIPT_URL && AI_ENABLED) ? '' : 'none';
+  }
   typeset(fb);
   updateHUD();
   if(lives<=0){ document.getElementById('nextBtn').textContent='看結算 ▶'; }
@@ -465,6 +487,40 @@ function endGame(){
 }
 
 function goReview(){ return true; }
+
+/* ===== AI 引導（答錯時，透過 Apps Script 代理呼叫 Gemini） ===== */
+function stripTex(s){ return String(s==null?'':s).replace(/\\\(|\\\)/g,'').replace(/\\dfrac|\\frac/g,'').replace(/\\overline/g,'').replace(/\\(sqrt|angle|triangle|cong|times|circ)/g,function(m,w){return {sqrt:'根號',angle:'角',triangle:'三角形',cong:'全等',times:'×',circ:'度'}[w];}).replace(/[{}]/g,'').replace(/\^\{?2\}?/g,'平方').replace(/\s+/g,' ').trim(); }
+function jsonpGet(params, timeoutMs){
+  return new Promise(function(res,rej){
+    var cb='cb_'+Date.now()+Math.floor(Math.random()*1000);
+    var s=document.createElement('script');
+    var to=setTimeout(function(){cleanup();rej(new Error('timeout'));}, timeoutMs||20000);
+    function cleanup(){clearTimeout(to);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);}
+    window[cb]=function(d){cleanup();res(d);};
+    s.onerror=function(){cleanup();rej(new Error('script error'));};
+    s.src=SCRIPT_URL+(SCRIPT_URL.indexOf('?')<0?'?':'&')+params+'&callback='+cb;
+    document.body.appendChild(s);
+  });
+}
+function askAI(){
+  const box=document.getElementById('aiHintBox'), btn=document.getElementById('aiHintBtn');
+  if(!SCRIPT_URL||!curHint) return;
+  btn.disabled=true; btn.textContent='🤖 AI 思考中…';
+  box.style.display='block'; box.innerHTML='<span class="ai-label">AI 引導</span>正在想怎麼提示你…';
+  var params='action=hint&game='+encodeURIComponent(GAME_ID)
+    +'&q='+encodeURIComponent(stripTex(curHint.q))
+    +'&chosen='+encodeURIComponent(stripTex(curHint.chosen))
+    +'&correct='+encodeURIComponent(stripTex(curHint.correct));
+  jsonpGet(params, 20000).then(function(d){
+    var txt = d && (d.hint||d.text) ? (d.hint||d.text) : (typeof d==='string'?d:'');
+    if(!txt){ box.innerHTML='<span class="ai-label">AI 引導</span>（AI 暫時沒有回覆，先看上面的解析吧）'; btn.style.display='none'; return; }
+    box.innerHTML='<span class="ai-label">AI 引導</span>'; box.appendChild(document.createTextNode(txt));
+    btn.style.display='none';
+  }).catch(function(){
+    box.innerHTML='<span class="ai-label">AI 引導</span>連線逾時了，先看上面的解析，或稍後再試。';
+    btn.disabled=false; btn.textContent='🤖 再試一次';
+  });
+}
 
 /* ===== 上傳成績 + 排行榜（JSONP，避開 CORS） ===== */
 function uploadScore(){
@@ -542,6 +598,7 @@ function openBoard(){ show('boardScreen'); loadBoard(); }
 window.addEventListener('load',function(){
   typeset(document.body);
   if(!SCRIPT_URL){ const h=document.getElementById('loginHint'); if(h) h.textContent='填座號與姓名後開始（排行榜後端尚未設定）'; }
+  var aib=document.getElementById('aiHintBtn'); if(aib) aib.addEventListener('click', askAI);
   const pc=document.getElementById('pen'), btn=document.getElementById('penBtn');
   const tools=document.getElementById('penTools'), clr=document.getElementById('penClr');
   if(!pc||!window.CockpitPen){ if(btn&&btn.closest('.penbar')) btn.closest('.penbar').style.display='none'; return; }
