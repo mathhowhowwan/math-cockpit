@@ -423,6 +423,7 @@ function choose(btn,isCorrect,it,optText){
     verdict.textContent='答錯了，扣一條命';
     wrongList.push(it);
     showPopup('❌');
+    logWrong(it, optText);
   }
   fbText.innerHTML=' '+it.e;
   // AI 引導：只在答錯時出現
@@ -487,6 +488,16 @@ function endGame(){
 }
 
 function goReview(){ return true; }
+
+/* ===== 記錄每次答錯（不限有沒有問 AI），送到後端「答錯紀錄」分頁 ===== */
+function logWrong(it, optText){
+  if(!SCRIPT_URL) return;
+  try{
+    var body=JSON.stringify({action:'wrong', game:GAME_ID, cls:player.cls, seat:player.seat, name:player.name,
+      q:stripTex(it.q), chosen:stripTex(optText||''), correct:stripTex(it.o[it.a])});
+    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).catch(function(){});
+  }catch(e){}
+}
 
 /* ===== AI 引導（答錯時，透過 Apps Script 代理呼叫 Gemini） ===== */
 function stripTex(s){ return String(s==null?'':s).replace(/\\\(|\\\)/g,'').replace(/\\dfrac|\\frac/g,'').replace(/\\overline/g,'').replace(/\\(sqrt|angle|triangle|cong|times|circ)/g,function(m,w){return {sqrt:'根號',angle:'角',triangle:'三角形',cong:'全等',times:'×',circ:'度'}[w];}).replace(/[{}]/g,'').replace(/\^\{?2\}?/g,'平方').replace(/\s+/g,' ').trim(); }
