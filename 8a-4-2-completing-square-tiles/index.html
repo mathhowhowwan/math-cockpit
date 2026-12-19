@@ -70,6 +70,17 @@ rect.un{fill:var(--un);stroke:#fff;stroke-width:2}
 rect.hole{fill:#ffffff0d;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:5 4}
 .pc{cursor:pointer}
 .gl{stroke:#fff;stroke-width:1.5;stroke-dasharray:4 3;opacity:.85;pointer-events:none}
+.dmx{fill:var(--x2)}.dms{fill:var(--st)}
+.dimmed{opacity:.15;transition:opacity .35s}
+.hlbox{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:10 6;pointer-events:none;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-16}}
+.edge{font-size:26px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.expr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 8px;font-size:clamp(22px,3vw,30px);margin:12px 0 0;font-family:"LXGW WenKai TC",serif}
+.term{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.term small{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--dim)}
+.cx2{color:var(--x2)}.cst{color:var(--st)}.cun{color:var(--un)}
+#gS{margin:0 0 8px;font-weight:700;color:var(--st)}
+.map{margin:6px 0 0;padding-left:1.2em;font-size:18px;line-height:1.8}
 .panel{display:grid;gap:14px}
 .box{background:#ffffff0a;border:2px solid #ffffff22;border-radius:12px;padding:14px}
 .box h3{margin:0 0 10px;font-size:16px;color:var(--dim);font-weight:400}
@@ -81,8 +92,6 @@ rect.hole{fill:#ffffff0d;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:5 4
 .sw.st{width:56px;height:14px;background:var(--st)}
 .sw.hf{width:56px;height:7px;background:var(--hf)}
 .sw.un{width:14px;height:14px;background:var(--un)}
-#info{font-size:18px}
-#area{font-size:20px;font-weight:700}
 #msg{min-height:3.2em;font-size:17px;padding:12px 14px;border-radius:10px;background:#ffffff0a;border-left:5px solid var(--dim)}
 #msg.ok{border-color:var(--ok)}#msg.bad{border-color:var(--bad);animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -95,10 +104,11 @@ rect.hole{fill:#ffffff0d;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:5 4
 <section id="game" class="hide">
   <div>
     <p id="task" class="hand"></p>
-    <div class="frame"><svg id="svg" viewBox="-40 -34 489 483" aria-label="拼板黑板"></svg></div>
+    <div class="frame"><svg id="svg" viewBox="-62 -62 511 511" aria-label="拼板黑板"></svg></div>
+    <div class="expr" id="expr" aria-live="polite"></div>
   </div>
   <div class="panel">
-    <div class="box"><h3>材料盒：按住拖到黑板上</h3>
+    <div class="box" id="trayBox"><h3>材料盒：按住拖到黑板上</h3>
       <div id="tray">
         <div class="ti" data-t="f" id="tiF"><span class="sw st"></span>長條 x×1　<b id="cF"></b></div>
         <div class="ti" data-t="h" id="tiH"><span class="sw hf"></span>半條 x×½　<b id="cH"></b></div>
@@ -107,16 +117,12 @@ rect.hole{fill:#ffffff0d;stroke:var(--dim);stroke-width:1.5;stroke-dasharray:5 4
         <button id="cut">剪刀：把一條長條剪成兩半</button>
       </div>
     </div>
-    <div class="box" id="info"><div id="area"></div><div id="dims"></div></div>
     <div id="msg"></div>
-    <div class="row"><button class="main" id="check">檢查是不是正方形</button><button id="reset">全部拿回來</button></div>
-    <div class="box hide" id="cornerQ">
-      <div class="eq">右下角缺的正方形，邊長是 <b id="cqS"></b>，面積是 <input id="cq" inputmode="decimal" aria-label="右下角面積"></div>
-      <button class="main" id="cqB">確定</button>
-    </div>
-    <div class="box hide" id="fill">
-      <div class="eq" id="fEq"></div>
-      <div class="row"><button class="main" id="fB">對答案</button><button class="hide main" id="next">下一關</button></div>
+    <div class="row" id="ctlRow"><button class="main" id="check">檢查是不是正方形</button><button id="reset">全部拿回來</button></div>
+    <div class="box hide" id="guide">
+      <p id="gS"></p>
+      <div class="eq" id="gQ"></div>
+      <div class="row"><button class="main" id="gB">確定</button><button class="hide main" id="next">下一關</button></div>
     </div>
   </div>
 </section>
@@ -187,6 +193,7 @@ let S={},results=[],li=0,ci=0,stage='start',ac;
 function tone(f,d,type,v){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const sPlace=()=>tone(520,.08,'triangle'),sBad=()=>tone(200,.22,'sawtooth',.07),sOk=()=>{tone(660,.12);setTimeout(()=>tone(880,.2),110)};
 
+const fx=v=>Number.isInteger(v)?v+'x':fmt(v)+' x';
 function fmt(v){if(Number.isInteger(v))return String(v);for(const d of[2,4]){const n=v*d;if(Math.abs(n-Math.round(n))<1e-9)return Math.round(n)+'/'+d}return String(v)}
 function num(s){s=String(s).trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/＋/g,'+').replace(/[－−–]/g,'-').replace(/／/g,'/').replace(/．/g,'.').replace(/\s/g,'');const m=s.match(/^([+-]?)(\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/);if(!m)return NaN;let v=+m[2];if(m[3])v/=+m[3];return m[1]==='-'?-v:v}
 function say(h,c,id){const m=$(id||'msg');m.className=(id?'box ':'')+(c||'');void m.offsetWidth;m.innerHTML=h}
@@ -195,34 +202,49 @@ function show(id){for(const s of['start','game','chal','end','teach'])$(s).class
 function dots(){let h='';LEVELS.forEach((b,i)=>h+=`<i class="${results[i]?'done':(stage==='game'&&i===li?'now':'')}" title="第${i+1}關"></i>`);h+=`<i class="${stage==='end'?'done':stage==='chal'?'now':''}" title="規律挑戰"></i>`;$('dots').innerHTML='進度 '+h}
 function save(){try{window.claude?.hot?.snapshot(()=>({stage,li,ci,results}))}catch(e){}try{localStorage.setItem('pdt-done',String(results.filter(Boolean).length))}catch(e){}}
 
-function board(st,label){
-  const r=sum(st.right),d=sum(st.bottom);let h='';
-  h+=`<rect x="0" y="0" width="${X}" height="${X}" class="x2"/><text x="${X/2}" y="${X/2}" class="lb big">x²</text>`;
-  let o=0;st.right.forEach((w,k)=>{h+=`<g class="pc" data-s="r" data-k="${k}"><rect x="${X+o*U}" y="0" width="${w*U}" height="${X}" class="${w<1?'hf':'st'}"/><text x="${X+o*U+w*U/2}" y="${X/2}" class="lb"${w<1?' font-size="12"':''}>${w<1?'½x':'x'}</text></g>`;o+=w});
+function board(st){
+  const r=sum(st.right),d=sum(st.bottom),hl=st.hl,dim=k=>hl&&hl!=='edges'&&hl!==k?' class="dimmed"':'';let h='';
+  h+=`<g${dim('x2')}><rect x="0" y="0" width="${X}" height="${X}" class="x2"/><text x="${X/2}" y="${X/2}" class="lb big">x²</text></g><g${dim('strips')}>`;
+  let o=0;st.right.forEach((w,k)=>{h+=`<g class="pc" data-s="r" data-k="${k}"><rect x="${X+o*U}" y="0" width="${w*U}" height="${X}" class="${w<1?'hf':'st'}"/><text x="${X+o*U+w*U/2}" y="${X/2}" class="lb"${w<1?` font-size="12" transform="rotate(-90 ${X+o*U+w*U/2} ${X/2})"`:''}>${w<1?'½x':'x'}</text></g>`;o+=w});
   o=0;st.bottom.forEach((w,k)=>{h+=`<g class="pc" data-s="b" data-k="${k}"><rect x="0" y="${X+o*U}" width="${X}" height="${w*U}" class="${w<1?'hf':'st'}"/><text x="${X/2}" y="${X+o*U+w*U/2}" class="lb"${w<1?' font-size="12"':''}>${w<1?'½x':'x'}</text></g>`;o+=w});
+  h+=`</g><g${dim('corner')}>`;
   if(r>0&&d>0){
+    const full=st.odd?st.cornerOK:st.cells.size>=r*d;
     if(!st.odd){for(let i=0;i<r;i++)for(let j=0;j<d;j++){const k=i+','+j,f=st.cells.has(k);h+=`<rect x="${X+i*U+1.5}" y="${X+j*U+1.5}" width="${U-3}" height="${U-3}" class="${f?'un pc':'hole'}"${f?` data-s="c" data-k="${k}"`:''}/>`}}
-    else{let g='';for(let k=1;k<r;k++)g+=`<line x1="${X+k*U}" y1="${X}" x2="${X+k*U}" y2="${X+d*U}" class="gl"/>`;for(let k=1;k<d;k++)g+=`<line x1="${X}" y1="${X+k*U}" x2="${X+r*U}" y2="${X+k*U}" class="gl"/>`;
-      h+=(st.cornerOK?`<rect x="${X}" y="${X}" width="${r*U}" height="${d*U}" class="un"/>`:`<rect x="${X+1.5}" y="${X+1.5}" width="${r*U-3}" height="${d*U-3}" class="hole"/>`)+g+`<text x="${X+r*U/2}" y="${X+d*U/2}" class="${st.cornerOK?'lb':'dm'}">${st.cornerOK?fmt(r*d):'?'}</text>`}
+    else h+=st.cornerOK?`<rect x="${X}" y="${X}" width="${r*U}" height="${d*U}" class="un"/>`:`<rect x="${X+1.5}" y="${X+1.5}" width="${r*U-3}" height="${d*U-3}" class="hole"/>`;
+    if(st.odd){for(let k=1;k<r;k++)h+=`<line x1="${X+k*U}" y1="${X}" x2="${X+k*U}" y2="${X+d*U}" class="gl"/>`;for(let k=1;k<d;k++)h+=`<line x1="${X}" y1="${X+k*U}" x2="${X+r*U}" y2="${X+k*U}" class="gl"/>`}
+    if(st.showArea&&full)h+=`<text x="${X+r*U/2}" y="${X+d*U/2}" class="lb" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${fmt(r*d)}</text>`;
+    else if(st.odd&&!st.cornerOK)h+=`<text x="${X+r*U/2}" y="${X+d*U/2}" class="dm">?</text>`;
   }
-  h+=`<line x1="0" y1="-20" x2="0" y2="-2" class="tick"/><line x1="${X}" y1="-20" x2="${X}" y2="-2" class="tick"/><text x="${X/2}" y="-14" class="dm">x</text>`;
-  h+=`<line x1="-24" y1="0" x2="-2" y2="0" class="tick"/><line x1="-24" y1="${X}" x2="-2" y2="${X}" class="tick"/><text x="-17" y="${X/2}" class="dm">x</text>`;
-  if(r)h+=`<line x1="${X+r*U}" y1="-20" x2="${X+r*U}" y2="-2" class="tick"/><text x="${X+r*U/2}" y="-14" class="dm">${fmt(r)}</text>`;
-  if(d)h+=`<line x1="-24" y1="${X+d*U}" x2="-2" y2="${X+d*U}" class="tick"/><text x="-17" y="${X+d*U/2}" class="dm">${fmt(d)}</text>`;
+  h+='</g>';
+  // edge segment labels: x in blue, strip part in yellow
+  h+=`<line x1="0" y1="-20" x2="0" y2="-2" class="tick"/><line x1="${X}" y1="-20" x2="${X}" y2="-2" class="tick"/><text x="${X/2}" y="-14" class="dm dmx">x</text>`;
+  h+=`<line x1="-24" y1="0" x2="-2" y2="0" class="tick"/><line x1="-24" y1="${X}" x2="-2" y2="${X}" class="tick"/><text x="-14" y="${X/2}" class="dm dmx">x</text>`;
+  if(r)h+=`<line x1="${X+r*U}" y1="-20" x2="${X+r*U}" y2="-2" class="tick"/><text x="${X+r*U/2}" y="-14" class="dm dms">${fmt(r)}</text>`;
+  if(d)h+=`<line x1="-24" y1="${X+d*U}" x2="-2" y2="${X+d*U}" class="tick"/><text x="-14" y="${X+d*U/2}" class="dm dms">${fmt(d)}</text>`;
+  if(st.edgeOK){const W=X+r*U,H=X+d*U;
+    h+=`<path d="M0 -34 V-40 H${W} V-34" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${W/2}" y="-52" class="edge">x + ${fmt(r)}</text>`;
+    h+=`<path d="M-34 0 H-40 V${H} H-34" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="-52" y="${H/2}" class="edge" transform="rotate(-90 -52 ${H/2})">x + ${fmt(d)}</text>`}
+  // highlight outlines
+  if(hl==='strips'&&r&&d)h+=`<rect x="${X}" y="0" width="${r*U}" height="${X}" class="hlbox"/><rect x="0" y="${X}" width="${X}" height="${d*U}" class="hlbox"/>`;
+  if(hl==='corner'&&r&&d)h+=`<rect x="${X}" y="${X}" width="${r*U}" height="${d*U}" class="hlbox"/>`;
+  if(hl==='edges')h+=`<rect x="0" y="0" width="${X+r*U}" height="${X+d*U}" class="hlbox"/>`;
   return h;
 }
 
-function load(i){li=i;const b=LEVELS[i];S={b,odd:b%2===1,right:[],bottom:[],cells:new Set(),tF:b,tH:0,phase:'build',cornerOK:false};
+function load(i){li=i;const b=LEVELS[i];S={b,odd:b%2===1,right:[],bottom:[],cells:new Set(),tF:b,tH:0,phase:'build',cornerOK:false,hl:null,edgeOK:false,showArea:false,g:0};
+  S.vbw=X+b*U+104;$('svg').setAttribute('viewBox',`-72 -74 ${S.vbw} ${S.vbw}`);
   $('task').innerHTML=`第 ${i+1} 關：把 x² + ${b}x 拼成一個大正方形`;
-  $('fill').classList.add('hide');$('cornerQ').classList.add('hide');$('next').classList.add('hide');$('fB').classList.remove('hide');
+  $('guide').classList.add('hide');$('next').classList.add('hide');$('gB').classList.remove('hide');$('trayBox').classList.remove('hide');$('ctlRow').classList.remove('hide');
   say(S.odd?`這次有 ${b} 條長條。照之前的方法分分看，會發生什麼事？`:'把長條拖到大正方形的<b>右邊</b>或<b>下面</b>，想辦法拼出一個正方形。');
   show('game');render()}
 function render(){
   const r=sum(S.right),d=sum(S.bottom);
   $('svg').innerHTML=board(S);
   const units=S.odd?(S.cornerOK?r*d:0):S.cells.size;
-  $('area').textContent=`目前面積：x² + ${fmt(r+d)}x`+(units?` + ${fmt(units)}`:'');
-  $('dims').textContent=`寬：x + ${fmt(r)}　　長：x + ${fmt(d)}`;
+  const T=(v,c,n)=>`<span class="term"><b class="${c}">${v}</b><small>${n}</small></span>`,P='<span>+</span>';
+  let ex=[T('x²','cx2','大正方形')];if(r)ex.push(T(fx(r),'cst','右邊長條'));if(d)ex.push(T(fx(d),'cst','下面長條'));if(units)ex.push(T(fmt(units),'cun','右下角'));
+  $('expr').innerHTML='<span>面積 =</span>'+ex.join(P)+(S.edgeOK?`<span>=</span><span class="term"><b>( <span class="cx2">x</span> + <span class="cst">${fmt(r)}</span> )²</b><small>邊長的平方</small></span>`:'');
   $('cF').textContent='× '+S.tF;$('cH').textContent='× '+S.tH;
   $('tiF').classList.toggle('off',!S.tF||S.phase!=='build');$('tiH').classList.toggle('off',!S.tH||S.phase!=='build');
   $('tiH').classList.toggle('hide',!S.odd);$('cut').classList.toggle('hide',!S.odd);$('cut').disabled=!S.tF||S.phase!=='build';
@@ -232,7 +254,7 @@ function render(){
 }
 
 let drag=null;
-$('tray').addEventListener('pointerdown',e=>{const t=e.target.closest('.ti');if(!t||t.classList.contains('off'))return;e.preventDefault();const type=t.dataset.t,sc=$('svg').getBoundingClientRect().width/489;
+$('tray').addEventListener('pointerdown',e=>{const t=e.target.closest('.ti');if(!t||t.classList.contains('off'))return;e.preventDefault();const type=t.dataset.t,sc=$('svg').getBoundingClientRect().width/S.vbw;
   const g=document.createElement('div');g.className='ghost '+({f:'st',h:'hf',u:'un'})[type];g.style.width=(type==='u'?U:X)*sc+'px';g.style.height=(type==='h'?U/2:U)*sc+'px';document.body.appendChild(g);drag={type,g};mv(e)});
 function mv(e){if(drag){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}}
 addEventListener('pointermove',mv);
@@ -252,7 +274,7 @@ function drop(t,px,py){const r=sum(S.right),d=sum(S.bottom);
   if(px>=X&&py<X)S.right.push(w);else if(py>=X&&px<X)S.bottom.push(w);
   else return bad('長條要貼著大正方形的邊：放在<b>右邊</b>或<b>下面</b>。');
   if(w<1)S.tH--;else S.tF--;S.cornerOK=false;sPlace();render()}
-function prune(){const r=sum(S.right),d=sum(S.bottom);for(const k of[...S.cells]){const[i,j]=k.split(',').map(Number);if(i>=r||j>=d)S.cells.delete(k)}S.cornerOK=false;$('cornerQ').classList.add('hide')}
+function prune(){const r=sum(S.right),d=sum(S.bottom);for(const k of[...S.cells]){const[i,j]=k.split(',').map(Number);if(i>=r||j>=d)S.cells.delete(k)}S.cornerOK=false}
 
 $('svg').addEventListener('click',e=>{if(S.phase!=='build')return;const g=e.target.closest('[data-s]');if(!g)return;const s=g.dataset.s,k=g.dataset.k;
   if(s==='c')S.cells.delete(k);else{const w=(s==='r'?S.right:S.bottom).splice(+k,1)[0];if(w<1)S.tH++;else S.tF++;prune()}render()});
@@ -265,24 +287,31 @@ $('check').onclick=()=>{const b=S.b,r=sum(S.right),d=sum(S.bottom);
   if(!eq(r,d)){const hint=S.odd&&!S.right.concat(S.bottom).some(w=>w<1)?' 長條數是奇數，怎麼分都不平均……有沒有辦法把一條分成兩半？':' 試著把長條平均分給右邊和下面？';
     return bad(`現在寬是 x + ${fmt(r)}，長是 x + ${fmt(d)}，長寬不一樣，還不是正方形。`+hint)}
   if(!S.odd){const need=r*d-S.cells.size;if(need>0)return bad(`快完成了！右下角還缺 <b>${need}</b> 塊小正方形。`);return win()}
-  if(!S.cornerOK){$('cqS').textContent=fmt(r);$('cq').value='';$('cornerQ').classList.remove('hide');say(`長寬一樣了！可是右下角缺的正方形邊長是 ${fmt(r)}，沒辦法用 1×1 的小方塊剛好補滿。算算看它的面積是多少？`,'ok');$('cq').focus();return}
   win()};
-$('cqB').onclick=()=>{const r=sum(S.right),v=num($('cq').value);
-  if(isNaN(v))return bad('請輸入一個數，可以寫分數（例如 9/4）或小數。');
-  if(!eq(v,r*r))return bad(eq(v,2*r)?'這是邊長 × 2 喔，正方形面積是邊長 × 邊長。':`再想想：邊長 ${fmt(r)} 的正方形，面積是多少？`);
-  S.cornerOK=true;$('cornerQ').classList.add('hide');win()};
 
-function win(){S.phase='done';sOk();render();const b=S.b;
-  say('拼出正方形了！現在把它寫成算式：','ok');
-  $('fEq').innerHTML=`x² + ${b}x + <input id="fa" inputmode="decimal" aria-label="要補上的數"> = ( x <input id="fb" inputmode="text" aria-label="括號裡的數" placeholder="+?"> )²`;
-  $('fill').classList.remove('hide');$('fB').classList.remove('hide');$('next').classList.add('hide');$('fa').focus()}
-$('fB').onclick=()=>{const b=S.b,a=num($('fa').value),c=num($('fb').value),A=(b/2)**2,B=b/2;
-  if(isNaN(a)||isNaN(c))return bad('兩個空格都要填數字，分數可以寫成 25/4。');
-  if(!eq(a,A))return bad(eq(a,b*b)?`${b}² 太多了！看看黑板，右下角補的那塊邊長是多少？`:'補上的數，就是右下角那塊的面積。看看黑板上的數字。');
-  if(!eq(c,B))return bad('括號裡的數，是大正方形邊長比 x 多出來的那段。看看黑板上方標的數字。');
-  results[li]={b,half:B,add:A};sOk();
-  say(`完全正確！x² + ${b}x + ${fmt(A)} = ( x + ${fmt(B)} )²`,'ok');
-  $('fB').classList.add('hide');$('next').classList.remove('hide');$('next').textContent=li+1<LEVELS.length?'下一關':'進入規律挑戰';$('next').focus();dots();save()};
+function win(){S.phase='done';S.g=0;sOk();
+  $('trayBox').classList.add('hide');$('ctlRow').classList.add('hide');$('guide').classList.remove('hide');$('next').classList.add('hide');$('gB').classList.remove('hide');
+  say('拼出正方形了！接下來一步一步看：黑板上的每一塊，對應到算式的哪一項。','ok');gShow()}
+const GIN=(id,ph)=>`<input id="${id}" inputmode="decimal" aria-label="${ph}">`;
+function gShow(){const b=S.b,h=b/2,A=h*h,k=S.g;S.hl=['strips','corner','edges',null][k];$('gB').disabled=false;
+  if(k===0){$('gS').textContent='第 1 步：看閃動框起來的黃色長條';$('gQ').innerHTML=`${b} 條長條平均分到右邊和下面，每一邊是 ${GIN('g0','每邊幾條')} 條`+(S.odd?'（半條算 ½）':'')}
+  if(k===1){$('gS').textContent='第 2 步：看右下角缺的那一塊';$('gQ').innerHTML=`它是正方形，邊長是 ${GIN('g0','邊長')}，面積是 ${GIN('g1','面積')}`}
+  if(k===2){$('gS').textContent='第 3 步：看整個拼好的大正方形';$('gQ').innerHTML=`大正方形的一邊長是 <span class="cx2">x</span> + ${GIN('g0','邊長多出的部分')}`}
+  if(k===3){S.showArea=true;$('gS').textContent='整理：圖和算式對起來';
+    $('gQ').innerHTML=`<div><div style="font-size:26px"><span class="cx2">x²</span> + <span class="cst">${b}x</span> + <span class="cun">${fmt(A)}</span> = ( <span class="cx2">x</span> + <span class="cst">${fmt(h)}</span> )²</div>
+      <ul class="map"><li><span class="cst">${b}x</span>：右邊 ${fx(h)} ＋ 下面 ${fx(h)}</li><li><span class="cun">${fmt(A)}</span>：右下角 ${fmt(h)} × ${fmt(h)}</li><li>( <span class="cx2">x</span> + <span class="cst">${fmt(h)}</span> )²：大正方形邊長 × 邊長</li></ul></div>`;
+    results[li]={b,half:h,add:A};$('gB').classList.add('hide');$('next').classList.remove('hide');$('next').textContent=li+1<LEVELS.length?'下一關':'進入規律挑戰';dots();save()}
+  render();const f=$('gQ').querySelector('input');if(f&&matchMedia('(pointer:fine)').matches)f.focus()}
+function gNext(msg){sOk();say(msg,'ok');$('gB').disabled=true;setTimeout(()=>{S.g++;gShow()},1000)}
+$('gB').onclick=()=>{const b=S.b,h=b/2,A=h*h,k=S.g,v0=num($('g0')?.value??''),v1=num($('g1')?.value??'');
+  if(isNaN(v0)||(k===1&&isNaN(v1)))return bad('空格要填數字，分數可以寫成 5/2。');
+  if(k===0){if(!eq(v0,h))return bad(eq(v0,b)?`${b} 是全部的條數。平分到兩邊後，一邊是幾條？`:'數數看黑板右邊有幾條？下面呢？');
+    S.showArea=false;return gNext(`對！每邊 ${fmt(h)} 條，所以 <span class="cst">${b}x</span> 被分成 ${fx(h)} 和 ${fx(h)}。`)}
+  if(k===1){if(!eq(v0,h))return bad('邊長跟黑板上方黃色的數字一樣嗎？');
+    if(!eq(v1,A))return bad(eq(v1,2*h)?'這是邊長 × 2，正方形面積是邊長 × 邊長。':`邊長 ${fmt(h)} 的正方形，面積是 ${fmt(h)} × ${fmt(h)}。`);
+    if(S.odd)S.cornerOK=true;S.showArea=true;return gNext(`對！右下角是 ${fmt(h)} × ${fmt(h)} = <span class="cun">${fmt(A)}</span>，這就是要補上的數。`)}
+  if(k===2){if(!eq(v0,h))return bad('大正方形的邊長 = 藍色的 x ＋ 黃色長條那一段。看看黑板上方。');
+    S.edgeOK=true;return gNext(`對！邊長是 x + ${fmt(h)}，所以面積可以寫成 ( x + ${fmt(h)} )²。`)}};
 $('next').onclick=()=>li+1<LEVELS.length?load(li+1):startChal(0);
 
 function startChal(i){ci=i;show('chal');const b=CHAL[i];
@@ -306,7 +335,7 @@ $('again').onclick=()=>{results=[];load(0)};
 $('go').onclick=()=>load(results.findIndex(x=>!x)>=0?results.findIndex(x=>!x):0);
 
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;
-  if(e.target.id==='cq')$('cqB').click();else if(e.target.id==='fa'||e.target.id==='fb')$('fB').click();else $('cB').click()});
+  if(/^g\d$/.test(e.target.id))$('gB').click();else $('cB').click()});
 
 $('demo').innerHTML=board({right:[1,1,1],bottom:[1,1,1],cells:new Set(['0,0','0,1','0,2','1,0','1,1','1,2','2,0','2,1','2,2']),odd:false})+`<text x="114" y="250" class="dm">x² + 6x + 9 = ( x + 3 )²</text>`;
 $('demo').setAttribute('viewBox','-40 -34 290 300');
