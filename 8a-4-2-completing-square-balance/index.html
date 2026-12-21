@@ -75,6 +75,8 @@ ol.steps{margin:0 0 18px;padding-left:1.4em;font-size:17px}
 .rnRow{background:#f4d35e14;border:2px dashed #f4d35e66;border-radius:10px;padding:8px 10px}.rnRow span{display:none}.rnRow label{font-size:17px}
 #rn{width:5.5em;border-color:var(--st);background:#0f2520;font-size:20px}#rn::placeholder{color:#f4d35e99;font-size:15px}
 .tip{font-size:14px;color:var(--dim);margin:0 0 10px}
+.sub{font-size:20px;padding:10px 12px;border-radius:10px;background:#ffffff08;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.sub .tip{flex-basis:100%;margin:2px 0 0}.sub input{width:4.5em}
+.pv{background:#f4d35e14;border:2px dashed #f4d35e55;font-size:22px}.cx{color:var(--x2)}.cy{color:var(--st)}
 .kp{display:flex;gap:8px;margin:-2px 0 12px}.kp button{min-width:52px;font-size:22px;padding:4px 12px;border-color:var(--dim)}
 #msg{min-height:3.2em;font-size:17px;padding:12px 14px;border-radius:10px;background:#ffffff0a;border-left:5px solid var(--dim)}
 #msg.ok{border-color:var(--ok)}#msg.bad{border-color:var(--bad);animation:sh .35s}
@@ -256,13 +258,14 @@ function scene(o){
   for(let i=0;i<hb;i++)s+=`<rect x="${X+i*U}" y="0" width="${U}" height="${X}" class="st"/><rect x="0" y="${X+i*U}" width="${X}" height="${U}" class="st"/>`;
   for(let n=0;n<hb*hb;n++){const i=n%hb,j=Math.floor(n/hb);s+=`<rect x="${X+i*U+1}" y="${X+j*U+1}" width="${U-2}" height="${U-2}" class="${n<L?'un':'hole'}"/>`}
   if(chip)s+=`<rect x="${W+8}" y="${W-46}" width="50" height="46" rx="6" class="card"/><text x="${W+33}" y="${W-23}" class="lb" style="fill:var(--ink)">${neg(c)}</text>`;
+  if(o.lab){const y0=-8,hv=o.labV??'?';s+=`<line x1="0" y1="${y0-10}" x2="0" y2="${y0+6}" stroke="var(--dim)"/><line x1="${X}" y1="${y0-10}" x2="${X}" y2="${y0+6}" stroke="var(--dim)"/><line x1="${W}" y1="${y0-10}" x2="${W}" y2="${y0+6}" stroke="var(--dim)"/><text x="${X/2}" y="${y0-14}" class="lb" style="fill:var(--x2);font-size:30px">x</text><text x="${X+hb*U/2}" y="${y0-14}" class="lb" style="fill:var(--st);font-size:30px">${hv}</text>`}
   s+=`</g>`;
   const rv=moved?-c:0,cols=6,sz=20,rows=Math.ceil(R/cols),ry=py(re)-4;
   s+=`<text x="${re[0]}" y="${ry-rows*(sz+3)-34}" class="num">${neg(rv)}${R?` <tspan font-size="26" fill="var(--un)">+ ${R}</tspan>`:''}</text>`;
   for(let n=0;n<R;n++){const i=n%cols,j=Math.floor(n/cols);s+=`<rect x="${re[0]-cols*(sz+3)/2+i*(sz+3)}" y="${ry-(j+1)*(sz+3)}" width="${sz}" height="${sz}" class="un"/>`}
   for(const e of[le,re])s+=`<rect x="${e[0]-135}" y="${py(e)-4}" width="270" height="10" rx="5" fill="var(--metal)"/>`;
   return s}
-function draw(){$('svg').innerHTML=scene({b,moved:step>0,c,L,R,th})}
+function draw(){$('svg').innerHTML=scene({b,moved:step>0,c,L,R,th,lab:step>=2,labV:step>2?String(h):'?'})}
 function tilt(){tgt=Math.max(-.17,Math.min(.17,(L-R)*.03));cancelAnimationFrame(raf);const f=()=>{th+=(tgt-th)*.18;if(Math.abs(tgt-th)<.001)th=tgt;draw();if(th!==tgt)raf=requestAnimationFrame(f)};f()}
 
 function log(t){$('log').insertAdjacentHTML('beforeend',`<div>${t}</div>`)}
@@ -275,7 +278,11 @@ function ui(){const C=$('ctrl');
     <div class="grp"><span>左盤</span><button data-a="L1">補 1 塊</button><button class="main hide" data-a="LA" id="LA">一次補滿</button></div>
     <div class="grp"><span>右盤</span><button data-a="R1">加 1 塊</button><button data-a="Rm">拿走 1 塊</button></div><div class="grp rnRow"><span></span><label for="rn">或直接輸入：右盤一次加</label><input id="rn" inputmode="numeric" aria-label="右盤一次要加幾塊" placeholder="輸入數字"><label for="rn">塊</label><button class="main" data-a="Rn">加上去</button></div>
     <button class="main" data-a="s2">檢查</button>`;
-  if(step===2)C.innerHTML=`<p class="q">第 3 步：把左邊寫成平方，右邊算出來</p><div class="eq">( x + <input id="i3a" aria-label="括號裡的數"> )² = <input id="i3b" aria-label="右邊的數"></div><button class="main" data-a="s3">確定</button>`;
+  if(step===2)C.innerHTML=`<p class="q">第 3 步：左右兩邊各整理成一個平方和一個數</p>
+    <div class="sub"><b>① 看左盤：</b>拼好的大正方形，邊長是 <span class="cx">x</span> + <input id="i3a" aria-label="邊長多出的部分"><p class="tip">提示：數數看左盤上方黃色長條那一段有幾條。</p></div>
+    <div class="sub"><b>② 看右盤：</b>${neg(-c)} + ${need} = <input id="i3b" aria-label="右盤合起來"></div>
+    <div class="sub pv">所以：( <span class="cx">x</span> + <b id="pa" class="cy">?</b> )² = <b id="pb" class="cy">?</b><p class="tip">左邊是正方形面積：邊長 × 邊長。</p></div>
+    <button class="main" data-a="s3">確定</button>`;
   if(step===3)C.innerHTML=`<p class="q">第 4 步：兩邊開根號</p><p class="tip">不是完全平方數，就寫成根號，例如 √5。手機鍵盤沒有 √，可以按下面的 √ 鍵。</p><div class="eq">x + ${h} = ± <input id="i4" aria-label="開根號的結果"></div><div class="kp"><button data-k="√" tabindex="-1">√</button><button data-k="−" tabindex="-1">−</button><button data-k="+" tabindex="-1">+</button></div><button class="main" data-a="s4">確定</button>`;
   if(step===4)C.innerHTML=`<p class="q">第 5 步：求出兩個解</p><p class="tip">可以寫成 −2+√5 這樣的形式，√ 和 − 可以用下面的按鍵輸入。</p><div class="eq">x = <input id="i5a" aria-label="第一個解" style="width:6.5em"> 或 x = <input id="i5b" aria-label="第二個解" style="width:6.5em"></div><div class="kp"><button data-k="√" tabindex="-1">√</button><button data-k="−" tabindex="-1">−</button><button data-k="+" tabindex="-1">+</button></div><button class="main" data-a="s5">確定</button>`;
   if(step===5){const r1=-h+Math.sqrt(k),r2=-h-Math.sqrt(k);
@@ -283,6 +290,7 @@ function ui(){const C=$('ctrl');
     C.innerHTML=`<p class="q">${pk?'代回去驗算':'用計算機算出近似值'}</p><div class="eq" style="font-size:19px">${chk}</div><button class="main" data-a="nx">${li+1<LV.length?'下一題':'看看成果'}</button>`}
   const f=C.querySelector('input');if(f&&matchMedia('(pointer:fine)').matches)f.focus();lall()}
 function later(){const C=$('ctrl');C.querySelectorAll('button,input').forEach(e=>e.disabled=true);C.style.opacity=.5;setTimeout(()=>{C.style.opacity='';ui();C.scrollIntoView({block:'nearest',behavior:'smooth'})},1200)}
+$('ctrl').addEventListener('input',e=>{if(e.target.id==='i3a'||e.target.id==='i3b'){const v=e.target.value.trim();$(e.target.id==='i3a'?'pa':'pb').textContent=v||'?'}});
 let lastIn=null;$('ctrl').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')lastIn=e.target});
 $('ctrl').addEventListener('pointerdown',e=>{const k=e.target.closest('[data-k]');if(!k)return;e.preventDefault();const f=lastIn&&lastIn.isConnected?lastIn:$('ctrl').querySelector('input');if(!f)return;const s=f.selectionStart??f.value.length,en=f.selectionEnd??s;f.value=f.value.slice(0,s)+k.dataset.k+f.value.slice(en);f.focus();const p=s+k.dataset.k.length;try{f.setSelectionRange(p,p)}catch(_){}});
 function lall(){const e=$('LA');if(e)e.classList.toggle('hide',L<2||L>=need)}
@@ -301,8 +309,8 @@ $('ctrl').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dat
     if(R!==L)return bad(`天平歪了！左邊加了 ${L} 塊，右邊加了 ${R} 塊。等號兩邊要加一樣多。`);
     step=2;log(`x² + ${b}x + ${need} = ${neg(-c)} + ${need}`);sOk();say('天平平衡了！兩邊都加上 '+need+'，等號仍然成立。','ok');later();return}
   if(a==='s3'){const p=val($('i3a').value),q=val($('i3b').value);if(isNaN(p)||isNaN(q))return bad('兩格都要填數字。');
-    if(!eq(p,h))return bad('括號裡的數，是左盤大正方形邊長比 x 多出來的那段。');
-    if(!eq(q,k))return bad(`右邊是 ${neg(-c)} + ${need}，再算一次。`);
+    if(!eq(p,h))return bad(eq(p,b)?`${b} 是全部的長條數，左盤上方只放了一半。`:'看左盤上方：藍色是 x，黃色那段是幾？');
+    if(!eq(q,k))return bad(`右盤是 ${neg(-c)} + ${need}，再算一次。`);
     step=3;log(`( x + ${h} )² = ${k}`);sOk();say('左邊是完全平方式了，接下來就跟解 x² = 25 一樣。','ok');later();return}
   if(a==='s4'){const v=val($('i4').value);if(isNaN(v))return bad('請填一個數，或像 √5 這樣的根號。');
     if(eq(v,k))return bad(`要開根號喔：什麼數的平方是 ${k}？`);
