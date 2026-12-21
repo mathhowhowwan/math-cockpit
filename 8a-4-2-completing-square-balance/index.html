@@ -89,7 +89,7 @@ ol.steps{margin:0 0 18px;padding-left:1.4em;font-size:17px}
     <div class="frame"><svg id="svg" viewBox="0 0 800 500" aria-label="天平：左盤拼板，右盤數字"></svg></div>
   </div>
   <div class="panel">
-    <div class="box"><h3>題目</h3><div id="log"></div></div>
+    <div class="box"><h3 id="logH">題目</h3><div id="log"></div></div>
     <div class="box" id="ctrl"></div>
     <div id="msg"></div>
   </div>
@@ -272,7 +272,7 @@ function log(t){$('log').insertAdjacentHTML('beforeend',`<div>${t}</div>`)}
 function load(i){li=i;[b,c]=LV[i];h=b/2;need=h*h;k=need-c;pk=Number.isInteger(Math.sqrt(k));step=0;L=R=0;th=tgt=0;
   $('task').textContent=`第 ${i+1} 題：解 x² + ${b}x ${sg(c)} = 0`;$('log').innerHTML='';log(`x² + ${b}x ${sg(c)} = 0`);
   show('game');ui();draw();say('左盤是方程式的左邊，右盤是右邊。天平平衡，就代表等號成立。')}
-function ui(){const C=$('ctrl');
+function ui(){const C=$('ctrl');$('logH').textContent=step===0?'題目':'運算過程';
   if(step===0)C.innerHTML=`<p class="q">第 1 步：把常數項移到等號右邊</p><div class="eq">x² + ${b}x = <input id="i1" aria-label="右邊的數"></div><button class="main" data-a="s1">確定</button>`;
   if(step===1)C.innerHTML=`<p class="q">第 2 步：左邊補成正方形，右邊也要加一樣多，天平才會平</p>
     <div class="grp"><span>左盤</span><button data-a="L1">補 1 塊</button><button class="main hide" data-a="LA" id="LA">一次補滿</button></div>
