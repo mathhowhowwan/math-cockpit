@@ -42,15 +42,38 @@ main{max-width:1140px;margin:auto;padding:0 16px 36px}
 .frame{background:var(--board);border:12px solid var(--frame);border-radius:14px;box-shadow:inset 0 0 40px #0005,0 10px 30px #0006}
 .frame svg{display:block;width:100%;height:auto;touch-action:none}
 #last{font-size:14px}
+.modes{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mode{display:grid;gap:6px;text-align:left;padding:18px 20px;border-radius:14px;border:2px solid #ffffff33;background:#ffffff0c;color:var(--ink);cursor:pointer;min-height:44px;border-left:10px solid var(--c)}
+.mode:hover{background:#ffffff16;border-color:var(--c)}
+.mode .mt{font-family:"LXGW WenKai TC",serif;font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.mode .mt small{font-family:"Noto Sans TC",sans-serif;font-size:15px;font-weight:400;color:var(--dim);margin-left:8px}
+.mode .md{color:var(--dim);font-size:16px;line-height:1.5}
+.mode .mq{font-family:"LXGW WenKai TC",serif;font-size:18px}
+.mode .go{justify-self:start;margin-top:4px;font-weight:700;background:var(--c);color:var(--dark);border-radius:999px;padding:6px 16px}
+@media(max-width:760px){.modes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){#start{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="start">
+  <div class="modes">
+    <button class="mode" id="mC" style="--c:var(--x2)">
+      <span class="mt">概念版<small>3 關・約 10 分鐘</small></span>
+      <span class="mq">x² + 4x、x² + 6x、x² + 3x</span>
+      <span class="md">拼完每一關，一步一步看出：長條為什麼要平分、右下角為什麼是 (b/2)²。適合第一次學配方。</span>
+      <span class="go" id="mCgo">開始概念版</span>
+    </button>
+    <button class="mode" id="mP" style="--c:var(--st)">
+      <span class="mt">練習版<small>5 關＋規律挑戰 4 題・約 20 分鐘</small></span>
+      <span class="mq">x² + 4x、6x、8x、3x、5x，再加規律挑戰</span>
+      <span class="md">完整練習，最後不用拼板，直接用規律算出要補多少。適合概念版做完、想多練的同學。</span>
+      <span class="go" id="mPgo">開始練習版</span>
+    </button>
+  </div>
   <div>
     <h2>把長條拼成一個大正方形，看看缺了哪一角</h2>
     <p>每一關給你一塊 <b>x²</b> 大正方形和幾條 <b>x×1</b> 長條。把它們拖到黑板上，拼成一個大正方形，再把右下角缺的地方用 <b>1×1</b> 小正方形補滿。</p>
     <p>拼完之後，把結果寫成算式：x² + bx 補上多少，就會變成 ( x + ? )²。點一下黑板上的板子可以拿回來重放。</p>
     <p id="last"></p>
-    <div class="row"><button class="main" id="go">開始拼拼看</button><button id="tBtn">教師檢視：全部題目與答案</button></div>
+    <div class="row"><button id="tBtn">教師檢視：全部題目與答案</button></div>
   </div>
   <div class="frame"><svg viewBox="-40 -34 300 300" aria-label="範例：x²、六條長條與九塊小正方形拼成邊長 x+3 的正方形" id="demo"></svg></div>
 </section>
@@ -157,7 +180,7 @@ th{color:var(--dim);font-weight:400}
   <div class="box">
     <p class="rule hand">你發現了嗎？x² + bx 要補上多少，才會變成 ( x + ? )²</p>
     <p id="ruleA" class="hide hand">把一次項係數 b 除以 2，再平方：x² + bx + (b/2)² = ( x + b/2 )²</p>
-    <div class="row"><button class="main" id="reveal">看規律</button><button id="again">再玩一次</button></div>
+    <div class="row"><button class="main" id="reveal">看規律</button><button class="main" id="toP">想多練習？進入練習版</button><button id="again">再玩一次</button><button id="home">回到選單</button></div>
   </div>
 </section>
 <style>
@@ -169,9 +192,9 @@ th{color:var(--dim);font-weight:400}
 </style>
 <section id="teach" class="hide">
   <h2>教師檢視：全部題目與答案</h2>
-  <p>按「跳到這題」可以直接帶全班從任一關開始。</p>
+  <p>概念版只有打 ✓ 的 3 關（x² + 4x、x² + 6x、x² + 3x），沒有規律挑戰；練習版是全部 5 關加規律挑戰。按「跳到這題」會用練習版開啟該關。</p>
   <h3>拼板關卡</h3>
-  <div class="scroll"><table><thead><tr><th>關卡</th><th>題目</th><th>每邊放幾條</th><th>右下角補上</th><th>配方結果</th><th>教學備註</th><th></th></tr></thead><tbody id="tt1"></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>關卡</th><th>概念版</th><th>題目</th><th>每邊放幾條</th><th>右下角補上</th><th>配方結果</th><th>教學備註</th><th></th></tr></thead><tbody id="tt1"></tbody></table></div>
   <h3>規律挑戰（不用拼板）</h3>
   <div class="scroll"><table><thead><tr><th>題號</th><th>題目</th><th>補上</th><th>配方結果</th><th>教學備註</th><th></th></tr></thead><tbody id="tt2"></tbody></table></div>
   <div class="row" style="margin-top:18px"><button class="main" id="tBack">回到開始畫面</button></div>
@@ -184,7 +207,8 @@ th{color:var(--dim);font-weight:400}
 <script>
 {
 const U=30,X=129,VB=X+10*U+10;
-const LEVELS=[4,6,8,3,5],CHAL=[12,-8,7,20];
+const MODES={concept:[4,6,3],practice:[4,6,8,3,5]},CHAL=[12,-8,7,20];let MODE='concept',LEVELS=MODES.concept;
+function setMode(m){if(m!==MODE)results=[];MODE=m;LEVELS=MODES[m]}
 const $=id=>document.getElementById(id);
 const sum=a=>a.reduce((s,v)=>s+v,0);
 const eq=(a,b)=>Math.abs(a-b)<1e-9;
@@ -199,8 +223,8 @@ function num(s){s=String(s).trim().replace(/[０-９]/g,c=>String.fromCharCode(c
 function say(h,c,id){const m=$(id||'msg');m.className=(id?'box ':'')+(c||'');void m.offsetWidth;m.innerHTML=h}
 function bad(h,id){say(h,'bad',id);sBad()}
 function show(id){for(const s of['start','game','chal','end','teach'])$(s).classList.toggle('hide',s!==id);stage=id;dots();save()}
-function dots(){let h='';LEVELS.forEach((b,i)=>h+=`<i class="${results[i]?'done':(stage==='game'&&i===li?'now':'')}" title="第${i+1}關"></i>`);h+=`<i class="${stage==='end'?'done':stage==='chal'?'now':''}" title="規律挑戰"></i>`;$('dots').innerHTML='進度 '+h}
-function save(){try{window.claude?.hot?.snapshot(()=>({stage,li,ci,results}))}catch(e){}try{localStorage.setItem('pdt-done',String(results.filter(Boolean).length))}catch(e){}}
+function dots(){let h='';LEVELS.forEach((b,i)=>h+=`<i class="${results[i]?'done':(stage==='game'&&i===li?'now':'')}" title="第${i+1}關"></i>`);if(MODE==='practice')h+=`<i class="${stage==='end'?'done':stage==='chal'?'now':''}" title="規律挑戰"></i>`;$('dots').innerHTML='進度 '+h}
+function save(){try{window.claude?.hot?.snapshot(()=>({stage,li,ci,results,mode:MODE}))}catch(e){}try{localStorage.setItem('pdt-done',String(results.filter(Boolean).length))}catch(e){}}
 
 function board(st){
   const r=sum(st.right),d=sum(st.bottom),hl=st.hl,dim=k=>hl&&hl!=='edges'&&hl!==k?' class="dimmed"':'';let h='';
@@ -234,7 +258,7 @@ function board(st){
 
 function load(i){li=i;const b=LEVELS[i];S={b,odd:b%2===1,right:[],bottom:[],cells:new Set(),tF:b,tH:0,phase:'build',cornerOK:false,hl:null,edgeOK:false,showArea:false,g:0};
   S.vbw=X+b*U+104;$('svg').setAttribute('viewBox',`-72 -74 ${S.vbw} ${S.vbw}`);
-  $('task').innerHTML=`第 ${i+1} 關：把 x² + ${b}x 拼成一個大正方形`;
+  $('task').innerHTML=`${MODE==='concept'?'概念版':'練習版'}　第 ${i+1} / ${LEVELS.length} 關：把 x² + ${b}x 拼成一個大正方形`;
   $('guide').classList.add('hide');$('next').classList.add('hide');$('gB').classList.remove('hide');$('trayBox').classList.remove('hide');$('ctlRow').classList.remove('hide');
   say(S.odd?`這次有 ${b} 條長條。照之前的方法分分看，會發生什麼事？`:'把長條拖到大正方形的<b>右邊</b>或<b>下面</b>，想辦法拼出一個正方形。');
   show('game');render()}
@@ -300,7 +324,7 @@ function gShow(){const b=S.b,h=b/2,A=h*h,k=S.g;S.hl=['strips','corner','edges',n
   if(k===3){S.showArea=true;$('gS').textContent='整理：圖和算式對起來';
     $('gQ').innerHTML=`<div><div style="font-size:26px"><span class="cx2">x²</span> + <span class="cst">${b}x</span> + <span class="cun">${fmt(A)}</span> = ( <span class="cx2">x</span> + <span class="cst">${fmt(h)}</span> )²</div>
       <ul class="map"><li><span class="cst">${b}x</span>：右邊 ${fx(h)} ＋ 下面 ${fx(h)}</li><li><span class="cun">${fmt(A)}</span>：右下角 ${fmt(h)} × ${fmt(h)}</li><li>( <span class="cx2">x</span> + <span class="cst">${fmt(h)}</span> )²：大正方形邊長 × 邊長</li></ul></div>`;
-    results[li]={b,half:h,add:A};$('gB').classList.add('hide');$('next').classList.remove('hide');$('next').textContent=li+1<LEVELS.length?'下一關':'進入規律挑戰';dots();save()}
+    results[li]={b,half:h,add:A};$('gB').classList.add('hide');$('next').classList.remove('hide');$('next').textContent=li+1<LEVELS.length?'下一關':MODE==='practice'?'進入規律挑戰':'看看我的成果';dots();save()}
   render();const f=$('gQ').querySelector('input');if(f&&matchMedia('(pointer:fine)').matches)f.focus()}
 function gNext(msg){sOk();say(msg,'ok');$('gB').disabled=true;setTimeout(()=>{S.g++;gShow()},1000)}
 $('gB').onclick=()=>{const b=S.b,h=b/2,A=h*h,k=S.g,v0=num($('g0')?.value??''),v1=num($('g1')?.value??'');
@@ -312,7 +336,7 @@ $('gB').onclick=()=>{const b=S.b,h=b/2,A=h*h,k=S.g,v0=num($('g0')?.value??''),v1
     if(S.odd)S.cornerOK=true;S.showArea=true;return gNext(`對！右下角是 ${fmt(h)} × ${fmt(h)} = <span class="cun">${fmt(A)}</span>，這就是要補上的數。`)}
   if(k===2){if(!eq(v0,h))return bad('大正方形的邊長 = 藍色的 x ＋ 黃色長條那一段。看看黑板上方。');
     S.edgeOK=true;return gNext(`對！邊長是 x + ${fmt(h)}，所以面積可以寫成 ( x + ${fmt(h)} )²。`)}};
-$('next').onclick=()=>li+1<LEVELS.length?load(li+1):startChal(0);
+$('next').onclick=()=>li+1<LEVELS.length?load(li+1):MODE==='practice'?startChal(0):end();
 
 function startChal(i){ci=i;show('chal');const b=CHAL[i];
   $('cN').textContent=`（第 ${i+1} / ${CHAL.length} 題）`;
@@ -328,11 +352,13 @@ $('cB').onclick=()=>{const b=CHAL[ci],a=num($('ca').value),c=num($('cb').value),
   $('cB').classList.add('hide');$('cNext').classList.remove('hide');$('cNext').textContent=ci+1<CHAL.length?'下一題':'看看我的成果';$('cNext').focus()};
 $('cNext').onclick=()=>ci+1<CHAL.length?startChal(ci+1):end();
 
-function end(){show('end');$('ruleA').classList.add('hide');
+function end(){show('end');$('ruleA').classList.add('hide');$('toP').classList.toggle('hide',MODE!=='concept');
   $('tb').innerHTML=LEVELS.map((b,i)=>{const r=results[i];return r?`<tr><td>x² + ${b}x</td><td>${fmt(r.half)}</td><td>${fmt(r.add)}</td><td>( x + ${fmt(r.half)} )²</td></tr>`:''}).join('')}
 $('reveal').onclick=()=>{$('ruleA').classList.remove('hide');sOk()};
 $('again').onclick=()=>{results=[];load(0)};
-$('go').onclick=()=>load(results.findIndex(x=>!x)>=0?results.findIndex(x=>!x):0);
+const goMode=m=>{setMode(m);const n=LEVELS.findIndex((x,i)=>!results[i]);load(n<0?0:n)};
+$('mC').onclick=()=>goMode('concept');$('mP').onclick=()=>goMode('practice');
+$('toP').onclick=()=>goMode('practice');$('home').onclick=()=>show('start');
 
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;
   if(/^g\d$/.test(e.target.id))$('gB').click();else $('cB').click()});
@@ -341,13 +367,13 @@ $('demo').innerHTML=board({right:[1,1,1],bottom:[1,1,1],cells:new Set(['0,0','0,
 $('demo').setAttribute('viewBox','-40 -34 290 300');
 
 function teach(){show('teach');
-  $('tt1').innerHTML=LEVELS.map((b,i)=>`<tr><td>第 ${i+1} 關</td><td>x² + ${b}x</td><td>${fmt(b/2)}</td><td>${fmt((b/2)**2)}</td><td>( x + ${fmt(b/2)} )²</td><td>${b%2?'奇數條，要用剪刀剪成兩條半條；右下角改算面積':'偶數條，平分兩邊'}</td><td><button data-j="${i}">跳到這題</button></td></tr>`).join('');
+  $('tt1').innerHTML=MODES.practice.map((b,i)=>`<tr><td>第 ${i+1} 關</td><td>${MODES.concept.includes(b)?'✓':''}</td><td>x² + ${b}x</td><td>${fmt(b/2)}</td><td>${fmt((b/2)**2)}</td><td>( x + ${fmt(b/2)} )²</td><td>${b%2?'奇數條，要用剪刀剪成兩條半條；右下角改算面積':'偶數條，平分兩邊'}</td><td><button data-j="${i}">跳到這題</button></td></tr>`).join('');
   $('tt2').innerHTML=CHAL.map((b,i)=>{const B=b/2;return`<tr><td>第 ${i+1} 題</td><td>x² ${b<0?'−':'+'} ${Math.abs(b)}x</td><td>${fmt(B*B)}</td><td>( x ${B<0?'−':'+'} ${fmt(Math.abs(B))} )²</td><td>${b<0?'負的一次項，注意括號內符號':b%2?'奇數係數，答案是分數':'較大的數，檢查是否抓到規律'}</td><td><button data-c="${i}">跳到這題</button></td></tr>`}).join('')}
 $('tBtn').onclick=teach;$('tBack').onclick=()=>show('start');
-$('teach').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.j)load(+t.dataset.j);else if(t.dataset.c)startChal(+t.dataset.c)});
+$('teach').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.j){setMode('practice');load(+t.dataset.j)}else if(t.dataset.c)startChal(+t.dataset.c)});
 function start(d){
-  try{const n=+localStorage.getItem('pdt-done');if(n)$('last').textContent=`上次完成到第 ${n} 關。`}catch(e){}
-  if(d&&d.stage){results=d.results||[];if(d.stage==='game')return load(d.li||0);if(d.stage==='chal')return startChal(d.ci||0);if(d.stage==='end')return end()}
+  
+  if(d&&d.stage){if(d.mode){MODE=d.mode;LEVELS=MODES[MODE]}results=d.results||[];if(d.stage==='game')return load(d.li||0);if(d.stage==='chal')return startChal(d.ci||0);if(d.stage==='end')return end()}
   show('start')}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
