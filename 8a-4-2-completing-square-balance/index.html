@@ -72,6 +72,8 @@ ol.steps{margin:0 0 18px;padding-left:1.4em;font-size:17px}
 .eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:22px;margin-bottom:12px}
 .grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 .grp span{width:3em;color:var(--dim)}
+.rnRow{background:#f4d35e14;border:2px dashed #f4d35e66;border-radius:10px;padding:8px 10px}.rnRow span{display:none}.rnRow label{font-size:17px}
+#rn{width:5.5em;border-color:var(--st);background:#0f2520;font-size:20px}#rn::placeholder{color:#f4d35e99;font-size:15px}
 .tip{font-size:14px;color:var(--dim);margin:0 0 10px}
 .kp{display:flex;gap:8px;margin:-2px 0 12px}.kp button{min-width:52px;font-size:22px;padding:4px 12px;border-color:var(--dim)}
 #msg{min-height:3.2em;font-size:17px;padding:12px 14px;border-radius:10px;background:#ffffff0a;border-left:5px solid var(--dim)}
@@ -271,7 +273,7 @@ function ui(){const C=$('ctrl');
   if(step===0)C.innerHTML=`<p class="q">第 1 步：把常數項移到等號右邊</p><div class="eq">x² + ${b}x = <input id="i1" aria-label="右邊的數"></div><button class="main" data-a="s1">確定</button>`;
   if(step===1)C.innerHTML=`<p class="q">第 2 步：左邊補成正方形，右邊也要加一樣多，天平才會平</p>
     <div class="grp"><span>左盤</span><button data-a="L1">補 1 塊</button><button class="main hide" data-a="LA" id="LA">一次補滿</button></div>
-    <div class="grp"><span>右盤</span><button data-a="R1">加 1 塊</button><button data-a="Rm">拿走 1 塊</button><input id="rn" inputmode="numeric" aria-label="右盤要加幾塊" placeholder="幾塊" style="width:4em"><button data-a="Rn">加這麼多</button></div>
+    <div class="grp"><span>右盤</span><button data-a="R1">加 1 塊</button><button data-a="Rm">拿走 1 塊</button></div><div class="grp rnRow"><span></span><label for="rn">或直接輸入：右盤一次加</label><input id="rn" inputmode="numeric" aria-label="右盤一次要加幾塊" placeholder="輸入數字"><label for="rn">塊</label><button class="main" data-a="Rn">加上去</button></div>
     <button class="main" data-a="s2">檢查</button>`;
   if(step===2)C.innerHTML=`<p class="q">第 3 步：把左邊寫成平方，右邊算出來</p><div class="eq">( x + <input id="i3a" aria-label="括號裡的數"> )² = <input id="i3b" aria-label="右邊的數"></div><button class="main" data-a="s3">確定</button>`;
   if(step===3)C.innerHTML=`<p class="q">第 4 步：兩邊開根號</p><p class="tip">不是完全平方數，就寫成根號，例如 √5。手機鍵盤沒有 √，可以按下面的 √ 鍵。</p><div class="eq">x + ${h} = ± <input id="i4" aria-label="開根號的結果"></div><div class="kp"><button data-k="√" tabindex="-1">√</button><button data-k="−" tabindex="-1">−</button><button data-k="+" tabindex="-1">+</button></div><button class="main" data-a="s4">確定</button>`;
