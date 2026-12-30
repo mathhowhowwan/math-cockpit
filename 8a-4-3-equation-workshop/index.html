@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-3 列式工坊（上課引導版）</title>
+<meta name="claude:search" content="國中數學 4-3 一元二次方程式應用問題，上課用的引導版。老師投影帶全班做：讀題找關鍵句、設未知數、列方程式、逐行解方程式並判斷答案。每步有提問、分層提示與公布答案，沒有計分與登入，附畫筆和字級調整。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--board:#1e3a32;--board2:#17302a;--chalk:#f4f1e6;--dim:#b9c7bd;--yel:#ffd84d;--pink:#ff8fa3;--blue:#8fd3ff;--ok:#7ee08a;--bad:#ff6b6b;--z:1}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#7a4e2a;color:var(--chalk);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.chalk{font-family:"Klee One","Noto Sans TC",serif}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.frame{max-width:1240px;margin:0 auto;padding:14px}
+.board{background:radial-gradient(ellipse at 30% 20%,#2a4d43 0,var(--board) 45%,var(--board2) 100%);border:14px solid #5b3a1f;border-radius:10px;box-shadow:inset 0 0 60px #0008,0 10px 30px #0006;padding:clamp(14px,2.6vw,30px);min-height:calc(100vh - 28px)}
+.m{white-space:nowrap;font-family:"Times New Roman",serif;font-size:1.12em}
+.m i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;font-size:.82em;line-height:1.3}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.rad{border-top:1.5px solid currentColor;padding:0 .1em;margin-left:.05em}
+sup{font-size:.65em;line-height:0}
+.btn{border:1.5px solid #ffffff40;border-radius:10px;padding:8px 18px;min-height:48px;font-weight:700;background:#ffffff14;color:var(--chalk)}
+.btn.go{background:var(--yel);color:#2a2200;border-color:var(--yel)}
+.btn:hover{border-color:var(--yel)}
+.btn:disabled{opacity:.4;cursor:default}
+.foot{text-align:center;margin-top:28px}
+.btn-home-nav{display:inline-flex;align-items:center;background:#ffffff1f;border:1px solid #ffffff59;color:#fff8e1;padding:6px 16px;border-radius:20px;text-decoration:none;min-height:44px}
+/* 選題 */
+#s-start h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:.1em 0}
+.sub{color:var(--dim);margin:0 0 1.2em;max-width:46em}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+.lv h2{font-size:23px;color:var(--yel);margin:0 0 8px}
+.lv button{display:flex;gap:10px;justify-content:space-between;width:100%;text-align:left;margin-bottom:8px;font-weight:400;font-size:18px}
+.lv button span{color:var(--ok);font-size:15px;white-space:nowrap}
+/* 上課畫面 */
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.top .t{font-family:"Klee One",serif;font-size:22px;color:var(--yel);margin-right:auto}
+.top .btn{padding:4px 14px;min-height:44px;font-weight:400;font-size:16px}
+.top .btn[aria-pressed=true]{background:var(--yel);color:#2a2200;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.steps button{border:1.5px solid #ffffff35;border-radius:10px;padding:6px 8px;min-height:44px;font-size:16px;color:var(--dim);background:none;line-height:1.3}
+.steps button.ok{border-color:var(--ok);color:var(--ok)}
+.steps button.on{background:var(--yel);color:#2a2200;border-color:var(--yel);font-weight:700}
+.stage{font-size:calc(21px*var(--z));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.prob{background:#0002;border:2px solid #ffffff30;border-radius:12px;padding:14px 18px;line-height:2}
+.ck{display:block;border-radius:6px;padding:0 8px;margin:4px 0;border-bottom:3px solid transparent}
+.ck.tap{cursor:pointer;border-bottom:2px dotted #ffffff60}
+.ck.tap:hover{background:#ffffff14}
+.ck.sel{background:#ffffff30;outline:2px dashed var(--chalk)}
+.ck.a{background:#8fd3ff30;border-bottom-color:var(--blue)}
+.ck.b{background:#ffd84d30;border-bottom-color:var(--yel)}
+.known{margin:12px 0 0;color:var(--dim);font-size:.85em}
+.known div{padding:2px 0}.known b{color:var(--chalk);font-weight:400}
+.ask{margin:0 0 .7em;line-height:1.6}
+.ask b{color:var(--yel)}.ask .ka{color:var(--blue)}
+.hints{margin:0 0 .8em;padding:0;list-style:none;display:grid;gap:8px}
+.hints li{border-left:4px solid var(--blue);background:#8fd3ff18;padding:6px 14px;border-radius:0 10px 10px 0;font-size:.9em;line-height:1.7}
+.tb{display:grid;gap:10px}
+.tb .r{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:10px;align-items:center}
+.tb .lb{color:var(--dim);font-size:.85em;text-align:right;line-height:1.4}
+.slot{min-height:2.9em;border:2px dashed #ffffff45;border-radius:10px;display:flex;align-items:center;padding:4px 8px}
+.slot.hov,.slot.can{border-color:var(--yel);background:#ffd84d14}
+.slot.bad{border-color:var(--bad);background:#ff6b6b20}
+.slot.good{border-color:var(--ok);border-style:solid;background:#7ee08a18}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;min-height:3em;padding:6px;border-radius:10px}
+.pool.hov{outline:2px dashed var(--yel)}
+.chip{background:var(--chalk);color:#1d2b26;border:none;border-radius:10px;padding:.25em .8em;min-height:46px;box-shadow:0 3px 0 #b5ad94;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.chip.pick{outline:3px solid var(--yel)}.chip.dim{opacity:.3}
+.chip._dg{position:fixed;z-index:60;pointer-events:none;margin:0;transform:rotate(-2deg);box-shadow:0 14px 30px #0008}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:#ffffff10;border:2px solid #ffffff40;color:var(--chalk);border-radius:10px;padding:.35em .8em;min-height:52px}
+.opt:hover:enabled{border-color:var(--yel)}
+.opt:disabled{cursor:default}
+.opt.bad{border-color:var(--bad);opacity:.65}
+.opt.tried{border-color:var(--yel);opacity:.75}
+.opt.good{border-color:var(--ok);background:#7ee08a20}
+.lines{display:grid;gap:4px;padding:8px 18px;border-left:3px solid #ffffff40;font-size:1.1em}
+.lines .m{white-space:normal}
+.lines div:last-child{color:var(--yel)}
+.root{border:2px solid #ffffff30;border-radius:10px;padding:8px 14px;margin-bottom:10px}
+.root.bad{border-color:var(--bad)}.root.good{border-color:var(--ok);background:#7ee08a14}
+.root .rr{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.root select{font-size:.85em;min-height:46px;border-radius:8px;border:1.5px solid #ffffff50;background:#17302a;color:var(--chalk);padding:4px 8px;max-width:100%}
+.root p{margin:4px 0 0;font-size:.85em;color:var(--ok)}
+.msg{margin-top:12px;font-size:.92em;line-height:1.7}
+.msg:not(:empty){padding:8px 14px;border-radius:0 10px 10px 0;border-left:4px solid var(--yel);background:#ffd84d18}
+.msg.ok:not(:empty){border-color:var(--ok);background:#7ee08a18}.msg.bad:not(:empty){border-color:var(--pink);background:#ff8fa318}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff25}
+.ctl .sp{margin-left:auto}
+#pen{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+#pen.on{pointer-events:auto;cursor:crosshair}
+.pend{position:fixed;left:12px;bottom:12px;z-index:215;display:flex;gap:8px;background:#17302aee;border:1px solid #ffffff50;border-radius:14px;padding:8px}
+.pend button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid transparent;background:#ffffff18;color:var(--chalk);padding:0 10px}
+.pend button[aria-pressed=true]{border-color:#fff}
+.pend i{display:block;width:22px;height:22px;border-radius:50%;margin:auto}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr);font-size:calc(18px*var(--z))}.steps button{font-size:13px;padding:4px}.tb .r{grid-template-columns:minmax(0,6em) minmax(0,1fr)}.board{border-width:8px}.frame{padding:6px}.ctl .sp{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="frame"><div class="board">
+
+<section id="s-start">
+  <p class="chalk" style="color:var(--yel);margin:0">第 4 章　4-3　一元二次方程式的應用</p>
+  <h1>列式工坊（上課引導版）</h1>
+  <p class="sub">選一題，全班一起做：讀題找關鍵句 → 設未知數 → 列方程式 → 解方程式並判斷答案。先讓學生回答畫面上的提問，卡住時再按「提示」。</p>
+  <div class="lv" id="lv"></div>
+</section>
+
+<section id="s-game" hidden>
+  <div class="top">
+    <span class="t" id="g-t"></span>
+    <button class="btn" id="penB" type="button" aria-pressed="false">✏️ 畫筆</button>
+    <button class="btn" id="zm" type="button" aria-label="字變小">A－</button>
+    <button class="btn" id="zp" type="button" aria-label="字變大">A＋</button>
+    <button class="btn" id="fs" type="button">全螢幕</button>
+    <button class="btn" id="g-home" type="button">選題目</button>
+  </div>
+  <div class="steps" id="g-steps"></div>
+  <div class="stage">
+    <div><div class="prob" id="g-prob"></div><div class="known" id="g-known"></div></div>
+    <div>
+      <div id="g-panel"></div>
+      <div class="msg" id="g-msg" role="status"></div>
+      <div class="ctl">
+        <button class="btn go" id="g-chk" type="button">檢查</button>
+        <button class="btn" id="g-hint" type="button">💡 提示</button>
+        <button class="btn" id="g-ans" type="button">公布答案</button>
+        <button class="btn sp" id="g-prev" type="button">← 上一步</button>
+        <button class="btn go" id="g-next" type="button">下一步 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot"><a class="btn-home-nav" href="../index.html">🏠 回首頁</a></footer>
+</div></div>
+<canvas id="pen"></canvas>
+<div class="pend" id="pend" hidden></div>
+<script src="../assets/pen.js"></script>
+<script>
+{
+/* ---------- 題庫（課本 4-3，與遊戲版相同）----------
+ c: 題目切成句子　A: 用 x 表示未知量的句子　B: 數量關係的句子
+ set: 設未知數　rows: [表格名稱, 用 x 表示]　dis: 干擾卡
+ eq: 方程式選項（第一個是正確的）　w: 解方程式過程（用「，」分行）
+ r: [根, 可接受的理由編號]　ns: 無解時的選項（第一個正確）　ans: 答案 */
+const RS=['符合題意','不合：要是正整數','不合：要是正數','不合：超過實際的長度','不合：超過題目的限制'];
+const LV=[
+ {name:'第一關　數字關係',desc:'例題 1、隨堂練習、重點整理、健康密碼',probs:[
+  {t:'編班問題',c:['七年級新生有 225 位學生，','在每班人數一樣的情況下編班，','發現每班的人數恰好是班級數的 3 倍少 2 人，','則每班人數為多少人？'],A:[2],B:[0],
+   set:'設有 x 班',rows:[['每班人數','3x-2'],['學生總數','x(3x-2)']],dis:['3(x-2)','2x-3','x+(3x-2)'],
+   eq:['x(3x-2)=225','x+(3x-2)=225','3x(x-2)=225','(3x-2)^2=225'],w:'3x^2-2x-225=0，(3x+25)(x-9)=0',
+   r:[['9',[0]],['-\\frac{25}{3}',[1,2]]],ans:'有 9 班，每班 3×9－2＝25 人。'},
+  {t:'兩數乘積',c:['甲、乙兩數皆為整數，','且乙數為甲數的 2 倍多 3，','若甲、乙兩數的乘積為 44，','求甲、乙兩數。'],A:[1],B:[2],
+   set:'設甲數為 x',rows:[['乙數','2x+3'],['甲乙乘積','x(2x+3)']],dis:['2(x+3)','3x+2','x+(2x+3)'],
+   eq:['x(2x+3)=44','x+(2x+3)=44','2x(x+3)=44','x(3x+2)=44'],w:'2x^2+3x-44=0，(x-4)(2x+11)=0',
+   r:[['4',[0]],['-\\frac{11}{2}',[1]]],ans:'甲數為 4，乙數為 2×4＋3＝11。'},
+  {t:'連續正整數',c:['有兩個連續的正整數，','它們的乘積為 240，','試求這兩個數。'],A:[0],B:[1],
+   set:'設較小的數為 x',rows:[['較大的數','x+1'],['兩數乘積','x(x+1)']],dis:['x+2','2x','x+(x+1)'],
+   eq:['x(x+1)=240','x+(x+1)=240','x(x+2)=240','x^2+1=240'],w:'x^2+x-240=0，(x-15)(x+16)=0',
+   r:[['15',[0]],['-16',[1,2]]],ans:'兩數為 15 和 16。'},
+  {t:'珍珠奶茶',c:['好喝茶鋪專賣珍珠奶茶，','當天賣出的杯數比每杯的單價多 5，','珍珠奶茶的收入為 1400 元，','則每杯賣多少元？'],A:[1],B:[2],
+   set:'設每杯賣 x 元',rows:[['賣出杯數','x+5'],['總收入','x(x+5)']],dis:['x-5','5x','x+(x+5)'],
+   eq:['x(x+5)=1400','x+(x+5)=1400','x(x-5)=1400','5x^2=1400'],w:'x^2+5x-1400=0，(x-35)(x+40)=0',
+   r:[['35',[0]],['-40',[2]]],ans:'每杯賣 35 元。'},
+  {t:'理想體重',c:['理想體重（公斤）的一種算法是：身高 × 身高 × 22（身高以公尺計），','小文用這個算法得到理想體重為 56.32 公斤，','請問小文的身高是多少公尺？'],A:[0],B:[1],
+   set:'設小文身高為 x 公尺',rows:[['理想體重','22x^2']],dis:['22x','(22x)^2','x^2+22'],
+   eq:['22x^2=56.32','22x=56.32','(22x)^2=56.32','x^2+22=56.32'],w:'x^2=2.56，x=±1.6',
+   r:[['1.6',[0]],['-1.6',[2]]],ans:'小文身高 1.6 公尺。'}
+ ]},
+ {name:'第二關　面積關係',desc:'例題 2、隨堂練習、自我評量 1、3',probs:[
+  {t:'戶外用餐區',c:['黃老闆要規劃一塊長方形戶外用餐區，','政府規定面積需在 100 平方公尺內，','其中一邊連接餐廳，不需要柵欄，','他準備用 30 公尺長的柵欄圍成，','垂直餐廳的邊長為 x 公尺，','當 x 是多少時，面積恰好是 100 平方公尺？'],A:[2,3],B:[5],
+   set:'垂直餐廳的邊為 x 公尺',rows:[['平行餐廳的邊','30-2x'],['用餐區面積','x(30-2x)']],dis:['30-x','15-x','2(30-x)'],
+   eq:['x(30-2x)=100','x(30-x)=100','2x+(30-2x)=100','x(15-x)=100'],w:'x^2-15x+50=0，(x-10)(x-5)=0',
+   r:[['10',[0]],['5',[0]]],ans:'x＝10（另一邊 10 公尺）或 x＝5（另一邊 20 公尺），兩個都合。'},
+  {t:'長方形田地',c:['一塊長方形田地的面積是 55 平方公尺，','長邊比短邊長 6 公尺，','請問短邊是多少公尺？'],A:[1],B:[0],
+   set:'設短邊為 x 公尺',rows:[['長邊','x+6'],['田地面積','x(x+6)']],dis:['6x','x-6','2x+2(x+6)'],
+   eq:['x(x+6)=55','2x+2(x+6)=55','x+(x+6)=55','6x^2=55'],w:'x^2+6x-55=0，(x+11)(x-5)=0',
+   r:[['5',[0]],['-11',[2]]],ans:'短邊 5 公尺。'},
+  {t:'放大正方形',c:['一個正方形的邊長增加 2 公分，','面積就變成原來的 4 倍，','試問原正方形的邊長為多少公分？'],A:[0],B:[1],
+   set:'設原邊長為 x 公分',rows:[['新的邊長','x+2'],['新的面積','(x+2)^2'],['原來的面積','x^2']],dis:['2x','x^2+2','4x'],
+   eq:['(x+2)^2=4x^2','x^2+2=4x^2','(x+2)^2=4x','4(x+2)^2=x^2'],w:'3x^2-4x-4=0，(x-2)(3x+2)=0',
+   r:[['2',[0]],['-\\frac{2}{3}',[2]]],ans:'原邊長 2 公分。'},
+  {t:'用原子筆量紙',c:['依霖用一枝原子筆去量一張長方形的紙，','發現紙的長正好是原子筆的兩倍長，','紙的寬比原子筆長多 6 公分，','已知紙的面積為 630 平方公分，','請問原子筆長幾公分？'],A:[1,2],B:[3],
+   set:'設原子筆長 x 公分',rows:[['紙的長','2x'],['紙的寬','x+6'],['紙的面積','2x(x+6)']],dis:['x+2','6x','x(x+6)'],
+   eq:['2x(x+6)=630','2x+(x+6)=630','x(x+6)=630','2(2x+x+6)=630'],w:'x^2+6x-315=0，(x+3)^2=324，x+3=±18',
+   r:[['15',[0]],['-21',[2]]],ans:'原子筆長 15 公分。'}
+ ]},
+ {name:'第三關　寬度問題',desc:'例題 3、隨堂練習、自我評量 2：先畫圖',probs:[
+  {t:'城堡護城河',c:['有一座邊長 100 公尺的正方形城堡，','在城堡外圍挖一圈等寬的護城河，','護城河的面積要和城堡的面積相等，','護城河要挖多寬？'],A:[1],B:[2],
+   set:'設護城河寬 x 公尺',rows:[['外圍大正方形的邊長','100+2x'],['護城河面積','(100+2x)^2-100^2']],dis:['100+x','(100+x)^2-100^2','4×100x'],
+   eq:['(100+2x)^2-100^2=100^2','(100+x)^2-100^2=100^2','(100+2x)^2=100^2','4×100x=100^2'],w:'(100+2x)^2=2×100^2，100+2x=±100\\sqrt{2}',
+   r:[['-50+50\\sqrt{2}',[0]],['-50-50\\sqrt{2}',[2]]],ans:'護城河寬 －50＋50√2 ≈ 20.7 公尺。'},
+  {t:'班旗條紋',c:['一面長 40 公分、寬 30 公分的長方形畫布，','畫上兩條互相垂直、等寬的黃色條紋，','其餘部分是藍色，','希望藍色面積等於黃色面積，','條紋的寬度應為多少公分？'],A:[1],B:[3],
+   set:'設條紋寬 x 公分',rows:[['藍色拼起來的長','40-x'],['藍色拼起來的寬','30-x'],['藍色面積','(40-x)(30-x)']],dis:['40-2x','30-2x','40x+30x'],
+   eq:['(40-x)(30-x)=600','(40-2x)(30-2x)=600','(40-x)(30-x)=1200','40x+30x=600'],w:'x^2-70x+600=0，(x-60)(x-10)=0',
+   r:[['10',[0]],['60',[3]]],ans:'條紋寬 10 公分（60 公分比畫布還寬，不合）。'},
+  {t:'照片花邊',c:['一張長 14 公分、寬 12 公分的照片，','周圍貼上等寬的花邊膠帶，','中間剩下的照片面積為 80 平方公分，','花邊膠帶的寬度為多少公分？'],A:[1],B:[2],
+   set:'設膠帶寬 x 公分',rows:[['中間的長','14-2x'],['中間的寬','12-2x']],dis:['14-x','12-x','14+2x'],
+   eq:['(14-2x)(12-2x)=80','(14-x)(12-x)=80','(14+2x)(12+2x)=80','14×12-80=2x'],w:'x^2-13x+22=0，(x-2)(x-11)=0',
+   r:[['2',[0]],['11',[3]]],ans:'膠帶寬 2 公分（寬 11 公分時兩邊就超過照片了）。'},
+  {t:'農地與菜園',c:['一塊長方形農地，長比寬多 4 公尺，','在農地內部周圍開闢一條寬 2 公尺的道路，','剩下的部分做為菜園，','道路的面積是菜園面積的三分之一，','求原來農地的寬。'],A:[0,1],B:[3],
+   set:'設農地的寬為 x 公尺',rows:[['農地的長','x+4'],['菜園的長','x'],['菜園的寬','x-4']],dis:['x+2','x-2','x+8'],
+   eq:['x(x+4)-x(x-4)=\\frac{1}{3}x(x-4)','x(x+4)=\\frac{1}{3}x(x-4)','x(x+4)-x(x-4)=3x(x-4)','(x+2)(x-2)=\\frac{1}{3}x(x+4)'],w:'24x=x^2-4x，x^2-28x=0，x(x-28)=0',
+   r:[['28',[0]],['0',[2]]],ans:'農地寬 28 公尺，長 32 公尺。'}
+ ]},
+ {name:'第四關　買賣問題',desc:'例題 4、隨堂練習、自我評量 4：設「變動的次數」',probs:[
+  {t:'團購餐券（一）',c:['團購自助餐券：基本購買 10 張，每張 700 元；','超過 10 張時，每多買 1 張，每張都便宜 10 元；','每人限購 40 張。','某人花了 15000 元購買餐券，買了幾張？'],A:[0,1],B:[3],
+   set:'設比基本張數多買 x 張',rows:[['購買張數','10+x'],['每張價格','700-10x']],dis:['700-x','10x','700+10x'],
+   eq:['(10+x)(700-10x)=15000','(10+x)+(700-10x)=15000','(10+x)(700-x)=15000','10x(700-10x)=15000'],w:'x^2-60x+800=0，(x-20)(x-40)=0',
+   r:[['20',[0]],['40',[4]]],ans:'買了 10＋20＝30 張（x＝40 時要買 50 張，超過限購）。'},
+  {t:'團購餐券（二）',c:['團購自助餐券：基本購買 10 張，每張 700 元；','超過 10 張時，每多買 1 張，每張都便宜 10 元；','每人限購 40 張。','某公司的採購算出總共要付 20000 元，請問計畫買幾張？'],A:[0,1],B:[3],
+   set:'設比基本張數多買 x 張',rows:[['購買張數','10+x'],['每張價格','700-10x']],dis:['700-x','10x','700+10x'],
+   eq:['(10+x)(700-10x)=20000','(10+x)+(700-10x)=20000','(10+x)(700-x)=20000','10x(700-10x)=20000'],w:'x^2-60x+1300=0，判別式 (-60)^2-4×1300=-1600&lt;0',
+   ns:['方程式無解，代表採購算錯了','買 30 張','買 40 張','兩個根都不合，所以買 10 張'],ans:'判別式小於 0，方程式無解，表示採購的計算有誤。'},
+  {t:'團購餐券（三）',c:['團購自助餐券：基本購買 10 張，每張 700 元；','超過 10 張時，每多買 1 張，每張都便宜 10 元；','每人限購 40 張。','校友會花了 16000 元購買餐券，買了幾張？'],A:[0,1],B:[3],
+   set:'設比基本張數多買 x 張',rows:[['購買張數','10+x'],['每張價格','700-10x']],dis:['700-x','10x','700+10x'],
+   eq:['(10+x)(700-10x)=16000','(10+x)+(700-10x)=16000','(10+x)(700-x)=16000','10x(700-10x)=16000'],w:'x^2-60x+900=0，(x-30)^2=0',
+   r:[['30（重根）',[0]]],ans:'買了 10＋30＝40 張，剛好符合限購。'},
+  {t:'賞櫻旅行團',c:['旅行社招攬賞櫻團，團員 20～30 名，','每名團費 35000 元；','團員超過 20 名時，每增加 1 名，每名團員都優惠 1000 元，','最後總收入 756000 元，','團員共有多少人？'],A:[1,2],B:[3],
+   set:'設比 20 名多了 x 人',rows:[['團員人數','20+x'],['每人團費','35000-1000x']],dis:['35000-x','1000x','35000+1000x'],
+   eq:['(20+x)(35000-1000x)=756000','(20+x)+(35000-1000x)=756000','(20+x)(35000-x)=756000','20(35000-1000x)=756000'],w:'x^2-15x+56=0，(x-7)(x-8)=0',
+   r:[['7',[0]],['8',[0]]],ans:'團員 27 人或 28 人，都在 20～30 名之內。'},
+  {t:'手遊定價',c:['遊戲 APP 每次下載定價 90 元時，單月下載量 2000 次；','定價每減少 5 元，單月下載量就增加 400 次；','想要單月總收入 26 萬元，','定價應為多少元？'],A:[0,1],B:[2],
+   set:'設定價減少了 x 次 5 元',rows:[['定價','90-5x'],['下載量','2000+400x']],dis:['90-x','2000+x','400x'],
+   eq:['(90-5x)(2000+400x)=260000','(90-5x)+(2000+400x)=260000','(90-x)(2000+400x)=260000','90×2000-5x×400x=260000'],w:'x^2-13x+40=0，(x-5)(x-8)=0',
+   r:[['5',[0]],['8',[0]]],ans:'定價 90－25＝65 元或 90－40＝50 元。'}
+ ]}
+];
+/* ---------- 「設未知數」的設法 ----------
+ b: 最好的設法　h: 列得出來但比較麻煩　x: 不能這樣設 */
+const PK={
+ '編班問題':[['b','設班級數為 x'],['h','設每班人數為 x','可以，但班級數就要寫成 (x＋2)÷3，出現分數，比較難列。題目說「每班人數是班級數的 3 倍少 2」，「班級數」是基準，設它為 x，每班人數就是 3x－2。'],['x','設學生總數為 x','學生總數已經知道是 225 人，不是未知量。']],
+ '兩數乘積':[['b','設甲數為 x'],['h','設乙數為 x','可以，但甲數要寫成 (x－3)÷2，出現分數。「乙數為甲數的 2 倍多 3」，甲數是基準，設甲數為 x 最好寫。'],['x','設兩數的乘積為 x','乘積已經知道是 44，不是未知量。']],
+ '連續正整數':[['b','設較小的數為 x'],['x','設兩數的乘積為 x','乘積已經知道是 240，不是未知量。'],['x','設兩數的和為 x','題目沒有給兩數的和，設了也列不出方程式。']],
+ '珍珠奶茶':[['b','設每杯賣 x 元'],['h','設賣出杯數為 x','也列得出來，單價是 x－5。但題目問的是單價，最後還要再算一步。這題直接設單價最省事。'],['x','設總收入為 x','總收入已經知道是 1400 元，不是未知量。']],
+ '理想體重':[['b','設小文身高為 x 公尺'],['h','設身高的平方為 x','可以，但最後還要開平方根才得到身高。直接設身高比較直接。'],['x','設理想體重為 x','理想體重已經知道是 56.32 公斤，不是未知量。']],
+ '戶外用餐區':[['b','設垂直餐廳的邊為 x 公尺'],['h','設平行餐廳的邊為 x 公尺','題目已經規定「垂直餐廳的邊長為 x 公尺」，要照題目的設法。'],['x','設面積為 x','面積已經知道是 100 平方公尺，不是未知量。']],
+ '長方形田地':[['b','設短邊為 x 公尺'],['h','設長邊為 x 公尺','也列得出來，短邊是 x－6。但題目問短邊，直接設短邊可以少算一步。'],['x','設面積為 x','面積已經知道是 55 平方公尺，不是未知量。']],
+ '放大正方形':[['b','設原邊長為 x 公分'],['h','設新的邊長為 x 公分','也可以，原邊長是 x－2。但題目問原邊長，直接設原邊長比較直接。'],['h','設原來的面積為 x','面積和邊長是平方關係，邊長要寫成 √x，式子會很難列。']],
+ '用原子筆量紙':[['b','設原子筆長 x 公分'],['h','設紙的長為 x 公分','可以，但原子筆長要寫成 x÷2，出現分數。紙的長、寬都是跟原子筆比，原子筆是基準。'],['x','設紙的面積為 x','面積已經知道是 630 平方公分，不是未知量。']],
+ '城堡護城河':[['b','設護城河寬 x 公尺'],['h','設外圍大正方形的邊長為 x 公尺','也列得出來，但最後還要換算寬度＝(x－100)÷2。題目問河寬，直接設河寬。'],['x','設護城河的面積為 x','護城河面積要等於城堡面積 10000 平方公尺，已經知道了。']],
+ '班旗條紋':[['b','設條紋寬 x 公分'],['x','設藍色面積為 x','藍色面積等於黃色面積，都是畫布的一半 600 平方公分，已經知道了。'],['x','設黃色面積為 x','黃色面積是畫布的一半 600 平方公分，已經知道了。']],
+ '照片花邊':[['b','設膠帶寬 x 公分'],['h','設中間剩下的長為 x 公分','也可以，中間的寬是 x－2。但題目問膠帶寬，最後還要再換算。'],['x','設中間剩下的面積為 x','中間面積已經知道是 80 平方公分，不是未知量。']],
+ '農地與菜園':[['b','設農地的寬為 x 公尺'],['h','設農地的長為 x 公尺','也可以，寬是 x－4，菜園的長寬也要跟著改寫。題目問寬，直接設寬比較直接。'],['h','設道路的面積為 x','道路面積、菜園面積都還是要用長和寬表示，設面積反而列不出來。先設邊長。']],
+ '團購餐券（一）':[['b','設比基本張數多買 x 張'],['h','設購買張數為 x 張','試試看：買 x 張，比基本多了 (x－10) 張，每張便宜 10(x－10) 元，單價＝700－10(x－10)。列得出來，但括號多、容易錯。題目說「每多買 1 張…」，一直在變的是「多買的張數」，設它為 x 最好寫。'],['h','設每張價格為 x 元','單價 x 元，多買的張數要寫成 (700－x)÷10，出現分數，很難列。']],
+ '團購餐券（二）':[['b','設比基本張數多買 x 張'],['h','設購買張數為 x 張','試試看：買 x 張，比基本多了 (x－10) 張，單價＝700－10(x－10)。列得出來，但括號多、容易錯。「每多買 1 張…」，一直在變的是「多買的張數」，設它為 x。'],['h','設每張價格為 x 元','單價 x 元，多買的張數要寫成 (700－x)÷10，出現分數，很難列。']],
+ '團購餐券（三）':[['b','設比基本張數多買 x 張'],['h','設購買張數為 x 張','試試看：買 x 張，比基本多了 (x－10) 張，單價＝700－10(x－10)。列得出來，但括號多、容易錯。「每多買 1 張…」，一直在變的是「多買的張數」，設它為 x。'],['h','設每張價格為 x 元','單價 x 元，多買的張數要寫成 (700－x)÷10，出現分數，很難列。']],
+ '賞櫻旅行團':[['b','設比 20 名多了 x 人'],['h','設團員人數為 x 人','試試看：x 人，比 20 名多了 (x－20) 人，每人團費＝35000－1000(x－20)。列得出來，但括號多。「每增加 1 名…」，一直在變的是「多出來的人數」，設它為 x 最好寫。'],['h','設每人團費為 x 元','每人團費 x 元，多出的人數要寫成 (35000－x)÷1000，出現分數，很難列。']],
+ '手遊定價':[['b','設定價減少了 x 次 5 元'],['h','設定價為 x 元','試試看：定價 x 元，比 90 元少了 (90－x) 元，也就是減了 (90－x)÷5 次，下載量＝2000＋400×(90－x)÷5。出現分數，很難列！題目說「定價每減少 5 元…」，一直在變的是「減價的次數」，設它為 x，定價和下載量都好寫。'],['h','設下載量為 x 次','下載量 x 次，減價次數要寫成 (x－2000)÷400，出現分數，很難列。']]
+};
+/* ---------- 每題的引導提問（要改提問改這裡；$…$ 之間會排成數學式）----------
+ a: 找設未知數的句子　b: 找數量關係　t: 表格每一格　e: 列方程式　m: 解方程式　r: 每個根的判斷說明 */
+const G={
+ '編班問題':{a:'「每班人數」和哪一個量有關係？哪一句把它們連在一起？',b:'哪一句告訴我們全部一共有多少人？',t:['「3 倍少 2」要先乘還是先減？','班級數 × 每班人數會得到什麼？'],e:'學生總數可以用 x 寫出來，題目又說總數是多少？',m:'移項整理成「…＝0」，再試十字交乘。',r:['班級數是 9，正整數，可以。','班級數不能是負數，也不能是分數。']},
+ '兩數乘積':{a:'哪一句說出甲、乙兩數之間的關係？',b:'哪一句給了一個算出來的結果？',t:['乙數是甲數的「2 倍多 3」，先乘還是先加？','乘積是把哪兩個數相乘？'],e:'甲 × 乙可以用 x 寫出來，題目說它等於多少？',m:'移項整理成「…＝0」，再試十字交乘。',r:['4 是整數，可以。','題目說兩數都是整數，分數不合。']},
+ '連續正整數':{a:'「連續」是什麼意思？後一個數比前一個數多多少？',b:'哪一句給了一個算出來的結果？',t:['3 的下一個是 4，x 的下一個怎麼寫？','乘積是把哪兩個數相乘？'],e:'兩數相乘可以用 x 寫出來，題目說它等於多少？',m:'找兩個數：相乘是 －240，相加是 1。',r:['15 是正整數，可以。','題目說是正整數，負數不合。']},
+ '珍珠奶茶':{a:'哪一句把「杯數」和「單價」連在一起？',b:'哪一句說出一共收了多少錢？',t:['杯數比單價多 5，單價是 x，杯數怎麼寫？','收入＝單價 × 什麼？'],e:'收入可以用 x 寫出來，題目說收入是多少？',m:'找兩個數：相乘是 －1400，相加是 5。',r:['每杯 35 元，可以。','價錢不能是負數。']},
+ '理想體重':{a:'哪一句告訴我們體重怎麼用身高算出來？',b:'哪一句說出算出來的體重是多少？',t:['身高 × 身高 × 22，身高是 x，怎麼寫？平方的是哪一個？'],e:'理想體重可以用 x 寫出來，題目說它是多少？',m:'兩邊同除以 22，再開平方根。',r:['1.6 公尺，是合理的身高。','身高不能是負數。']},
+ '戶外用餐區':{a:'柵欄要圍幾邊？哪幾句告訴我們柵欄的總長，和哪一邊用 x 表示？',b:'哪一句說出面積要剛好是多少？',t:['靠餐廳那一邊不用圍。30 公尺扣掉幾個 x？','長方形面積＝長 × 寬，哪兩個邊相乘？'],e:'面積可以用 x 寫出來，題目說它是多少？',m:'先展開、移項，兩邊同除以 －2，再試十字交乘。',r:['另一邊是 30－20＝10 公尺，圍得出來。','另一邊是 30－10＝20 公尺，也圍得出來。']},
+ '長方形田地':{a:'哪一句說出長邊和短邊的關係？',b:'哪一句給了田地的大小？',t:['長邊比短邊長 6，短邊是 x，長邊怎麼寫？','長方形面積＝長 × 寬，哪兩個邊相乘？'],e:'面積可以用 x 寫出來，題目說它是多少？',m:'找兩個數：相乘是 －55，相加是 6。',r:['短邊 5 公尺，可以。','長度不能是負數。']},
+ '放大正方形':{a:'哪一句說出新邊長和原邊長的關係？',b:'哪一句說出新面積和原面積的關係？',t:['邊長增加 2，新的邊長怎麼寫？','新的正方形，面積＝新邊長 × 新邊長，括號要不要加？','原來的邊長是 x，原來的面積呢？'],e:'誰是誰的 4 倍？4 要乘在哪一邊？',m:'先展開、移項整理成「…＝0」，再試十字交乘。',r:['邊長 2 公分，可以。','邊長不能是負數。']},
+ '用原子筆量紙':{a:'紙的長和寬，各是跟什麼東西比？要找兩句。',b:'哪一句給了紙的大小？',t:['長是原子筆的兩倍，怎麼寫？','寬比原子筆長多 6，怎麼寫？','面積＝長 × 寬，哪兩個式子相乘？'],e:'紙的面積可以用 x 寫出來，題目說它是多少？',m:'兩邊同除以 2 再整理。常數項比較大，可以用配方法。',r:['原子筆長 15 公分，可以。','長度不能是負數。']},
+ '城堡護城河':{a:'先畫圖：城堡外圍多了一圈。哪一句告訴我們多了什麼？',b:'哪一句說出兩個面積的關係？',t:['看圖的左右兩側：外圍的邊長比城堡多了幾個河寬？','護城河的面積＝大正方形面積 － 什麼的面積？'],e:'護城河面積等於城堡面積，城堡面積怎麼寫？',m:'把 $100^2$ 移到右邊，兩邊開平方根，記得 ±。',r:['50√2 約 70.7，－50＋70.7≈20.7，是正數，可以。','兩個負數相加還是負數，寬度不能是負數。']},
+ '班旗條紋':{a:'先畫圖：哪一句說出畫布上多了什麼？',b:'哪一句說出兩種顏色面積的關係？',t:['把黃色條紋拿掉，四塊藍色可以拼成一個長方形。它的長少了幾個條紋寬？','寬少了幾個條紋寬？','拼起來的長方形面積怎麼算？'],e:'畫布面積是 40×30＝1200，藍色和黃色一樣大，藍色是多少？',m:'先展開、移項整理成「…＝0」，再試十字交乘。',r:['條紋寬 10 公分，比畫布的長和寬都小，可以。','畫布只有 40 公分長、30 公分寬，條紋不可能寬 60 公分。']},
+ '照片花邊':{a:'先畫圖：花邊貼在照片裡面的四周。哪一句說的？',b:'哪一句給了中間剩下的大小？',t:['左右兩側都有花邊，長要扣掉幾個 x？','上下兩側都有花邊，寬要扣掉幾個 x？'],e:'中間的面積＝中間的長 × 中間的寬，題目說它是多少？',m:'每個括號都可以先提出 2，兩邊同除以 4，再展開整理。',r:['膠帶寬 2 公分，中間是 10×8＝80，可以。','14－22 是負數，膠帶比照片還寬，不合。']},
+ '農地與菜園':{a:'先畫圖：哪兩句告訴我們農地的長和寬，還有道路的寬度？',b:'哪一句說出道路和菜園面積的關係？',t:['長比寬多 4，寬是 x，長怎麼寫？','兩側各有 2 公尺的路，菜園的長＝農地的長 － 多少？','菜園的寬＝農地的寬 － 多少？'],e:'道路面積＝農地面積 － 菜園面積。它是菜園的三分之一，$\\frac{1}{3}$ 要乘在哪一邊？',m:'左邊先化簡，再兩邊同乘 3 去分母，移項後提出 x。',r:['農地寬 28 公尺，菜園寬 24 公尺，可以。','寬不能是 0。']},
+ '團購餐券（一）':{a:'哪兩句說明張數和單價怎麼一起變？',b:'哪一句說出總共花了多少錢？',t:['基本 10 張，再多買 x 張，一共幾張？','多買 1 張便宜 10 元，多買 x 張便宜多少？'],e:'總價＝張數 × 單價，題目說總價是多少？',m:'先展開、移項，兩邊同除以 －10，再試十字交乘。',r:['一共買 10＋20＝30 張，沒超過 40 張，可以。','一共要買 10＋40＝50 張，超過每人限購 40 張。']},
+ '團購餐券（二）':{a:'哪兩句說明張數和單價怎麼一起變？',b:'哪一句說出總共要付多少錢？',t:['基本 10 張，再多買 x 張，一共幾張？','多買 1 張便宜 10 元，多買 x 張便宜多少？'],e:'總價＝張數 × 單價，題目說總價是多少？',m:'整理後很難分解時，先算判別式 $b^2-4ac$，看看有沒有解。'},
+ '團購餐券（三）':{a:'哪兩句說明張數和單價怎麼一起變？',b:'哪一句說出總共花了多少錢？',t:['基本 10 張，再多買 x 張，一共幾張？','多買 1 張便宜 10 元，多買 x 張便宜多少？'],e:'總價＝張數 × 單價，題目說總價是多少？',m:'整理後看看左邊是不是完全平方式。',r:['一共買 10＋30＝40 張，剛好等於限購張數，可以。']},
+ '賞櫻旅行團':{a:'哪兩句說明人數和團費怎麼一起變？',b:'哪一句說出一共收了多少錢？',t:['比 20 名多了 x 人，一共幾人？','每多 1 人便宜 1000 元，多 x 人便宜多少？'],e:'總收入＝人數 × 每人團費，題目說它是多少？',m:'兩邊先同除以 1000，數字變小再展開整理。',r:['20＋7＝27 人，在 20～30 名之內，可以。','20＋8＝28 人，也在 20～30 名之內，可以。']},
+ '手遊定價':{a:'哪兩句說明定價和下載量怎麼一起變？',b:'哪一句說出想要的總收入？',t:['減 1 次少 5 元，減 x 次少多少？','減 1 次多 400 次下載，減 x 次多多少？'],e:'總收入＝定價 × 下載量。26 萬寫成數字是多少？',m:'兩邊先同除以 2000：左邊提出 5 和 400，再展開整理。',r:['定價 90－25＝65 元，可以。','定價 90－40＝50 元，也可以。']}
+};
+/* ---------- 數學式渲染 ---------- */
+const esc=c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]||c);
+function grp(s,i){let d=0,j=i;for(;j<s.length;j++){if(s[j]=='{')d++;else if(s[j]=='}'&&--d==0)break}return[s.slice(i+1,j),j+1]}
+function R(s){let o='',i=0;while(i<s.length){
+  if(s.startsWith('\\frac',i)){const[a,j]=grp(s,i+5),[b,k]=grp(s,j);o+=`<span class="fr"><span>${R(a)}</span><span>${R(b)}</span></span>`;i=k}
+  else if(s.startsWith('\\sqrt',i)){const[a,j]=grp(s,i+5);o+=`√<span class="rad">${R(a)}</span>`;i=j}
+  else if(s.startsWith('&lt;',i)){o+=' &lt; ';i+=4}
+  else if(s[i]=='^'){if(s[i+1]=='{'){const[a,j]=grp(s,i+1);o+=`<sup>${R(a)}</sup>`;i=j}else{o+=`<sup>${esc(s[i+1])}</sup>`;i+=2}}
+  else if(s[i]=='-'){o+=(i==0||'(=±{ ，'.includes(s[i-1]))?'−':' − ';i++}
+  else if(s[i]=='+'){o+=' + ';i++}
+  else if(s[i]=='='){o+=' = ';i++}
+  else if(s[i]=='x'){o+='<i>x</i>';i++}
+  else{o+=esc(s[i]);i++}}
+ return o}
+const M=s=>`<span class="m">${R(s)}</span>`;
+const MX=s=>s.replace(/\$(.+?)\$/g,(_,a)=>M(a));
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const escT=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const same=(a,b)=>a.length==b.length&&a.slice().sort().join()==b.slice().sort().join();
+
+let ac;
+function tone(f,d=.12,t='sine',v=.12,delay=0){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+delay;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const sfx={tap:()=>tone(660,.07,'triangle',.1),ok:()=>{tone(523,.15);tone(784,.18,'sine',.12,.09)},bad:()=>tone(200,.2,'sawtooth',.06)};
+
+/* ---------- 流程 ----------
+ 小步驟 g：0 找設未知數的句子　1 找數量關係　2 選設法　3 填表格　4 列方程式　5 逐行解方程式　6 判斷答案 */
+const STEPN=['① 讀題找關鍵句','② 設未知數','③ 列方程式','④ 解方程式・判斷答案'],STEPOF=[0,0,1,1,2,3,3],FIRST=[0,2,4,5];
+const FLAT=LV.flatMap((l,a)=>l.probs.map((_,b)=>[a,b])),doneP=new Set();
+let S=null,P=null,Q=null;
+
+function start(n){
+  const[a,b]=FLAT[n];P=LV[a].probs[b];Q=G[P.t];
+  S={n,a,b,g:0,ok:Array(7).fill(false),hint:Array(7).fill(0),msg:Array(7).fill(null),sel:[],pick:null,bad2:[],
+    pkOrd:shuf(PK[P.t].map((_,i)=>i)),pkTried:[],pool:shuf([...Array(P.rows.length+P.dis.length).keys()]),slots:Array(P.rows.length).fill(null),
+    eqOrd:shuf([0,1,2,3]),eqBad:[],ln:0,nsOrd:shuf([0,1,2,3]),nsBad:[],rs:(P.r||[]).map(()=>-1),bad4:[]};
+  pen?.clear();$('s-start').hidden=true;$('s-game').hidden=false;render();scrollTo(0,0);
+}
+const card=id=>id<P.rows.length?P.rows[id][1]:P.dis[id-P.rows.length];
+const LINES=()=>[P.eq[0],...P.w.split('，')];
+function hints(){
+  const q=P.c[P.c.length-1];
+  return [
+    ['找一找：哪一句在說兩個量之間的關係？例如「幾倍」、「多多少」、「每…就…」。',Q.a],
+    ['找一找：哪一句說出一個結果？例如「總共」、「面積是」、「收入為」、「相等」。',Q.b],
+    [`題目問什麼？「${escT(q)}」問的量不一定是最好的 x。`,'看<span style="color:var(--blue)">藍色句子</span>：哪個量是「基準」，其他量都從它算出來？','有沒有「每…就…」？有的話，一直在變的「次數」通常就是最好的 x。'],
+    Q.t.map((t,i)=>`<b>${escT(P.rows[i][0])}：</b>${t}`),
+    ['再讀一次黃色句子：它說的是哪一個量？',Q.e],
+    [Q.m],
+    P.ns?['判別式小於 0，代表找得到這樣的 x 嗎？']:['x 代表什麼量？它可以是負數或分數嗎？','把 x 代回表格，每一個量都合理嗎？有沒有超過題目的限制？']
+  ][S.g];
+}
+function render(){
+  const g=S.g,ok=S.ok[g],st=STEPOF[g],H=hints();
+  $('g-t').textContent=LV[S.a].name.split('　')[1]+'：'+P.t;
+  $('g-steps').innerHTML=STEPN.map((t,i)=>{const all=STEPOF.every((s,k)=>s!=i||S.ok[k]);return `<button type="button" data-st="${i}" class="${i==st?'on':all?'ok':''}"${i==st?' aria-current="step"':''}>${all&&i!=st?'✓ ':''}${t}</button>`}).join('');
+  const mA=g>0||S.ok[0],mB=g>1||S.ok[1];
+  $('g-prob').innerHTML=P.c.map((c,i)=>{let cl='ck';
+    if(mA&&P.A.includes(i))cl+=' a';else if(mB&&P.B.includes(i))cl+=' b';else if(g<2&&!ok)cl+=' tap'+(S.sel.includes(i)?' sel':'');
+    return `<span class="${cl}" data-c="${i}"${cl.includes('tap')?` tabindex="0" role="button" aria-pressed="${S.sel.includes(i)}"`:''}>${escT(c)}</span>`}).join('');
+  // 左下：已經得到的結果
+  let k='';
+  if(g>2||S.ok[2])k+=`<div>設法：<b>${escT(P.set)}</b></div>`;
+  if(g>3||(g==3&&ok))k+=P.rows.map(r=>`<div>${escT(r[0])}＝<b>${M(r[1])}</b></div>`).join('');
+  if(g>4||(g==4&&ok))k+=`<div>方程式：<b>${M(P.eq[0])}</b></div>`;
+  $('g-known').innerHTML=k;
+  let h='';
+  if(g==0)h='<p class="ask">哪一句可以幫我們<b class="ka">用 <i>x</i> 表示其他的量</b>？點出來，可能不只一句。</p>';
+  if(g==1)h='<p class="ask">藍色句子用來設未知數。那哪一句說出<b>數量關係</b>，可以拿來列等式？</p>';
+  if(g==2)h=`<p class="ask">要設<b>哪一個量為 <i>x</i></b>，其他的量才好寫？</p><div class="opts">${S.pkOrd.map(i=>{const o=PK[P.t][i],t=S.pkTried.includes(i);return `<button type="button" class="opt${t?(o[0]=='x'?' bad':' tried'):''}${ok&&o[0]=='b'?' good':''}" data-pk="${i}"${ok?' disabled':''}>${escT(o[1])}</button>`}).join('')}</div>`;
+  if(g==3)h=`<p class="ask">${escT(P.set)}，<b>其他的量怎麼用 <i>x</i> 表示</b>？把算式卡拖進格子。</p><div class="tb">${P.rows.map((r,i)=>{const id=S.slots[i];return `<div class="r"><span class="lb">${escT(r[0])}</span><div class="slot${ok?' good':S.bad2.includes(i)?' bad':S.pick!=null&&id==null?' can':''}" data-s="${i}" tabindex="0" role="button" aria-label="${escT(r[0])}的格子">${id==null?'':chip(id)}</div></div>`}).join('')}</div>${ok?'':`<div class="pool" id="g-pool">${S.pool.map(chip).join('')}</div>`}`;
+  if(g==4)h=`<p class="ask">看<b>黃色句子</b>，可以列出哪一個方程式？</p><div class="opts">${S.eqOrd.map(q=>`<button type="button" class="opt${S.eqBad.includes(q)?' bad':''}${ok&&q==0?' good':''}" data-q="${q}"${ok||S.eqBad.includes(q)?' disabled':''}>${M(P.eq[q])}</button>`).join('')}</div>`;
+  if(g==5){const L=LINES();h=`<p class="ask">${ok?'解方程式的過程：':'<b>下一行</b>會變成什麼？先請學生說，再按「顯示下一行」。'}</p><div class="lines">${L.slice(0,S.ln+1).map(x=>`<div>${M(x)}</div>`).join('')}${ok&&P.r?`<div>${P.r.map(r=>M('x='+r[0])).join(P.r.length>1?' 或 ':'')}</div>`:''}</div>`}
+  if(g==6){
+    if(P.ns)h=`<p class="ask">判別式小於 0，<b>這代表什麼？</b></p><div class="opts">${S.nsOrd.map(q=>`<button type="button" class="opt${S.nsBad.includes(q)?' bad':''}${ok&&q==0?' good':''}" data-n="${q}"${ok||S.nsBad.includes(q)?' disabled':''}>${escT(P.ns[q])}</button>`).join('')}</div>`;
+    else h=`<p class="ask">${escT(P.set)}。<b>每個根都符合題意嗎？</b>說說看為什麼。</p>${P.r.map((r,i)=>`<div class="root${ok?' good':S.bad4.includes(i)?' bad':''}"><div class="rr"><span>${M('x='+r[0])}</span><select data-r="${i}" aria-label="第 ${i+1} 個根的判斷"${ok?' disabled':''}><option value="-1">請選擇…</option>${RS.map((t,q)=>`<option value="${q}"${S.rs[i]===q?' selected':''}>${t}</option>`).join('')}</select></div>${ok?`<p>${Q.r[i]}</p>`:''}</div>`).join('')}`;
+  }
+  if(S.hint[g]&&!(ok&&g==5))h=h.replace('</p>',()=>`</p><ul class="hints">${H.slice(0,S.hint[g]).map(t=>`<li>${MX(t)}</li>`).join('')}</ul>`);
+  $('g-panel').innerHTML=h;
+  const m=S.msg[g];$('g-msg').innerHTML=m?m[0]:'';$('g-msg').className='msg '+(m?m[1]:'');
+  $('g-chk').hidden=ok||g==2||g==4||(g==6&&!!P.ns);$('g-chk').textContent=g==5?'顯示下一行':'檢查';
+  $('g-hint').hidden=ok;$('g-hint').disabled=S.hint[g]>=H.length;$('g-hint').textContent=`💡 提示 ${S.hint[g]}/${H.length}`;
+  $('g-ans').hidden=ok;$('g-ans').textContent=g==5?'全部顯示':'公布答案';
+  $('g-prev').disabled=g==0;
+  $('g-next').hidden=!ok;$('g-next').textContent=g<6?'下一步 →':S.n+1<FLAT.length?'下一題 →':'回選題 →';
+}
+const chip=id=>`<button type="button" class="chip${S.pick===id?' pick':''}" data-k="${id}"${S.ok[3]?' disabled':''}>${M(card(id))}</button>`;
+function say(t,c){S.msg[S.g]=[t,c||'']}
+function miss(t){sfx.bad();say(t,'bad');render()}
+function solve(){ // 這一小步完成（答對或公布答案）
+  const g=S.g;S.ok[g]=true;S.sel=[];S.pick=null;S.bad2=[];S.bad4=[];sfx.ok();
+  if(g==0)say('藍色句子：從這裡可以用 x 表示其他的量。','ok');
+  if(g==1)say('黃色句子：這就是可以列成等式的數量關係。','ok');
+  if(g==2)say(escT(P.set)+'，其他的量都能用 x 簡單寫出來。','ok');
+  if(g==3){S.slots=P.rows.map((_,i)=>i);say('每一個量都用 x 表示好了，接著列方程式。','ok')}
+  if(g==4)say('方程式列好了：'+M(P.eq[0]),'ok');
+  if(g==5){S.ln=LINES().length-1;say(P.ns?'判別式小於 0。想一想，這代表什麼？':'解出來了，但還沒結束：要回頭看題意，判斷答案合不合。','')}
+  if(g==6){if(P.r)S.rs=P.r.map((r,i)=>r[1].includes(S.rs[i])?S.rs[i]:r[1][0]);say('答：'+escT(P.ans),'ok');doneP.add(S.n)}
+  render();
+}
+function check(){
+  const g=S.g;
+  if(g<2){
+    const tg=g?P.B:P.A;if(!S.sel.length){say('先點左邊題目裡的句子。');render();return}
+    if(same(S.sel,tg)){solve();return}
+    const extra=S.sel.some(i=>!tg.includes(i)),hit=S.sel.some(i=>tg.includes(i));S.sel=S.sel.filter(i=>tg.includes(i));
+    miss(extra?(hit?'有選對的，已經留著。其他幾句再想想。':'不是這一句。說說看：這一句告訴我們什麼？'):'選對了，但還少一句。');return}
+  if(g==3){
+    if(S.slots.some(v=>v==null)){say('表格還有空格。');render();return}
+    S.bad2=S.slots.map((v,i)=>v===i?-1:i).filter(i=>i>=0);
+    if(S.bad2.length)miss('紅框的格子再想想。可以把 x 換成一個數字，算算看合不合理。');else solve();return}
+  if(g==5){if(S.ln<LINES().length-1){S.ln++;sfx.tap()}if(S.ln>=LINES().length-1)solve();else render();return}
+  if(g==6){
+    if(S.rs.some(v=>v<0)){say('每個根都要選一個判斷。');render();return}
+    S.bad4=S.rs.map((v,i)=>P.r[i][1].includes(v)?-1:i).filter(i=>i>=0);
+    if(S.bad4.length)miss('紅框的判斷再想想：x 代表什麼量？它有什麼限制？');else solve()}
+}
+function go(g){S.g=g;S.sel=[];S.pick=null;render()}
+function home(){S=null;setPen(false);pen?.clear();$('s-game').hidden=true;$('s-start').hidden=false;levels();scrollTo(0,0)}
+function levels(){$('lv').innerHTML=LV.map((l,a)=>`<div><h2>${l.name.split('　')[1]}</h2>${l.probs.map((p,b)=>{const n=FLAT.findIndex(f=>f[0]==a&&f[1]==b);return `<button type="button" class="btn" data-n="${n}">${escT(p.t)}${doneP.has(n)?'<span>✓ 上過</span>':''}</button>`}).join('')}</div>`).join('')}
+
+/* ---------- 拖拉算式卡 ---------- */
+function moveCard(id,to){
+  const from=S.slots.indexOf(id);
+  if(from>=0)S.slots[from]=null;else S.pool=S.pool.filter(x=>x!==id);
+  if(to==='pool')S.pool.push(id);
+  else{const old=S.slots[to];if(old!=null){if(from>=0)S.slots[from]=old;else S.pool.push(old)}S.slots[to]=id}
+  S.pick=null;S.bad2=S.bad2.filter(i=>i!==to&&i!==from);sfx.tap();
+}
+const canDrag=()=>S&&S.g==3&&!S.ok[3];
+let D=null;
+document.addEventListener('pointerdown',e=>{
+  if(!canDrag()||D||e.button>0)return;const el=e.target.closest('#g-panel .chip');if(!el)return;
+  D={el,id:+el.dataset.k,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,pid:e.pointerId,on:false};try{el.setPointerCapture(e.pointerId)}catch(_){}
+});
+function dropTarget(x,y){const t=document.elementFromPoint(x,y);const s=t?.closest('.slot');return s?+s.dataset.s:t?.closest('#g-pool')?'pool':null}
+addEventListener('pointermove',e=>{
+  if(!D||e.pointerId!==D.pid)return;D.x=e.clientX;D.y=e.clientY;
+  if(!D.on){if(Math.hypot(D.x-D.x0,D.y-D.y0)<6)return;
+    const r=D.el.getBoundingClientRect();D.ox=D.x0-r.left;D.oy=D.y0-r.top;
+    const c=D.el.cloneNode(true);c.classList.add('_dg');c.style.width=r.width+'px';c.style.fontSize=getComputedStyle(D.el).fontSize;document.body.appendChild(c);D.c=c;
+    D.el.classList.add('dim');document.body.classList.add('dragging');D.on=true}
+  D.c.style.left=(D.x-D.ox)+'px';D.c.style.top=(D.y-D.oy)+'px';
+  const t=dropTarget(D.x,D.y);document.querySelectorAll('.hov').forEach(n=>n.classList.remove('hov'));
+  if(t==='pool')$('g-pool').classList.add('hov');else if(t!=null)document.querySelector(`.slot[data-s="${t}"]`)?.classList.add('hov');
+  if(D.y<60)scrollBy(0,-8);else if(D.y>innerHeight-60)scrollBy(0,8);
+});
+function endDrag(e){
+  if(!D||e.pointerId!==D.pid)return;const d=D;D=null;d.c?.remove();document.body.classList.remove('dragging');
+  if(!canDrag())return;
+  if(!d.on){if(e.type!='pointerup')return;if(S.slots.includes(d.id))moveCard(d.id,'pool');else S.pick=S.pick===d.id?null:d.id;render();return}
+  const t=e.type=='pointerup'?dropTarget(d.x,d.y):null;if(t!=null)moveCard(d.id,t);render();
+}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+
+/* ---------- 事件 ---------- */
+$('lv').onclick=e=>{const b=e.target.closest('[data-n]');if(b)start(+b.dataset.n)};
+$('g-steps').onclick=e=>{const b=e.target.closest('[data-st]');if(b)go(FIRST[+b.dataset.st])};
+function tapC(e){const el=e.target.closest('.ck.tap');if(!el)return;const i=+el.dataset.c;S.sel=S.sel.includes(i)?S.sel.filter(x=>x!==i):[...S.sel,i];S.msg[S.g]=null;sfx.tap();render();return i}
+$('g-prob').onclick=tapC;
+$('g-prob').onkeydown=e=>{if(e.key!='Enter'&&e.key!=' ')return;const i=tapC(e);if(i!=null){e.preventDefault();$('g-prob').querySelector(`[data-c="${i}"]`)?.focus()}};
+$('g-panel').onclick=e=>{
+  const t=s=>e.target.closest(s);let b;
+  if(b=t('[data-pk]')){const i=+b.dataset.pk,o=PK[P.t][i];if(o[0]=='b'){solve();return}if(!S.pkTried.includes(i))S.pkTried.push(i);
+    if(o[0]=='x')miss(escT(o[2]));else{sfx.tap();say('🤔 '+escT(o[2]));render()}return}
+  if(b=t('[data-q]')){const q=+b.dataset.q;if(!q)solve();else{S.eqBad.push(q);miss('這個方程式和黃色句子不合。等號左邊算出來的是什麼量？')}return}
+  if(b=t('[data-n]')){const q=+b.dataset.n;if(!q)solve();else{S.nsBad.push(q);miss('再想想：判別式小於 0 時，有沒有一個 x 能讓等式成立？')}return}
+  if(!canDrag())return;
+  const c=t('.chip');
+  if(c){if(e.detail===0){const id=+c.dataset.k;if(S.slots.includes(id))moveCard(id,'pool');else S.pick=S.pick===id?null:id;render()}return}
+  if((b=t('.slot'))&&S.pick!=null){moveCard(S.pick,+b.dataset.s);render()}
+};
+$('g-panel').addEventListener('keydown',e=>{const s=e.target;if(canDrag()&&s.classList.contains('slot')&&(e.key=='Enter'||e.key==' ')&&S.pick!=null){e.preventDefault();moveCard(S.pick,+s.dataset.s);render()}});
+$('g-panel').addEventListener('change',e=>{const s=e.target.closest('[data-r]');if(s){S.rs[+s.dataset.r]=+s.value;S.bad4=S.bad4.filter(i=>i!==+s.dataset.r)}});
+$('g-chk').onclick=check;$('g-ans').onclick=solve;
+$('g-hint').onclick=()=>{S.hint[S.g]++;sfx.tap();render()};
+$('g-prev').onclick=()=>go(S.g-1);
+$('g-next').onclick=()=>{if(S.g<6)go(S.g+1);else if(S.n+1<FLAT.length)start(S.n+1);else home()};
+$('g-home').onclick=home;
+
+/* ---------- 字級、全螢幕、畫筆 ---------- */
+let z=1;try{z=+localStorage.getItem('eqGuideZoom')||1}catch(e){}
+function zoom(d){z=Math.min(1.8,Math.max(.8,Math.round((z+d)*10)/10));document.documentElement.style.setProperty('--z',z);try{localStorage.setItem('eqGuideZoom',z)}catch(e){}}
+$('zm').onclick=()=>zoom(-.1);$('zp').onclick=()=>zoom(.1);zoom(0);
+if(document.documentElement.requestFullscreen)$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};else $('fs').hidden=true;
+document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'離開全螢幕':'全螢幕'});
+let penOn=false,penC='#ffd84d',pen=null;
+const COL=[['#ffd84d','黃色'],['#ff8fa3','粉紅色'],['#ffffff','白色']];
+$('pend').innerHTML=COL.map(([c,n])=>`<button type="button" class="pt" data-col="${c}" aria-label="${n}"><i style="background:${c}"></i></button>`).join('')+'<button type="button" class="pt" data-col="erase">橡皮擦</button><button type="button" data-clr>清除</button>';
+if(window.CockpitPen)pen=CockpitPen.mount({canvas:$('pen'),color:()=>penC,width:()=>4,active:()=>penOn,tools:$('pend'),like:$('pend').querySelector('[data-clr]')});else $('penB').hidden=true;
+function setCol(c){penC=c;$('pend').querySelectorAll('[data-col]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.col===c))}
+function setPen(v){penOn=v;$('pen').classList.toggle('on',v);$('pend').hidden=!v;$('penB').setAttribute('aria-pressed',v);if(!v)pen?.reset()}
+$('pend').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b)setCol(b.dataset.col);if(e.target.closest('[data-clr]'))pen.clear();if(e.target.closest('[data-off]'))setPen(false)});
+$('pend').insertAdjacentHTML('beforeend','<button type="button" data-off>關閉畫筆</button>');
+$('penB').onclick=()=>setPen(!penOn);setCol(penC);
+levels();
+}
+</script>
+</body>
+</html>
